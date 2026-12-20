@@ -18,10 +18,12 @@ video{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:
 <script type="module">
 // PROTOTYPE - throwaway. Question: can a hand in front of the camera grab, move, turn and resize the skull, with the parts one tap away?
 // Grab: pinch thumb and finger together ON the skull. A pinch anywhere else is ignored. Move = it follows, turn your hand = it turns, open = it stays.
-// Two hands pinching: pull apart = bigger. The blue button above the skull opens the name tags; tap a tag for its note.
+// While holding: hand closer to the camera = bigger, further = smaller.
+// Two hands pinching: pull apart = bigger, turn them like a steering wheel = it rolls, one hand closer than the other = it swings round.
+// The blue button above the skull opens the name tags. Buttons and tags work by touch, or by pinching in the air on them.
 import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {SKULL,bone} from './common.js';
 import {HandLandmarker,FilesetResolver} from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
-const VER='v5 parts'; const $=id=>document.getElementById(id); const st={hands:0,mode:'-',fps:0,err:''}; const show=()=>{$('state').textContent=`${VER}\nhands seen ${st.hands}\n${st.mode}\nfps ${st.fps}${st.err?'\n'+st.err:''}`; window.__st=st;};
+const VER='v6 depth'; const $=id=>document.getElementById(id); const st={hands:0,mode:'-',fps:0,err:''}; const show=()=>{$('state').textContent=`${VER}\nhands seen ${st.hands}\n${st.mode}\nfps ${st.fps}${st.err?'\n'+st.err:''}`; window.__st=st;};
 try{
 const renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(35,1,.01,50); camera.position.z=1.3; scene.add(new THREE.HemisphereLight(0xffffff,0x665544,1.8)); const dl=new THREE.DirectionalLight(0xffffff,2.2); dl.position.set(1,2,3); scene.add(dl);
@@ -65,16 +67,29 @@ renderer.setAnimationLoop(()=>{ renderer.render(scene,camera); dx.clearRect(0,0,
   if(stream&&v.readyState>=2&&v.currentTime!==lastT){ lastT=v.currentTime; const r=hl.detectForVideo(v,performance.now()); st.hands=r.landmarks.length; const held=[];
     for(let hi=0;hi<2;hi++){ const h=r.landmarks[hi], S=hs[hi]; if(!h){ S.pin=false; S.mine=false; S.c=null; continue; }
       const a=toScreen(h[4]), b=toScreen(h[8]), w=toScreen(h[0]), m=toScreen(h[9]); const hand=Math.hypot(w[0]-m[0],w[1]-m[1])||1; const ratio=Math.hypot(a[0]-b[0],a[1]-b[1])/hand; const raw=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+      // how close the hand is: its size on screen against its real size (from the tracker's 3D hand), so turning the hand does not read as distance
+      const W=r.worldLandmarks&&r.worldLandmarks[hi]; if(W){ let px=0,wd=0; for(const [i,j] of [[0,5],[0,17],[5,17],[0,9]]){ const p=toScreen(h[i]), q=toScreen(h[j]); px+=Math.hypot(p[0]-q[0],p[1]-q[1]); wd+=Math.hypot(W[i].x-W[j].x,W[i].y-W[j].y); } const kraw=px/Math.max(wd,1e-4); S.k=S.k?S.k+(kraw-S.k)*.3:kraw; }
       const was=S.pin; S.pin=was?ratio<OPEN:ratio<CLOSE; S.c=S.c&&S.pin&&was?[S.c[0]+(raw[0]-S.c[0])*.45,S.c[1]+(raw[1]-S.c[1])*.45]:raw; // smooth the pinch point while held
-      if(S.pin&&!was) S.mine=Math.hypot(raw[0]-sk.x,raw[1]-sk.y)<sk.r*1.25+30 || !!grab || !!two; if(!S.pin) S.mine=false;
+      if(S.pin&&!was){ const el=(grab||two)?null:document.elementFromPoint(raw[0],raw[1]); const btn=el&&(el.closest('#parts,#qz,.tag,#note button,#flip'));
+        if(btn){ btn.click(); S.mine=false; S.flash=performance.now(); } // a pinch in the air on a button presses it
+        else S.mine=Math.hypot(raw[0]-sk.x,raw[1]-sk.y)<sk.r*1.25+30 || !!grab || !!two; }
+      if(!S.pin) S.mine=false;
+      if(S.flash&&performance.now()-S.flash<350){ dx.strokeStyle='#1d6fe0'; dx.lineWidth=4; dx.beginPath(); dx.arc(raw[0],raw[1],16,0,7); dx.stroke(); }
+      else if(!S.pin){ dx.strokeStyle='#ffffff99'; dx.lineWidth=2; dx.beginPath(); dx.arc(raw[0],raw[1],7,0,7); dx.stroke(); } // a faint ring to aim with
       S.q=r.worldLandmarks&&r.worldLandmarks[hi]?facingOf(r.worldLandmarks[hi]):null;
       if(S.pin&&S.mine){ held.push(S); dx.fillStyle='#e07a1f'; dx.beginPath(); dx.arc(S.c[0],S.c[1],9,0,7); dx.fill(); } // one dot, only while you hold the skull
     }
-    if(held.length===2){ const d=Math.hypot(held[0].c[0]-held[1].c[0],held[0].c[1]-held[1].c[1]); if(!two)two={d,s:rig.scale.x}; rig.scale.setScalar(Math.min(4,Math.max(.3,two.s*d/two.d))); grab=null; st.mode='RESIZING  x'+rig.scale.x.toFixed(2); lostAt=0; }
-    else if(held.length===1){ two=null; const S=held[0], c=S.c; if(!grab||grab.S!==S)grab={S,c:[...c],p:rig.position.clone(),q0:S.q?S.q.clone().invert():null,r0:rig.quaternion.clone()}; const kk=wpp(); rig.position.set(grab.p.x+(c[0]-grab.c[0])*kk, grab.p.y-(c[1]-grab.c[1])*kk, 0); lostAt=0;
+    if(held.length===2){ const [L,R]=held[0].c[0]<held[1].c[0]?held:[held[1],held[0]]; const ddx=R.c[0]-L.c[0], ddy=R.c[1]-L.c[1]; const d=Math.hypot(ddx,ddy), ang=Math.atan2(ddy,ddx), mid=[(L.c[0]+R.c[0])/2,(L.c[1]+R.c[1])/2], dep=L.k&&R.k?Math.log(R.k/L.k):0;
+      if(!two)two={d,ang,dep,mid,s:rig.scale.x,p:rig.position.clone(),r0:rig.quaternion.clone()};
+      rig.scale.setScalar(Math.min(4,Math.max(.3,two.s*d/two.d))); const kk=wpp(); rig.position.set(two.p.x+(mid[0]-two.mid[0])*kk, two.p.y-(mid[1]-two.mid[1])*kk, 0);
+      const roll=-(ang-two.ang), yaw=-2.2*(dep-two.dep); // steering-wheel roll; the nearer hand pulls its side of the skull toward you
+      const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),roll).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yaw)).multiply(two.r0); rig.quaternion.slerp(q,.35);
+      grab=null; st.mode='TWO HANDS  size x'+rig.scale.x.toFixed(2)+'  roll '+Math.round(roll*57.3)+'°  swing '+Math.round(yaw*57.3)+'°'; lostAt=0; }
+    else if(held.length===1){ two=null; const S=held[0], c=S.c; if(!grab||grab.S!==S)grab={S,c:[...c],p:rig.position.clone(),q0:S.q?S.q.clone().invert():null,r0:rig.quaternion.clone(),k0:S.k||0,s0:rig.scale.x}; const kk=wpp(); rig.position.set(grab.p.x+(c[0]-grab.c[0])*kk, grab.p.y-(c[1]-grab.c[1])*kk, 0); lostAt=0;
+      if(grab.k0&&S.k){ let z=Math.log(S.k/grab.k0); z=Math.abs(z)<.07?0:z-Math.sign(z)*.07; const target=Math.min(4,Math.max(.3,grab.s0*Math.exp(z*1.5))); rig.scale.setScalar(rig.scale.x+(target-rig.scale.x)*.25); } // closer = bigger; tiny changes are ignored
       if(S.q&&grab.q0){ const dq=S.q.clone().multiply(grab.q0); if(dq.w<0)dq.set(-dq.x,-dq.y,-dq.z,-dq.w); const ang=2*Math.acos(Math.min(1,dq.w)); const sn=Math.sqrt(Math.max(1e-9,1-dq.w*dq.w));
         if(ang>.12){ const big=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(dq.x/sn,dq.y/sn,dq.z/sn),(ang-.12)*1.6); rig.quaternion.slerp(big.multiply(grab.r0),.3); } // small wobbles of the hand do not turn it
-        st.mode='HOLDING  hand turned '+Math.round(ang*57.3)+'°'; } else st.mode='HOLDING'; }
+        st.mode='HOLDING  turned '+Math.round(ang*57.3)+'°  size x'+rig.scale.x.toFixed(2); } else st.mode='HOLDING  size x'+rig.scale.x.toFixed(2); }
     else { if(grab||two){ if(!lostAt)lostAt=performance.now(); if(performance.now()-lostAt>250){ grab=null; two=null; st.mode='placed. pinch ON the skull to grab again'; } } // a dropped frame does not let go
       else st.mode=st.hands?'pinch ON the skull to grab it':'show a hand to the camera'; } }
   // the blue button rides above the skull; the tags sit in two columns beside it
