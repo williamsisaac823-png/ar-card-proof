@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>PROTOTYPE - skull, no card</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#20303a;font-family:-apple-system,Arial,sans-serif;touch-action:none}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%}#lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.tag{position:fixed;z-index:4;background:#1d4e89;color:#fff;font-weight:700;font-size:13px;padding:5px 9px;white-space:nowrap;transform:translate(-50%,-50%);border-radius:2px;letter-spacing:.3px}
+.tag.on{background:#e07a1f}.tag.back{opacity:.25}.tag.miss{outline:2px solid #ff5a4d}.tag.knew{outline:2px solid #5fd38d}body.nolabels .tag{display:none}
+#note button{margin:10px 8px 0 0;background:#1d4e89;color:#fff}#note button.m{background:#b3382e}#score{position:fixed;left:10px;top:90px;z-index:6;color:#fff;font-size:13px;background:#0008;padding:6px 9px;border-radius:6px;display:none}
+#hint{position:fixed;left:10px;top:54px;z-index:6;color:#fff;font-size:13px;background:#0008;padding:6px 9px;border-radius:6px}
+#note{position:fixed;left:10px;right:10px;bottom:14px;z-index:6;background:#fffdf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.35;display:none;box-shadow:0 4px 20px #0008}
+#note b{color:#1d4e89;font-size:17px}#bar{position:fixed;right:8px;top:8px;z-index:6}button{font-size:14px;padding:8px 10px;border-radius:8px;border:0;background:#fff}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><canvas id="gl"></canvas><canvas id="lines"></canvas><div id="tags"></div>
+<div id="hint">loading the skull...</div><div id="score"></div><div id="bar"><button id="lab">Labels: on</button> <button id="quiz">Quiz: off</button></div><div id="note"></div>
+<script type="module">
+// PROTOTYPE - throwaway. The no-card mode: same skull, tags, notes and quiz, spun with a finger.
+import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {OrbitControls} from 'three/addons/controls/OrbitControls.js'; import {SKULL,bone} from './common.js';
+const $=id=>document.getElementById(id); let quiz=false, labels=true; const res={};
+try{
+const renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x20303a); const camera=new THREE.PerspectiveCamera(35,1,0.01,50);
+scene.add(new THREE.HemisphereLight(0xffffff,0x665544,1.8)); const dl=new THREE.DirectionalLight(0xffffff,2.2); dl.position.set(1,2,3); camera.add(dl); scene.add(camera);
+const g=bone(THREE,(await new GLTFLoader().loadAsync(SKULL)).scene); const box=new THREE.Box3().setFromObject(g); const s=box.getSize(new THREE.Vector3()), c=box.getCenter(new THREE.Vector3()); g.position.sub(c); scene.add(g);
+const ctl=new OrbitControls(camera,renderer.domElement); ctl.enablePan=false; ctl.enableDamping=true; ctl.minDistance=.5; ctl.maxDistance=2.2; camera.position.set(.35,.08,1.25);
+const T=[['FRONTAL BONE',[0,.32,.38],1,'Forms the forehead and the roof of the eye sockets. Protects the frontal lobes of the brain.'],
+['PARIETAL BONE',[.3,.42,-.05],1,'Paired bones forming the top and sides of the skull. Meet at the sagittal suture.'],
+['ORBIT',[.2,.08,.4],1,'The eye socket. Seven bones form it; it holds and protects the eyeball.'],
+['NASAL BONE',[0,.05,.47],-1,'Two small bones forming the bridge of the nose.'],
+['ZYGOMATIC BONE',[.33,-.08,.33],1,'The cheekbone. Forms part of the orbit and anchors the chewing muscle (masseter).'],
+['MAXILLA',[-.12,-.2,.45],-1,'The upper jaw. Holds the upper teeth and forms most of the hard palate.'],
+['MANDIBLE',[.05,-.42,.4],1,'The lower jaw, the only skull bone that moves. Holds the lower teeth.']];
+const tags=T.map(([name,p,side,note],i)=>{const o=new THREE.Vector3(p[0]*s.x,p[1]*s.y,p[2]*s.z);
+  const el=document.createElement('div'); el.className='tag'; el.textContent=name; el.onclick=()=>pick(i); $('tags').append(el); return {o,el,name,note,side,i};});
+const score=()=>{const k=Object.values(res); $('score').style.display=quiz?'block':'none'; $('score').textContent=`knew ${k.filter(x=>x==='knew').length} · missed ${k.filter(x=>x==='miss').length} · left ${tags.length-k.length}`;};
+function pick(i){const t=tags[i]; tags.forEach(x=>x.el.classList.remove('on')); t.el.classList.add('on'); t.el.textContent=t.name; const n=$('note'); n.style.display='block';
+  n.innerHTML=`<b>${t.name}</b><br>${t.note}`+(quiz?`<br><button id="k">I knew it</button><button id="m" class="m">Missed it</button>`:'');
+  if(quiz){const mark=r=>{res[i]=r; t.el.classList.toggle('knew',r==='knew'); t.el.classList.toggle('miss',r==='miss'); n.style.display='none'; score();}; $('k').onclick=()=>mark('knew'); $('m').onclick=()=>mark('miss');}}
+$('lab').onclick=()=>{labels=!labels; $('lab').textContent='Labels: '+(labels?'on':'off'); document.body.classList.toggle('nolabels',!labels);};
+$('quiz').onclick=()=>{quiz=!quiz; $('quiz').textContent='Quiz: '+(quiz?'on':'off'); for(const k in res)delete res[k]; tags.forEach(t=>{t.el.textContent=quiz?'?':t.name; t.el.classList.remove('on','knew','miss');}); $('note').style.display='none'; score();};
+// tap the skull itself: the nearest part to where the finger landed
+const ray=new THREE.Raycaster(); let down=null; const cvs=renderer.domElement; cvs.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+cvs.addEventListener('pointerup',e=>{ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>8)return; ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1)),camera); const h=ray.intersectObject(g,true)[0]; if(!h){$('note').style.display='none';return;}
+  let best=0,bd=1e9; tags.forEach((t,i)=>{const d=t.o.distanceTo(h.point); if(d<bd){bd=d;best=i;}}); pick(best); });
+const lc=$('lines'), lx=lc.getContext('2d'), v=new THREE.Vector3(), n=new THREE.Vector3();
+const size=()=>{renderer.setSize(innerWidth,innerHeight,false); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); lc.width=innerWidth; lc.height=innerHeight;}; size(); addEventListener('resize',size);
+$('hint').textContent='drag to spin · pinch to zoom · tap a tag or the skull';
+renderer.setAnimationLoop(()=>{ ctl.update(); renderer.render(scene,camera); lx.clearRect(0,0,lc.width,lc.height);
+  // tags sit in two screen columns, sorted by height, so they never overlap; a tag fades when its part is on the far side
+  const pts=tags.map(t=>{v.copy(t.o).project(camera); const x=(v.x+1)/2*innerWidth, y=(1-v.y)/2*innerHeight; n.copy(t.o).normalize(); const facing=n.dot(v.copy(camera.position).normalize())>-.05; return {t,x,y,facing};});
+  for(const sideX of [0,1]){ const col=pts.filter(p=>(p.x>innerWidth/2)==!!sideX).sort((a,b)=>a.y-b.y); let last=-99;
+    col.forEach(p=>{ const hw=p.t.el.offsetWidth/2+6; const tx=sideX?innerWidth-hw:hw; const ty=Math.max(p.y,last+30,70); last=ty; p.t.el.style.left=tx+'px'; p.t.el.style.top=ty+'px'; p.t.el.classList.toggle('back',!p.facing);
+      if(!labels&&!p.t.el.classList.contains('on'))return; lx.strokeStyle=p.t.el.classList.contains('on')?'#e07a1f':p.facing?'#fff':'#fff4'; lx.lineWidth=1.5; lx.beginPath(); lx.moveTo(p.x,p.y); lx.lineTo(sideX?tx-hw+6:tx+hw-6,ty); lx.stroke(); lx.fillStyle=lx.strokeStyle; lx.beginPath(); lx.arc(p.x,p.y,3,0,7); lx.fill(); }); }
+});
+}catch(e){$('hint').textContent='ERROR '+e.message; console.error(e);}
+</script></body></html>
