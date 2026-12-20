@@ -34,6 +34,7 @@ const score=()=>{const k=Object.values(res); $('score').style.display=quiz?'bloc
 function pick(i){const t=tags[i]; tags.forEach(x=>x.el.classList.remove('on')); t.el.classList.add('on'); t.el.textContent=t.name; const n=$('note'); n.style.display='block';
   n.innerHTML=`<b>${t.name}</b><br>${t.note}`+(quiz?`<br><button id="k">I knew it</button><button id="m" class="m">Missed it</button>`:'');
   if(quiz){const mark=r=>{res[i]=r; t.el.classList.toggle('knew',r==='knew'); t.el.classList.toggle('miss',r==='miss'); n.style.display='none'; score();}; $('k').onclick=()=>mark('knew'); $('m').onclick=()=>mark('miss');}}
+let stream=null;
 // Place in room: hand the skull, with its name tags built in as flat signs, to the iPhone's own AR viewer (AR Quick Look).
 // That viewer pins it to a real surface and keeps it there while you walk around. It cannot run our taps, notes or quiz.
 async function roomFile(){ const grp=new THREE.Group(); grp.add(g.clone());
@@ -46,12 +47,14 @@ async function roomFile(){ const grp=new THREE.Group(); grp.add(g.clone());
     line.position.copy(t.o).add(end).multiplyScalar(.5); line.lookAt(end); grp.add(line); }); }
   grp.position.y=s.y/2; grp.updateMatrixWorld(true); const holder=new THREE.Scene(); holder.add(grp); holder.updateMatrixWorld(true);
   return new Blob([await new USDZExporter().parse(holder)],{type:'model/vnd.usdz+zip'}); }
-$('room').onclick=async()=>{ const a=document.createElement('a'); try{ $('hint').textContent='building the room model...'; const blob=await roomFile(); window.__usdz=blob.size;
-    if(!a.relList.supports('ar')){ $('hint').textContent='Place in room only works in Safari on an iPhone or iPad ('+Math.round(blob.size/1024)+' KB model built)'; return; }
-    a.rel='ar'; a.href=URL.createObjectURL(blob)+'#allowsContentScaling=0'; a.appendChild(document.createElement('img')); a.click(); $('hint').textContent='drag to spin · pinch to zoom · tap a tag or the skull';
-  }catch(e){ $('hint').textContent='room model failed: '+e.message; window.__usdzErr=e.stack; } };
+// The room model is a ready-made file (skull.usdz, built once on the PC with ?save=1), so the tap opens AR straight away, every time.
+// Our own camera is switched off first: while this page holds the camera, the AR viewer cannot use it and falls back to "Object".
+$('room').onclick=()=>{ if(stream)$('camb').click(); const a=document.createElement('a');
+  if(!a.relList.supports('ar')){ $('hint').textContent='Place in room only works in Safari on an iPhone or iPad'; return; }
+  a.rel='ar'; a.href='./skull.usdz'; a.appendChild(document.createElement('img')); a.click(); };
+if(new URLSearchParams(location.search).get('save')){ const b=await roomFile(); await fetch('/save/skull.usdz',{method:'PUT',body:b}); window.__usdz=b.size; $('hint').textContent='skull.usdz saved '+b.size; }
 // camera mode: the phone's back camera behind the skull. The skull floats in front of the lens; it is not pinned to a spot in the room.
-const bg=scene.background; let stream=null; $('camb').onclick=async()=>{ const v=$('cam');
+const bg=scene.background; $('camb').onclick=async()=>{ const v=$('cam');
   if(stream){stream.getTracks().forEach(t=>t.stop()); stream=null; v.style.display='none'; scene.background=bg; $('camb').textContent='Camera: off'; return;}
   try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}); v.srcObject=stream; await v.play(); v.style.display='block'; scene.background=null; renderer.setClearColor(0x000000,0); $('camb').textContent='Camera: on'; }
   catch(e){ stream=null; $('hint').textContent='camera did not open: '+e.name; } };

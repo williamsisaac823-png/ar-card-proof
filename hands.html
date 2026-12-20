@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>PROTOTYPE - hand control test</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:-apple-system,Arial,sans-serif;touch-action:none}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}canvas{position:fixed;inset:0;width:100%;height:100%}
+#state{position:fixed;left:8px;top:8px;z-index:6;background:#000a;color:#fff;font:13px monospace;padding:6px 8px;border-radius:6px;white-space:pre}
+#go{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;font-size:18px;padding:14px 20px;border-radius:12px;border:0;background:#e07a1f;color:#fff;font-weight:700}
+#bar{position:fixed;right:8px;top:8px;z-index:6}#bar button{font-size:14px;padding:8px 10px;border-radius:8px;border:0;background:#fff}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><video id="cam" playsinline muted autoplay></video><canvas id="gl"></canvas><canvas id="dots"></canvas>
+<div id="state">loading...</div><div id="bar"><button id="flip">Flip camera</button></div><button id="go" style="display:none">Start camera</button>
+<script type="module">
+// PROTOTYPE - throwaway. Question: can a hand in front of the camera grab, move and resize the skull?
+// One hand: pinch thumb and finger together on the skull = grab; move = it follows; open = it stays where you let go.
+// Two hands pinching: pull apart = bigger, push together = smaller.
+import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {SKULL,bone} from './common.js';
+import {HandLandmarker,FilesetResolver} from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
+const $=id=>document.getElementById(id); const st={hands:0,pinch:0,mode:'-',fps:0,err:''}; const show=()=>{$('state').textContent=`hands seen ${st.hands}\npinching ${st.pinch}\n${st.mode}\nfps ${st.fps}${st.err?'\n'+st.err:''}`; window.__st=st;};
+try{
+const renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(35,1,.01,50); camera.position.z=1.3; scene.add(new THREE.HemisphereLight(0xffffff,0x665544,1.8)); const dl=new THREE.DirectionalLight(0xffffff,2.2); dl.position.set(1,2,3); scene.add(dl);
+const g=bone(THREE,(await new GLTFLoader().loadAsync(SKULL)).scene); const box=new THREE.Box3().setFromObject(g); g.position.sub(box.getCenter(new THREE.Vector3())); const rig=new THREE.Group(); rig.add(g); rig.rotation.y=.4; scene.add(rig);
+const dc=$('dots'), dx=dc.getContext('2d'); const size=()=>{renderer.setSize(innerWidth,innerHeight,false); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); dc.width=innerWidth; dc.height=innerHeight;}; size(); addEventListener('resize',size);
+st.mode='loading the hand tracker...'; show();
+const vision=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+const hl=await HandLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:2}); window.__hl=true;
+const v=$('cam'); let facing='environment', stream=null;
+const start=async()=>{ if(stream)stream.getTracks().forEach(t=>t.stop()); stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing}},audio:false}); v.srcObject=stream; await v.play(); v.style.transform=facing==='user'?'scaleX(-1)':''; $('go').style.display='none'; st.mode='show a hand to the camera'; show(); };
+$('flip').onclick=()=>{facing=facing==='user'?'environment':'user'; start().catch(e=>{st.err=e.name;show();});};
+$('go').onclick=()=>start().catch(e=>{st.err='camera did not open: '+e.name;show();}); $('go').style.display='block'; st.mode='tap Start camera'; show();
+const wpp=()=>2*camera.position.z*Math.tan(camera.fov*Math.PI/360)/innerHeight; // world units per screen pixel at the skull's depth
+const toScreen=p=>{ const s=Math.max(innerWidth/v.videoWidth,innerHeight/v.videoHeight); let x=p.x*v.videoWidth*s-(v.videoWidth*s-innerWidth)/2; const y=p.y*v.videoHeight*s-(v.videoHeight*s-innerHeight)/2; if(facing==='user')x=innerWidth-x; return [x,y]; };
+let grab=null, two=null, n=0, t0=performance.now(), lastT=-1;
+renderer.setAnimationLoop(()=>{ renderer.render(scene,camera); dx.clearRect(0,0,dc.width,dc.height);
+  if(stream&&v.readyState>=2&&v.currentTime!==lastT){ lastT=v.currentTime; const r=hl.detectForVideo(v,performance.now()); const pins=[]; st.hands=r.landmarks.length;
+    r.landmarks.forEach(h=>{ const a=toScreen(h[4]), b=toScreen(h[8]), w=toScreen(h[0]), m=toScreen(h[9]); const hand=Math.hypot(w[0]-m[0],w[1]-m[1])||1; const pin=Math.hypot(a[0]-b[0],a[1]-b[1])/hand<.38; const c=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+      dx.fillStyle=pin?'#e07a1f':'#fff'; for(const q of [a,b]){dx.beginPath();dx.arc(q[0],q[1],7,0,7);dx.fill();} if(pin)pins.push(c); });
+    st.pinch=pins.length;
+    if(pins.length===2){ const d=Math.hypot(pins[0][0]-pins[1][0],pins[0][1]-pins[1][1]); if(!two)two={d,s:rig.scale.x}; rig.scale.setScalar(Math.min(4,Math.max(.3,two.s*d/two.d))); grab=null; st.mode='RESIZING  size x'+rig.scale.x.toFixed(2); }
+    else if(pins.length===1){ two=null; const c=pins[0]; if(!grab)grab={c,p:rig.position.clone()}; const k=wpp(); rig.position.set(grab.p.x+(c[0]-grab.c[0])*k, grab.p.y-(c[1]-grab.c[1])*k, 0); st.mode='MOVING'; }
+    else { if(grab||two)st.mode='placed. pinch to grab again'; else if(st.hands)st.mode='hand seen. pinch thumb and finger'; else st.mode='show a hand to the camera'; grab=null; two=null; } }
+  if(++n%30===0){const t=performance.now(); st.fps=Math.round(30000/(t-t0)); t0=t; show();} });
+}catch(e){st.err='ERROR '+e.message; show(); console.error(e);}
+</script></body></html>
