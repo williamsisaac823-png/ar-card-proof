@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>PROTOTYPE - skull card</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:-apple-system,Arial,sans-serif}
+#ar{position:fixed;inset:0}#lines{position:fixed;inset:0;pointer-events:none;z-index:3}
+.tag{position:fixed;z-index:4;background:#1d4e89;color:#fff;font-weight:700;font-size:13px;padding:4px 8px;white-space:nowrap;transform:translate(-50%,-50%);border-radius:2px;letter-spacing:.3px}
+.tag.on{background:#e07a1f}
+#state{position:fixed;left:8px;top:8px;z-index:6;background:#000a;color:#fff;font:12px monospace;padding:6px 8px;border-radius:6px;white-space:pre}
+#note{position:fixed;left:10px;right:10px;bottom:14px;z-index:6;background:#fffdf7;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.35;display:none;box-shadow:0 4px 20px #0008}
+#note b{color:#1d4e89;font-size:17px}#bar{position:fixed;right:8px;top:8px;z-index:6;display:flex;gap:6px}
+button{font-size:14px;padding:8px 10px;border-radius:8px;border:0;background:#fff}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","mindar-image-three":"https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"}}</script>
+</head><body><div id="ar"></div><canvas id="lines"></canvas><div id="tags"></div>
+<div id="state">loading...</div><div id="bar"><button id="quiz">Quiz: off</button></div><div id="note"></div>
+<script type="module">
+// PROTOTYPE - throwaway. Question: does MindAR image tracking hold a labelled skull steady on a printed card, on an iPhone?
+import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {SKULL,bone} from './common.js';
+const q=new URLSearchParams(location.search); const $=id=>document.getElementById(id); const st={found:false,finds:0,losses:0,fps:0,quiz:false,picked:'-',err:''};
+const show=()=>{$('state').textContent=`card: ${st.found?'FOUND':'not seen'}\nfinds ${st.finds}  losses ${st.losses}\nfps ${st.fps}\npicked ${st.picked}${st.err?'\n'+st.err:''}`; window.__st=st;};
+// ?fake=1 : no camera. A canvas plays the card sliding and tilting, and stands in for the camera (desktop test only).
+if(q.get('fake')){ const cv=document.createElement('canvas'); cv.width=720; cv.height=960; const x=cv.getContext('2d'); const img=new Image(); img.src='./card.png'; await img.decode();
+  const draw=t=>{ if(q.get('fake')==='still')t=600; x.fillStyle='#5a6b70'; x.fillRect(0,0,720,960); for(let i=0;i<40;i++){x.fillStyle=`hsl(${i*37},20%,${40+(i%5)*5}%)`;x.fillRect((i*97)%720,(i*211)%960,60,40);} 
+    x.save(); x.translate(360+Math.sin(t/900)*70,560+Math.cos(t/1300)*50); x.rotate(Math.sin(t/1700)*0.25); const sx=1-0.25*Math.abs(Math.sin(t/2100)); x.scale(sx,1); x.drawImage(img,-180,-252,360,504); x.restore(); requestAnimationFrame(draw);}; draw(0);
+  const stream=cv.captureStream(30); navigator.mediaDevices.getUserMedia=async()=>stream; }
+try{
+const {MindARThree}=await import('mindar-image-three');
+const opt={container:$('ar'),imageTargetSrc:'./targets.mind',uiScanning:'no',uiLoading:'no'}; if(q.get('cf'))opt.filterMinCF=+q.get('cf'); if(q.get('beta'))opt.filterBeta=+q.get('beta');
+const mar=new MindARThree(opt); const {renderer,scene,camera}=mar;
+scene.add(new THREE.HemisphereLight(0xffffff,0x665544,1.8)); const dl=new THREE.DirectionalLight(0xffffff,2.2); dl.position.set(1,2,3); scene.add(dl);
+const anchor=mar.addAnchor(0); anchor.onTargetFound=()=>{st.found=true;st.finds++;show();}; anchor.onTargetLost=()=>{st.found=false;st.losses++;show();};
+const g=bone(THREE,(await new GLTFLoader().loadAsync(SKULL)).scene); const box=new THREE.Box3().setFromObject(g); const s=box.getSize(new THREE.Vector3()), c=box.getCenter(new THREE.Vector3());
+const k=0.5/Math.max(s.x,s.y,s.z); const holder=new THREE.Group(); g.position.sub(c); holder.add(g); holder.scale.setScalar(k); holder.rotation.x=q.get('tilt')!==null?+q.get('tilt'):0.9; // card lies flat, skull stands up out of it
+holder.position.set(0,0,0.32); anchor.group.add(holder);
+// tags: [name, point on skull (skull's own units, x right / y up / z front, as fractions of its size), which side, note]
+const T=[['FRONTAL BONE',[0,.32,.38],1,'Forms the forehead and the roof of the eye sockets. Protects the frontal lobes of the brain.'],
+['PARIETAL BONE',[.3,.42,-.05],1,'Paired bones forming the top and sides of the skull. Meet at the sagittal suture.'],
+['ORBIT',[.2,.08,.4],1,'The eye socket. Seven bones form it; it holds and protects the eyeball.'],
+['NASAL BONE',[0,.05,.47],-1,'Two small bones forming the bridge of the nose.'],
+['ZYGOMATIC BONE',[.33,-.08,.33],1,'The cheekbone. Forms part of the orbit and anchors the chewing muscle (masseter).'],
+['MAXILLA',[-.12,-.2,.45],-1,'The upper jaw. Holds the upper teeth and forms most of the hard palate.'],
+['MANDIBLE',[.05,-.42,.4],1,'The lower jaw, the only skull bone that moves. Holds the lower teeth.']];
+const tags=T.map(([name,p,side,note],i)=>{const o=new THREE.Object3D(); o.position.set(p[0]*s.x,p[1]*s.y,p[2]*s.z); g.parent.add(o); o.position.add(g.position.clone().add(c));
+  const e=new THREE.Object3D(); e.position.copy(o.position); e.position.x+=side*s.x*.7; e.position.y+=(i-3)*0.02*s.y; g.parent.add(e);
+  const el=document.createElement('div'); el.className='tag'; el.textContent=name; el.onclick=()=>{st.picked=name; tags.forEach(t=>t.el.classList.remove('on')); el.classList.add('on'); el.textContent=name; $('note').style.display='block'; $('note').innerHTML=`<b>${name}</b><br>${note}`; show();}; $('tags').append(el); return {o,e,el,name};});
+$('quiz').onclick=()=>{st.quiz=!st.quiz; $('quiz').textContent='Quiz: '+(st.quiz?'on':'off'); tags.forEach(t=>t.el.textContent=st.quiz?'?':t.name); $('note').style.display='none'; show();};
+const lc=$('lines'), lx=lc.getContext('2d'); const v=new THREE.Vector3(); const proj=o=>{o.getWorldPosition(v).project(camera); const r=renderer.domElement.getBoundingClientRect(); return [r.left+(v.x+1)/2*r.width, r.top+(1-v.y)/2*r.height];};
+await mar.start(); let n=0,t0=performance.now();
+renderer.setAnimationLoop(()=>{ renderer.render(scene,camera); if(lc.width!==innerWidth){lc.width=innerWidth;lc.height=innerHeight;} lx.clearRect(0,0,lc.width,lc.height);
+  tags.forEach(t=>{ t.el.style.display=st.found?'block':'none'; if(!st.found)return; const a=proj(t.o), b=proj(t.e); const hw=t.el.offsetWidth/2+4; b[0]=Math.min(Math.max(b[0],hw),innerWidth-hw); t.el.style.left=b[0]+'px'; t.el.style.top=b[1]+'px'; lx.strokeStyle='#fff'; lx.lineWidth=1.5; lx.beginPath(); lx.moveTo(a[0],a[1]); lx.lineTo(b[0],b[1]); lx.stroke(); });
+  if(++n%30===0){const t=performance.now(); st.fps=Math.round(30000/(t-t0)); t0=t; show();} });
+show();
+}catch(e){st.err='ERROR '+e.message; show(); console.error(e);}
+</script></body></html>
