@@ -1,102 +1,137 @@
-// X-Ray: the camera shows you, and the anatomy sits inside your own face, bent to fit it. Everything runs on the phone; nothing is sent or saved.
-import { createDrawing, LAYERS } from './xray-draw.js';
+// X-Ray: the camera shows you, and the anatomy sits inside your own face and body, bent to fit them. Everything runs on the phone; nothing is sent or saved.
+import { createDrawing, LAYERS, REGIONS } from './xray-draw.js';
 import { createHandFit, handJoints } from './handbones.js';
 import * as fit from './fit.js';
+import * as bodyfit from './bodyfit.js';
 
-const LIB = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14', MODEL = n => `https://storage.googleapis.com/mediapipe-models/${n}/${n}/float16/1/${n}.task`;
+const LIB = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14', MODEL = (n, m = n) => `https://storage.googleapis.com/mediapipe-models/${n}/${m}/float16/1/${m}.task`;
 const $ = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; }, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const q = new URLSearchParams(location.search), canvas = document.getElementById('view'), lines = document.getElementById('lines'), tags = document.getElementById('tags'), ui = document.getElementById('ui'), lx = lines.getContext('2d');
-const ids = Object.keys(LAYERS), AREAS = [['whole', 'Whole head'], ['left', 'Left half'], ['right', 'Right half'], ['top', 'Top'], ['lower', 'Lower face'], ['lens', 'Fingertip lens']];
-const HOW = { left: 'Drag sideways to move the cut', right: 'Drag sideways to move the cut', top: 'Drag up or down to move the cut', lower: 'Drag up or down to move the cut', lens: 'Point a finger at your face, or drag on the screen' };
+const ids = Object.keys(LAYERS).filter(i => i !== 'hands'), PLACES = { head: 'Head', chest: 'Chest', belly: 'Belly', hips: 'Hips', arms: 'Arms', hands: 'Hands', legs: 'Legs', feet: 'Feet' }, AREAS = [['whole', 'No cut'], ['left', 'Left half'], ['right', 'Right half'], ['top', 'Top'], ['lower', 'Lower'], ['lens', 'Fingertip lens']];
+const HOW = { left: 'Drag sideways to move the cut', right: 'Drag sideways to move the cut', top: 'Drag up or down to move the cut', lower: 'Drag up or down to move the cut', lens: 'Point a finger, or drag on the screen' };
 
-const S = { on: new Set(ids), labels: true, area: 'whole', cut: { left: 0, right: 0, top: 0.6, lower: -3.4 }, glow: 1, dark: 0.55, solid: false, mirror: true, use: 'yours', sel: null, pop: null, touch: null };
+const S = { on: new Set(ids), at: new Set(REGIONS), only: null, find: '', labels: true, area: 'whole', cut: { left: 0, right: 0, top: 0.6, lower: -3.4 }, glow: 1, dark: 0.55, solid: false, mirror: true, use: 'yours', sel: null, pop: null, touch: null };
+let bodyTrack, bodyFit, steady = bodyfit.createSteady(), build, girth = bodyfit.createGirth(), bodyNow = null, bodyPts = null, bodyMiss = 0, farHead = null, bodyState = 'loading', PARTS = [], frame = 0;
 let draw, handFit, face, hand, video, stream, running = false, warp, plain, scan = null, pose = null, jaw = 0, seen = 0, lost = 0, stranger = 0, tick = 0, scale = 1, size = [1, 1, 1], lens = null, fact = null, busy = false, coachUntil = 0, coachText = '', last = 0, tips = new Map();
 const stats = { faceMs: 0, handMs: 0, frames: 0, fps: 0, err: 0, state: 'start' };
 
 // ---------- the page
-ui.append($(`<header class="top"><a class="chip" href="./" aria-label="Back to all versions">&#8592;</a><span class="chip card-name">X-Ray</span><button class="chip" data-do="flip">Flip</button></header>`));
+ui.append($(`<header class="top"><a class="chip" href="./" aria-label="Back to all versions">&#8592;</a><span class="chip card-name">X-Ray</span><button class="chip" data-do="hide">Hide</button><button class="chip" data-do="flip">Flip</button></header>`));
 const coach = $('<div class="coach" role="status" hidden><span></span><div class="scan" hidden><i></i></div></div>'), dock = $(`<div class="dock" hidden><div class="pop" hidden></div>
-  <div class="tools"><button data-do="labels" aria-pressed="true">Labels</button><button data-do="area" aria-expanded="false">Area</button><button data-do="look" aria-expanded="false">Look</button><button data-do="fit" aria-expanded="false">My fit</button></div>
+  <div class="tools"><button data-do="labels" aria-pressed="true">Labels</button><button data-do="parts" aria-expanded="false">Parts</button><button data-do="area" aria-expanded="false">Cut</button><button data-do="look" aria-expanded="false">Look</button><button data-do="fit" aria-expanded="false">My fit</button></div>
   <div class="layers" role="group" aria-label="What to show"><button data-layer="all" style="--c:#fff">Everything</button>${ids.map(i => `<button data-layer="${i}" style="--c:${LAYERS[i][1]}"><i></i>${LAYERS[i][0]}</button>`).join('')}</div></div>`);
-const start = $(`<section class="start"><a class="chip back" href="./">&#8592; All versions</a><h1>X-Ray</h1><ol><li>Prop your phone up at face height, or hold it out.</li><li>Look straight at it with your mouth closed. It takes about two seconds to fit the anatomy to your face.</li><li>Turn layers on and off, or raise a hand to see its bones.</li></ol>
+const start = $(`<section class="start"><a class="chip back" href="./">&#8592; All versions</a><h1>X-Ray</h1><ol><li>Hold the phone out for your head and chest. For your whole body, prop it up and step back until your feet show, or press Flip and point it at someone.</li><li>Look at it with your mouth closed for two seconds, so it can fit your face.</li><li>Choose what you see: layers at the bottom, body areas and single parts under Parts.</li></ol>
   <button class="go" disabled>Loading the anatomy&hellip;</button><p class="fine">The camera picture stays on your phone. Nothing is recorded, saved or sent. The anatomy comes from one real body model and is bent to fit you; it is not a scan of you and not medical.<br><a href="./#credits">Credits</a></p></section>`);
 ui.append(coach, dock, start); const pop = dock.querySelector('.pop'), go = start.querySelector('.go');
 const say = (t, ms = 0) => { coachText = t; coachUntil = ms ? performance.now() + ms : 0; };
 
+const all = () => ids.every(i => S.on.has(i)), whole = () => REGIONS.every(r => S.at.has(r));
+// every named part once, wherever it is drawn (head, body, tracked hand)
+function register() { const m = new Map(), put = (layer, p, regions, row, k) => { const key = layer + '/' + p.id; let q = m.get(key); if (!q) m.set(key, q = { key, layer, id: p.id, name: p.name, say: p.say, what: p.what, regions: new Set(), src: [] }); regions.forEach(r => q.regions.add(r)); q.src.push([row, k]); };
+  for (const id of ids) draw.info.layers[id === 'bones' ? 'skull' : id]?.parts.forEach((p, k) => put(id, p, ['head'], id, k)); if (draw.body) for (const [id, l] of Object.entries(draw.body.info.layers)) l.parts.forEach((p, k) => put(id, p, p.regions.map(r => REGIONS[r]), 'body-' + id, k));
+  const H = ['wrist-bones', 'hand-bones', 'finger-bones']; draw.info.layers.hand.parts.forEach((p, k) => put('bones', { ...p, id: H[k] }, ['hands'], 'hand', k)); PARTS = [...m.values()]; }
+const part = key => PARTS.find(p => p.key === key), hands = () => (S.only ? [...S.only].some(k => part(k)?.src.some(s => s[0] === 'hand')) : S.on.has('bones') && S.at.has('hands'));
 function paint() {
-  const all = ids.every(i => S.on.has(i)); for (const b of dock.querySelectorAll('[data-layer]')) b.setAttribute('aria-pressed', b.dataset.layer === 'all' ? all : !all && S.on.has(b.dataset.layer));
-  dock.querySelector('[data-do=labels]').setAttribute('aria-pressed', S.labels); for (const k of ['area', 'look', 'fit']) dock.querySelector(`[data-do=${k}]`).setAttribute('aria-expanded', S.pop === k);
-  for (const [i, l] of Object.entries(draw.layers)) l.want = +S.on.has(i);
-  const u = draw.shared; u.uArea.value = AREAS.findIndex(a => a[0] === S.area); u.uCut.value = S.cut[S.area] ?? 0; u.uGlow.value = S.glow; u.uDark.value = S.solid ? 0 : S.dark; draw.solid(S.solid);
-  for (const [i, l] of Object.entries(draw.layers)) l.mesh.material.uniforms.uSel.value = S.sel ? (S.sel.layer === i ? S.sel.k : 99) : -1; for (const h of draw.hands) h.mesh.material.uniforms.uSel.value = S.sel ? (S.sel.layer === 'hands' ? S.sel.k : 99) : -1;
+  const every = all(); for (const b of dock.querySelectorAll('[data-layer]')) b.setAttribute('aria-pressed', !S.only && (b.dataset.layer === 'all' ? every : !every && S.on.has(b.dataset.layer)));
+  dock.querySelector('[data-do=labels]').setAttribute('aria-pressed', S.labels); for (const k of ['area', 'look', 'fit', 'parts']) dock.querySelector(`[data-do=${k}]`).setAttribute('aria-expanded', S.pop === k || (k === 'parts' && S.pop === 'pick'));
+  const n = S.only ? S.only.size : whole() ? 0 : S.at.size, pb = dock.querySelector('[data-do=parts]'); pb.textContent = n ? `Parts ${n}` : 'Parts'; pb.classList.toggle('some', !!n);
+  const layersOn = S.only ? new Set([...S.only].map(k => k.split('/')[0])) : S.on; for (const [i, l] of Object.entries(draw.layers)) l.want = +layersOn.has(i);
+  const u = draw.shared; u.uRegions.value = REGIONS.reduce((s, r, i) => s | (S.at.has(r) || S.only ? 1 << i : 0), 0); draw.pick(S.only && [...S.only].flatMap(k => part(k)?.src || []));
+  u.uArea.value = AREAS.findIndex(a => a[0] === S.area); u.uCut.value = S.cut[S.area] ?? 0; u.uGlow.value = S.glow; u.uDark.value = S.solid ? 0 : S.dark; draw.solid(S.solid);
+  const sel = S.sel && part(S.sel), mark = (mesh, row) => { if (mesh) mesh.material.uniforms.uSel.value = sel ? sel.src.find(s => s[0] === row)?.[1] ?? 250 : -1; }; for (const [i, l] of Object.entries(draw.layers)) { mark(l.mesh, i); mark(l.body, 'body-' + i); } for (const h of draw.hands) mark(h.mesh, 'hand');
 }
+const rowsOf = () => { const t = S.find.trim().toLowerCase(), list = PARTS.filter(p => (t ? (p.name + ' ' + LAYERS[p.layer][0]).toLowerCase().includes(t) : [...p.regions].some(r => S.at.has(r)))); return ids.map(i => [i, list.filter(p => p.layer === i)]).filter(g => g[1].length).map(([i, g]) => `<h3 style="--c:${LAYERS[i][1]}"><i></i>${LAYERS[i][0]}</h3><div class="picks">${g.map(p => `<button data-pick="${p.key}" aria-pressed="${!!S.only?.has(p.key)}">${esc(p.name)}</button>`).join('')}</div>`).join('') || '<p>No part with that name.</p>'; };
 function panel() {
   const p = S.pop; pop.hidden = !p; if (!p) { pop.innerHTML = ''; return paint(); }
   if (p === 'area') pop.innerHTML = `<div class="seg">${AREAS.map(([i, n]) => `<button data-area="${i}" aria-pressed="${S.area === i}">${n}</button>`).join('')}</div>`;
+  if (p === 'parts') pop.innerHTML = `<div class="seg four"><button class="wide" data-place="all" aria-pressed="${!S.only && whole()}">Whole body</button><button class="wide" data-do="pick" aria-pressed="${!!S.only}">${S.only ? `Single parts (${S.only.size})` : 'Pick single parts'}</button>${REGIONS.map(r => `<button data-place="${r}" aria-pressed="${!S.only && !whole() && S.at.has(r)}">${PLACES[r]}</button>`).join('')}</div>${bodyState === 'ready' ? '' : `<p class="fine">${bodyState === 'loading' ? 'The body is still loading; the head already works.' : 'The body did not load. Reload the page to try again.'}</p>`}`;
+  if (p === 'pick') { pop.innerHTML = `<div class="find"><input type="search" placeholder="Search: heart, femur, biceps" aria-label="Search the parts" value="${esc(S.find)}"><button data-do="allparts">${S.only ? 'Show all' : 'Done'}</button></div><div class="list">${rowsOf()}</div>`; }
   if (p === 'look') pop.innerHTML = `<div class="seg two"><button data-solid="0" aria-pressed="${!S.solid}">X-ray</button><button data-solid="1" aria-pressed="${S.solid}">Solid</button></div><label>Glow<input type="range" data-set="glow" min="0.3" max="2" step="0.05" value="${S.glow}"></label><label>Darken me<input type="range" data-set="dark" min="0" max="1" step="0.02" value="${S.dark}"></label>`;
   if (p === 'fit') { const f = fact, sign = v => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v) + '%'; pop.innerHTML = `<p>${f ? 'How wide yours are, next to a typical face:' : 'Not fitted yet. Look straight at the phone with your mouth closed.'}</p>${f ? `<div class="facts">${Object.entries({ Forehead: f.forehead, Cheekbones: f.cheekbones, Jaw: f.jaw, Eyes: f.eyes, Nose: f.nose }).map(([n, v]) => `<div><b>${sign(v)}</b><span>${n}</span></div>`).join('')}</div>` : ''}<div class="seg"><button data-use="yours" aria-pressed="${S.use === 'yours'}">Fitted to me</button><button data-use="plain" aria-pressed="${S.use === 'plain'}">Unfitted</button><button data-do="rescan">Scan again</button></div>`; }
-  if (p === 'card') { const s = S.sel.part; pop.innerHTML = `<div class="card"><h2>${esc(s.name)}</h2><button class="x" data-do="close" aria-label="Close">&#215;</button><button class="say" data-do="say">Hear it <i>${esc(s.say)}</i></button><p>${esc(s.what)}</p></div>`; }
+  if (p === 'card') { const s = part(S.sel), lone = S.only?.size === 1 && S.only.has(s.key); pop.innerHTML = `<div class="card"><h2>${esc(s.name)}</h2><button class="x" data-do="close" aria-label="Close">&#215;</button><button class="say" data-do="say">Hear it <i>${esc(s.say)}</i></button><p>${esc(s.what)}</p><button class="lone" data-do="lone">${lone ? 'Show everything again' : 'Show only this'}</button></div>`; }
   paint();
 }
 const open = p => { if (S.pop === 'card' || p === 'card' || S.sel) { if (p !== 'card') S.sel = null; } S.pop = p; panel(); };
-function choose(layer, k) { const list = layer === 'hands' ? draw.info.layers.hand.parts : draw.info.layers[layer].parts; S.sel = { layer, k, part: list[k] }; open('card'); }
+function choose(key) { S.sel = key; open('card'); }
 ui.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !draw) return; const d = b.dataset;
   if (d.layer) { // with everything on, a tap shows just that one; after that each tap adds or removes one
-    const all = ids.every(i => S.on.has(i)); if (d.layer === 'all') S.on = new Set(ids); else if (all) S.on = new Set([d.layer]); else { S.on.has(d.layer) ? S.on.delete(d.layer) : S.on.add(d.layer); if (!S.on.size) S.on = new Set(ids); }
-    if (S.sel && !S.on.has(S.sel.layer)) open(null); return paint(); }
+    const every = !S.only && all(); S.only = null; if (d.layer === 'all') S.on = new Set(ids); else if (every) S.on = new Set([d.layer]); else { S.on.has(d.layer) ? S.on.delete(d.layer) : S.on.add(d.layer); if (!S.on.size) S.on = new Set(ids); }
+    if (S.sel && !S.on.has(S.sel.split('/')[0])) open(null); else if (S.pop) panel(); return paint(); }
+  if (d.place) { const every = !S.only && whole(); S.only = null; if (d.place === 'all') S.at = new Set(REGIONS); else if (every) S.at = new Set([d.place]); else { S.at.has(d.place) ? S.at.delete(d.place) : S.at.add(d.place); if (!S.at.size) S.at = new Set(REGIONS); } return panel(); }
+  if (d.pick) { S.only ||= new Set(); S.only.has(d.pick) ? S.only.delete(d.pick) : S.only.add(d.pick); if (!S.only.size) S.only = null; b.setAttribute('aria-pressed', !!S.only?.has(d.pick)); pop.querySelector('[data-do=allparts]').textContent = S.only ? 'Show all' : 'Done'; return paint(); }
+  if (d.do === 'pick') return open('pick'); if (d.do === 'allparts') { if (S.only) { S.only = null; S.find = ''; return panel(); } return open(null); }
+  if (d.do === 'lone') { if (S.only?.size === 1 && S.only.has(S.sel)) S.only = null; else S.only = new Set([S.sel]); return panel(); }
   if (d.area) { S.area = d.area; S.touch = null; open(null); if (HOW[d.area]) say(HOW[d.area], 3500); else say(''); return paint(); }
   if (d.solid) { S.solid = d.solid === '1'; return panel(); }
   if (d.use) { S.use = d.use; if (warp) draw.bend((S.use === 'yours' ? warp : plain).data); return panel(); }
-  if (d.do === 'labels') { S.labels = !S.labels; return paint(); } if (d.do === 'flip') return flip(); if (d.do === 'close') return open(null); if (d.do === 'rescan') { S.use = 'yours'; rescan(); return open(null); }
-  if (d.do === 'say') { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(S.sel.part.name.replace(/\(.*\)/, '')); u.rate = 0.8; u.lang = 'en-US'; speechSynthesis.speak(u); } catch {} return; }
-  if (['area', 'look', 'fit'].includes(d.do)) open(S.pop === d.do ? null : d.do);
+  if (d.do === 'labels') { S.labels = !S.labels; return paint(); } if (d.do === 'flip') return flip(); if (d.do === 'hide') { open(null); b.textContent = ui.classList.toggle('bare') ? 'Buttons' : 'Hide'; return; } if (d.do === 'close') return open(null); if (d.do === 'rescan') { S.use = 'yours'; rescan(); return open(null); }
+  if (d.do === 'say') { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(part(S.sel).name.replace(/\(.*\)/, '')); u.rate = 0.8; u.lang = 'en-US'; speechSynthesis.speak(u); } catch {} return; }
+  if (['area', 'look', 'fit', 'parts'].includes(d.do)) open(S.pop === d.do || (d.do === 'parts' && S.pop === 'pick') ? null : d.do);
 });
-ui.addEventListener('input', e => { const k = e.target.dataset.set; if (k) { S[k] = +e.target.value; paint(); } });
-tags.addEventListener('click', e => { const b = e.target.closest('.tip'); if (b) choose(b.dataset.l, +b.dataset.k); });
+ui.addEventListener('input', e => { if (e.target.type === 'search') { S.find = e.target.value; pop.querySelector('.list').innerHTML = rowsOf(); return; } const k = e.target.dataset.set; if (k) { S[k] = +e.target.value; paint(); } });
+tags.addEventListener('click', e => { const b = e.target.closest('.tip'); if (b) choose(b.dataset.key); });
 
 // Dragging on the picture moves the cut, or the lens
-let drag = null; const screenToHead = (dx, dy) => { const z = pose ? -pose.t[2] : 40, k = z / (size[2] * scale); return [dx * k * (S.mirror ? -1 : 1), -dy * k]; };
+let drag = null; const screenToHead = (dx, dy) => { const z = pose ? -pose.t[2] * headK : bodyPts ? -bodyPts[11][2] : 40, k = z / (size[2] * scale); return [dx * k * (S.mirror ? -1 : 1), -dy * k]; };
 canvas.addEventListener('pointerdown', e => { if (!running) return; drag = [e.clientX, e.clientY, S.cut[S.area]]; if (S.area === 'lens') S.touch = [e.clientX, e.clientY]; if (S.pop) open(null); try { canvas.setPointerCapture(e.pointerId); } catch {} });
-canvas.addEventListener('pointermove', e => { if (!drag) return; if (S.area === 'lens') S.touch = [e.clientX, e.clientY]; else if (drag[2] !== undefined) { const [x, y] = screenToHead(e.clientX - drag[0], e.clientY - drag[1]); S.cut[S.area] = clamp(drag[2] + (S.area === 'left' || S.area === 'right' ? x : y), S.area === 'top' || S.area === 'lower' ? -11.5 : -7.5, S.area === 'top' || S.area === 'lower' ? 11 : 7.5); draw.shared.uCut.value = S.cut[S.area]; } });
+canvas.addEventListener('pointermove', e => { if (!drag) return; if (S.area === 'lens') S.touch = [e.clientX, e.clientY]; else if (drag[2] !== undefined) { const [x, y] = screenToHead(e.clientX - drag[0], e.clientY - drag[1]); S.cut[S.area] = clamp(drag[2] + (S.area === 'left' || S.area === 'right' ? x : y), S.area === 'top' || S.area === 'lower' ? -165 : -32, S.area === 'top' || S.area === 'lower' ? 11 : 32); draw.shared.uCut.value = S.cut[S.area]; } });
 for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { drag = null; }); canvas.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
 
 // ---------- camera and trackers
 async function camera() {
   stream?.getTracks().forEach(t => t.stop()); stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: S.mirror ? 'user' : { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
-  if (!video) { video = document.createElement('video'); video.playsInline = true; video.muted = true; video.setAttribute('playsinline', ''); } video.srcObject = stream; await video.play(); canvas.style.transform = S.mirror ? 'scaleX(-1)' : ''; pose = null; rescan();
+  if (!video) { video = document.createElement('video'); video.playsInline = true; video.muted = true; video.setAttribute('playsinline', ''); } video.srcObject = stream; await video.play(); canvas.style.transform = S.mirror ? 'scaleX(-1)' : ''; pose = null; bodyNow = bodyPts = farHead = null; steady.reset(); rescan();
 }
 async function flip() { if (busy || !running) return; busy = true; S.mirror = !S.mirror; try { await camera(); } catch { S.mirror = !S.mirror; try { await camera(); } catch {} say('This phone would not switch cameras', 3000); } busy = false; }
 let vision, files; async function tracker(kind) {
   vision ||= import(LIB + '/vision_bundle.mjs'); const V = await vision; files ||= V.FilesetResolver.forVisionTasks(LIB + '/wasm'); const f = await files;
-  const make = d => kind === 'face' ? V.FaceLandmarker.createFromOptions(f, { baseOptions: { modelAssetPath: MODEL('face_landmarker'), delegate: d }, runningMode: 'VIDEO', numFaces: 1 }) : V.HandLandmarker.createFromOptions(f, { baseOptions: { modelAssetPath: MODEL('hand_landmarker'), delegate: d }, runningMode: 'VIDEO', numHands: 2 });
+  const make = d => kind === 'face' ? V.FaceLandmarker.createFromOptions(f, { baseOptions: { modelAssetPath: MODEL('face_landmarker'), delegate: d }, runningMode: 'VIDEO', numFaces: 1 }) : kind === 'body' ? V.PoseLandmarker.createFromOptions(f, { baseOptions: { modelAssetPath: MODEL('pose_landmarker', 'pose_landmarker_full'), delegate: d }, runningMode: 'VIDEO', numPoses: 1, outputSegmentationMasks: true }) : V.HandLandmarker.createFromOptions(f, { baseOptions: { modelAssetPath: MODEL('hand_landmarker'), delegate: d }, runningMode: 'VIDEO', numHands: 2 });
   try { return await make(q.get('delegate') === 'cpu' ? 'CPU' : 'GPU'); } catch { return make('CPU'); }
 }
 function trouble(e) { const n = e?.name, t = n === 'NotAllowedError' ? 'The camera is blocked. On iPhone: tap the icon left of the web address, choose Website Settings, set Camera to Allow, then reload this page.' : n === 'NotFoundError' ? 'This device has no camera the page can use.' : n === 'NotReadableError' ? 'Another app is using the camera. Close it, then try again.' : 'Something did not load. Check your internet connection and try again.'; start.querySelector('.err')?.remove(); go.before($(`<p class="err">${t}</p>`)); go.disabled = false; go.textContent = 'Try again'; stats.trouble = String(e?.message || e); }
 go.addEventListener('click', async () => {
   go.disabled = true; go.textContent = 'Starting the camera\u2026'; start.querySelector('.err')?.remove();
-  try { await camera(); go.textContent = 'Loading the face tracker\u2026'; face ||= await tracker('face'); start.hidden = true; dock.hidden = false; running = true; stats.state = 'run'; last = performance.now(); requestAnimationFrame(loop); tracker('hand').then(h => { hand = h; }, e => { stats.handTrouble = String(e); }); } catch (e) { stream?.getTracks().forEach(t => t.stop()); trouble(e); }
+  try { await camera(); go.textContent = 'Loading the face tracker\u2026'; face ||= await tracker('face'); start.hidden = true; dock.hidden = false; running = true; stats.state = 'run'; last = performance.now(); requestAnimationFrame(loop); tracker('body').then(b => { bodyTrack = b; }, e => { stats.bodyTrouble = String(e); }).then(() => tracker('hand')).then(h => { hand = h; }, e => { stats.handTrouble = String(e); }); } catch (e) { stream?.getTracks().forEach(t => t.stop()); trouble(e); }
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && running) { video.play().catch(() => {}); last = performance.now(); } });
 
 // ---------- fitting
-function rescan() { if (!draw) return; scan = fit.createScan(draw.info.marks); stranger = 0; }
+function rescan(same = false) { if (!same) { girth.reset(); build?.reset(); } if (!draw) return; scan = fit.createScan(draw.info.marks); stranger = 0; }
 function finish() { const s = scan.shape(); warp = fit.makeWarp(draw.info.marks, s); warp.seen = s; scan = null; fact = warp.facts; if (S.use === 'yours') draw.bend(warp.data); say('Fitted to your face', 1800); stats.range = warp.range; if (S.pop === 'fit') panel(); }
+let lastSeen = null, headK = 1; // how much further off the body tracker puts this person than the face tracker does (they each guess the size of a head)
 const own = () => (warp || plain).marks; // where this person's face points are on the bent head
 
 function look(now) {
-  const w = video.videoWidth, h = video.videoHeight, f = fit.focal(w, h); size = [w, h, f]; const t0 = performance.now(), lm = face.detectForVideo(video, stamp(now)).faceLandmarks[0]; stats.faceMs += (performance.now() - t0 - stats.faceMs) * 0.1;
+  const w = video.videoWidth, h = video.videoHeight, f = fit.focal(w, h); size = [w, h, f]; frame++;
+  // close up the face matters most, further away the body does: the one that matters runs on every picture, the other on every second
+  const near = pose && -pose.t[2] < 75, doBody = bodyTrack && draw.body && (!near || frame % (scan ? 5 : 2) === 1);
+  if (doBody) bodyStep(now, w, h, f); // while a face is being fitted, the face goes first
+  if (near || !bodyNow || frame % 2 === 0) faceStep(now, w, h, f); if ((hands() || S.area === 'lens') && scan && near && frame % 3) return; if (hands() || S.area === 'lens') handStep(now, w, h, f); else for (const x of draw.hands) x.want = 0;
+}
+function bodyStep(now, w, h, f) {
+  const t0 = performance.now(), r = bodyTrack.detectForVideo(video, stamp(now)), lm = r.landmarks[0], wl = r.worldLandmarks[0], J = lm && bodyfit.bodyJoints(lm, wl, w, h, f);
+  if (J) { bodyMiss = 0; lastSeen = lm; const P = steady.step(J); bodyPts = P; build.add(wl, J.see); const k = build.size; stats.size = k;
+    const mask = r.segmentationMasks?.[0]; if (mask && frame % (girth.count < 14 ? 6 : 90) === 0) { const t1 = performance.now(); try { girth.add(bodyfit.measureGirth(mask.getAsFloat32Array(), mask.width, mask.height, J.p, J.see, f, w, h, draw.body.info, k)); } catch (e) { stats.maskTrouble = String(e); } stats.maskMs = performance.now() - t1; }
+    bodyNow = bodyFit(P, steady.see, k, S.use === 'yours' ? girth.limbs() : null); farHead = bodyfit.headFromBody(P, steady.see, draw.body.info.joints, k); }
+  else if (++bodyMiss > 5) { bodyNow = bodyPts = farHead = null; steady.reset(); if (bodyMiss === 40) { girth.reset(); build.reset(); } }
+  r.segmentationMasks?.forEach(m => m.close()); stats.bodyMs = (stats.bodyMs || 0) + (performance.now() - t0 - (stats.bodyMs || 0)) * 0.1; stats.body = !!bodyNow;
+}
+function faceStep(now, w, h, f) {
+  const t0 = performance.now(), lm = face.detectForVideo(video, stamp(now)).faceLandmarks[0]; stats.faceMs += (performance.now() - t0 - stats.faceMs) * 0.1;
   let P = lm && fit.solvePose(lm, own(), w, h, f, pose && { R: pose.raw.R, t: pose.raw.t });
   if (P && P.err > 2.2) P = null; stats.face = !!P;
   if (P) {
-    if (lost > 25) { pose = null; if (warp) rescan(); } lost = 0; stats.err = P.err;
+    if (lost > 25) { pose = null; if (warp) rescan(true); } lost = 0; stats.err = P.err;
     // steady when still, quick when moving
     const raw = P; if (pose) { const m = Math.hypot(P.t[0] - pose.t[0], P.t[1] - pose.t[1], (P.t[2] - pose.t[2]) * 0.4), r = Math.hypot(...P.R.map((v, i) => v - pose.R[i])), a = clamp(0.3 + m * 2.2 + r * 5, 0, 1), R = pose.R.map((v, i) => v + (P.R[i] - v) * a), t = pose.t.map((v, i) => v + (P.t[i] - v) * a); pose = { R: square(R), t, raw }; } else pose = { R: P.R, t: P.t, raw };
     const j = Math.max(0, fit.jawAngle(lm, P, draw.info.marks, own(), draw.info.hinge, w, h, f) - 0.035) * (fit.mouthGap(lm, w, h) > 0.012 ? 1 : 0); jaw += (j - jaw) * 0.55;
     if (scan) { const Q = fit.solvePose(lm, draw.info.marks, w, h, f, null), tip = Q ? scan.add(lm, Q, w, h, f) : 'Hold still'; stats.tip = tip; if (scan.done) finish(); else if (!coachUntil || coachUntil < now) coachText = tip || 'Fitting to your face\u2026'; }
     else if (warp && now - tick > 110) { tick = now; const a = fit.angles(P), Q = Math.abs(a.yaw) < 0.2 && Math.abs(a.pitch) < 0.25 && jaw < 0.03 && fit.solvePose(lm, draw.info.marks, w, h, f, null); if (Q) { const d = fit.faceGap(fit.readShape(lm, Q, draw.info.marks, w, h, f), warp.seen); stats.gap = d; stranger = d > 0.18 ? stranger + 1 : Math.max(0, stranger - 1); if (stranger > 9) rescan(); } } // Somebody else sat down: fit again. Measured: one person moving about reads 0.02 to 0.10, two different people 0.16 to 0.75.
-  } else { lost++; if (lost > 6) { pose = null; if (!coachUntil || coachUntil < now) coachText = hand && draw.hands.some(x => x.on > 0.5) ? '' : 'Show your face or a hand'; } }
-  if (hand && S.on.has('hands') || hand && S.area === 'lens') { const t1 = performance.now(); if (tick2++ % 2 === 0) { const r = hand.detectForVideo(video, stamp(now)); stats.handMs += (performance.now() - t1 - stats.handMs) * 0.1; readHands(r, w, h, f); } } else for (const x of draw.hands) x.want = 0;
+  } else { lost++; if (lost > 6) { pose = null; if (!coachUntil || coachUntil < now) coachText = bodyNow || (hand && draw.hands.some(x => x.on > 0.5)) ? '' : 'Show your face, your body or a hand'; } }
+}
+function handStep(now, w, h, f) {
+  if (hand) { const t1 = performance.now(); if (tick2++ % 2 === 0) { const r = hand.detectForVideo(video, stamp(now)); stats.handMs += (performance.now() - t1 - stats.handMs) * 0.1; readHands(r, w, h, f); } }
 }
 let tick2 = 0, stampLast = 0; const stamp = now => (stampLast = Math.max(stampLast + 1, Math.round(now)));
 const square = R => { const x = [R[0], R[3], R[6]], y = [R[1], R[4], R[7]], n = a => { const l = Math.hypot(...a); return a.map(v => v / l); }, X = n(x), d = X.reduce((s, v, i) => s + v * y[i], 0), Y = n(y.map((v, i) => v - d * X[i])), Z = [X[1] * Y[2] - X[2] * Y[1], X[2] * Y[0] - X[0] * Y[2], X[0] * Y[1] - X[1] * Y[0]]; return [X[0], Y[0], Z[0], X[1], Y[1], Z[1], X[2], Y[2], Z[2]]; };
@@ -108,14 +143,18 @@ function readHands(r, w, h, f) {
 }
 
 // ---------- every picture
+let headNow = null; const near2 = (a, b) => Math.hypot(a[0] / a[2] - b[0] / b[2], a[1] / a[2] - b[1] / b[2]) * -b[2] < 9; // the same wrist, seen by two trackers
 const toScreen = c => { const k = size[2] * scale, x = innerWidth / 2 + (S.mirror ? -1 : 1) * (-k * c[0] / c[2]), y = innerHeight / 2 + k * c[1] / c[2]; return [x, y]; };
-function shownAt(p, x, y) { if (p[1] < -12.8) return false; const c = S.cut[S.area]; return S.area === 'left' ? p[0] > c : S.area === 'right' ? p[0] < c : S.area === 'top' ? p[1] > c : S.area === 'lower' ? p[1] < c : S.area === 'lens' ? !!lens && Math.hypot(x - lens[0], y - lens[1]) < lens[2] : true; }
+function shownAt(p, x, y, head = true) { if (head && p[1] < -12.8) return false; const c = S.cut[S.area]; return S.area === 'left' ? p[0] > c : S.area === 'right' ? p[0] < c : S.area === 'top' ? p[1] > c : S.area === 'lower' ? p[1] < c : S.area === 'lens' ? !!lens && Math.hypot(x - lens[0], y - lens[1]) < lens[2] : true; }
 function loop(now) {
   requestAnimationFrame(loop); const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!running || document.hidden || video.readyState < 2 || !video.videoWidth) return;
   const W = innerWidth, H = innerHeight; draw.size(W, H);
   if (video.currentTime !== seen) { seen = video.currentTime; scale = draw.picture(video, video.videoWidth, video.videoHeight); try { look(now); } catch (e) { stats.trouble = String(e?.stack || e); } } draw.view(size[2], scale);
-  draw.head.visible = !!pose; if (pose) { const { R, t } = pose; draw.head.matrix.set(R[0], R[1], R[2], t[0], R[3], R[4], R[5], t[1], R[6], R[7], R[8], t[2], 0, 0, 0, 1); draw.head.matrixWorldNeedsUpdate = true; draw.shared.uJaw.value = jaw; }
-  for (const h of draw.hands) { h.on += ((h.want && S.on.has('hands') ? 1 : 0) - h.on) * (1 - Math.exp(-dt / 0.08)); h.mesh.visible = h.on > 0.02 && !!h.J; h.mesh.material.uniforms.uOn.value = S.solid ? 1 : h.on; }
+  const ears = bodyPts && (bodyPts[7][2] + bodyPts[8][2]) / 2; headK = pose && ears ? headK + (clamp(ears / pose.t[2], 0.5, 2) - headK) * 0.2 : 1;
+  const H0 = pose ? { m: [0, 1, 2].map(c => [0, 1, 2].map(r => pose.R[r * 3 + c] * headK)), t: pose.t.map(v => v * headK) } : farHead; headNow = H0; draw.head.visible = !!H0; draw.shared.uHeadOn.value = H0 ? 1 : 0;
+  draw.pose(bodyNow, H0, [0, 1].map(i => hands() && draw.hands.some(h => h.want && h.J && bodyPts && near2(h.J[0], bodyPts[15 + i]))));
+  if (H0) { const { m, t } = H0; draw.head.matrix.set(m[0][0], m[1][0], m[2][0], t[0], m[0][1], m[1][1], m[2][1], t[1], m[0][2], m[1][2], m[2][2], t[2], 0, 0, 0, 1); draw.head.matrixWorldNeedsUpdate = true; draw.shared.uJaw.value = pose ? jaw : 0; }
+  for (const h of draw.hands) { h.on += ((h.want && hands() ? 1 : 0) - h.on) * (1 - Math.exp(-dt / 0.08)); h.mesh.visible = h.on > 0.02 && !!h.J; h.mesh.material.uniforms.uOn.value = S.solid ? 1 : h.on; }
   if (S.area === 'lens') { const h = draw.hands.find(x => x.want && x.J), c = pose ? toScreen(pose.t) : [W / 2, H / 2], p = drag && S.touch ? S.touch : h ? toScreen(h.J[8]) : S.touch || c, r = pose ? 7.2 * size[2] * scale / -pose.t[2] : W * 0.3; lens = lens ? [lens[0] + (p[0] - lens[0]) * 0.5, lens[1] + (p[1] - lens[1]) * 0.5, r] : [...p, r]; const d = draw.gl.getPixelRatio(); draw.shared.uLens.value.set((S.mirror ? W - lens[0] : lens[0]) * d, (H - lens[1]) * d, r * d); } else lens = null;
   draw.render(dt); label(W, H, dt);
   const t = coachUntil && coachUntil < now ? '' : coachText; if (coachUntil && coachUntil < now) { coachUntil = 0; coachText = ''; } if (coach.firstChild.textContent !== t) coach.firstChild.textContent = t; coach.hidden = !t; const bar = coach.lastChild, showBar = !!scan && !!pose; bar.hidden = !showBar; if (showBar) bar.firstChild.style.width = Math.min(100, scan.count / 24 * 100) + '%';
@@ -126,20 +165,26 @@ function loop(now) {
 function label(W, H, dt) {
   const d = Math.min(devicePixelRatio, 2); if (lines.width !== Math.round(W * d) || lines.height !== Math.round(H * d)) { lines.width = Math.round(W * d); lines.height = Math.round(H * d); } lx.setTransform(d, 0, 0, d, 0, 0); lx.clearRect(0, 0, W, H);
   if (lens) { lx.strokeStyle = '#ffffff90'; lx.lineWidth = 1.5; lx.beginPath(); lx.arc(lens[0], lens[1], lens[2], 0, 7); lx.stroke(); }
-  const want = new Map(), top = ui.querySelector('.top').getBoundingClientRect().bottom + (coach.hidden ? 8 : 62), low = dock.getBoundingClientRect().top + 14, gap = 25, room = Math.max(2, Math.floor((low - top) / gap));
+  const want = new Map(), top = ui.querySelector('.top').getBoundingClientRect().bottom + (coach.hidden ? 8 : 62), low = (dock.offsetHeight ? dock.getBoundingClientRect().top : H - 34) + 14, gap = 25, room = Math.max(2, Math.floor((low - top) / gap));
   if (S.labels) {
-    const groups = [];
-    if (pose) for (const id of ids) if (id !== 'hands' && S.on.has(id)) { const g = []; draw.info.layers[id].parts.forEach((p, k) => { let best = null; for (const a of p.at) { const s = fit.swing(a, jaw, a[3], draw.info.hinge), b = (S.use === 'yours' && warp ? warp : plain), key = a.join(), m = (b.memo ||= new Map()); let v = m.get(key); if (!v) m.set(key, v = b.move(a)); const c = fit.place(pose, [s[0] + v[0], s[1] + v[1], s[2] + v[2]]), [x, y] = toScreen(c); if (!shownAt(a, x, y) || x < 0 || x > W || y < 0 || y > H) continue; const n = c[2] + (tips.get(id + k)?.a === a ? 0.8 : 0); if (!best || n > best.n) best = { n, x, y, a }; } if (best) g.push({ id: id + k, l: id, k, name: p.name, ...best }); }); if (g.length) groups.push(g); }
-    if (S.on.has('hands')) for (const [i, h] of draw.hands.entries()) if (h.J && h.on > 0.5 && (h.want || h.lm)) { const g = draw.info.layers.hand.parts.map((p, k) => { const c = k === 0 ? h.J[0].map((v, j) => v * 0.8 + h.J[9][j] * 0.2) : k === 1 ? h.J[0].map((v, j) => (v + h.J[9][j]) / 2) : h.J[10], [x, y] = toScreen(c); return { id: 'h' + i + k, l: 'hands', k, name: p.name.replace(/ \(.*/, ''), x, y }; }).filter(t => t.x > 0 && t.x < W && t.y > 0 && t.y < H); if (g.length) groups.push(g); if (i === 0 && draw.hands[1].on > 0.5) break; }
-    const list = []; for (let n = 0; list.length < Math.min(room, 11) * 2 && groups.some(g => g[n]); n++) for (const g of groups) if (g[n]) list.push(g[n]); if (S.sel) for (const g of groups) for (const t of g) if (t.l === S.sel.layer && t.k === S.sel.k && !list.includes(t)) list.unshift(t);
-    const mid = pose ? toScreen(pose.t)[0] : W / 2, kept = list.slice(0, room * 2); for (const t of kept) t.rank = t.x + ((tips.get(t.id)?.side || 0) * 14); kept.sort((a, b) => a.rank - b.rank); const nl = clamp(kept.filter(t => t.rank < mid).length, Math.max(kept.length - room, Math.floor(kept.length * 0.4)), Math.min(room, Math.ceil(kept.length * 0.6)));
+    const groups = [], taken = new Set(), wanted = S.only ? [...new Set([...S.only].map(k => k.split('/')[0]))] : [...S.on], ok = p => (S.only ? S.only.has(p.key) : true), zoom = size[2] * scale;
+    for (const id of wanted) { const g = []; // a tag needs room: a part that is only a speck on the screen gets none
+      if (headNow && (S.only || S.at.has('head'))) { const px = 2 * zoom / -headNow.t[2]; if (px > 9 || S.only) (draw.info.layers[id === 'bones' ? 'skull' : id]?.parts || []).forEach(p => { const key = id + '/' + p.id; if (!ok({ key })) return; let best = null; for (const a of p.at) { const j = pose ? jaw : 0, s = fit.swing(a, j, a[3], draw.info.hinge), bw = (S.use === 'yours' && warp ? warp : plain), mk = a.join(), m = (bw.memo ||= new Map()); let v = m.get(mk); if (!v) m.set(mk, v = bw.move(a)); const c = bodyfit.move([headNow], [s[0] + v[0], s[1] + v[1], s[2] + v[2]], [[0, 1]]), [x, y] = toScreen(c); if (!shownAt(a, x, y) || x < 0 || x > W || y < 0 || y > H) continue; const n = c[2] + (tips.get(key)?.a === a ? 0.8 : 0); if (!best || n > best.n) best = { n, x, y, a }; } if (best) { taken.add(key); g.push({ id: key, name: p.name, px, ...best }); } }); }
+      if (bodyNow && draw.body) (draw.body.info.layers[id]?.parts || []).forEach(p => { const key = id + '/' + p.id; if (taken.has(key) || !ok({ key })) return; let best = null; for (const a of p.at) { if (!S.only && !S.at.has(REGIONS[a.g])) continue; if (a.w.some(([l]) => bodyNow.seen[l] < 0.5)) continue; const c = bodyfit.move(draw.body.limbs, a.p, a.w), [x, y] = toScreen(c); if (!shownAt(a.p, x, y, false) || x < 0 || x > W || y < 0 || y > H) continue; const n = c[2] + (tips.get(key)?.a === a ? 3 : 0); if (!best || n > best.n) best = { n, x, y, a, px: a.r * zoom / -c[2] }; } if (best && (best.px > 6 || S.only)) { taken.add(key); g.push({ id: key, name: p.name, ...best }); } });
+      g.sort((a, b) => b.px + (tips.has(b.id) ? 6 : 0) - a.px - (tips.has(a.id) ? 6 : 0)); if (g.length) groups.push(g); }
+    if (hands()) for (const h of draw.hands) if (h.J && h.on > 0.5) { const g = ['wrist-bones', 'hand-bones', 'finger-bones'].map((pid, k) => { const c = k === 0 ? h.J[0].map((v, j) => v * 0.8 + h.J[9][j] * 0.2) : k === 1 ? h.J[0].map((v, j) => (v + h.J[9][j]) / 2) : h.J[10], [x, y] = toScreen(c), key = 'bones/' + pid; return { id: key, name: draw.info.layers.hand.parts[k].name.replace(/ \(.*/, ''), x, y }; }).filter(t => t.x > 0 && t.x < W && t.y > 0 && t.y < H && !taken.has(t.id) && ok({ key: t.id })); g.forEach(t => taken.add(t.id)); if (g.length) groups.push(g); }
+    const list = []; for (let n = 0; list.length < Math.min(room, 11) * 2 && groups.some(g => g[n]); n++) for (const g of groups) if (g[n]) list.push(g[n]); if (S.sel) for (const g of groups) for (const t of g) if (t.id === S.sel && !list.includes(t)) list.unshift(t);
+    const mid = pose && !bodyNow ? toScreen(pose.t)[0] : bodyNow ? toScreen(bodyNow.sh)[0] : W / 2, kept = list.slice(0, room * 2); for (const t of kept) t.rank = t.x + ((tips.get(t.id)?.side || 0) * 14); kept.sort((a, b) => a.rank - b.rank); const nl = clamp(kept.filter(t => t.rank < mid).length, Math.max(kept.length - room, Math.floor(kept.length * 0.4)), Math.min(room, Math.ceil(kept.length * 0.6)));
     [kept.slice(0, nl), kept.slice(nl)].forEach((L, s) => { L.sort((a, b) => a.y - b.y); let y = top + gap / 2; for (const t of L) { t.side = s ? 1 : -1; t.want = Math.max(y, t.y); y = t.want + gap; } y = low - gap / 2; for (let i = L.length - 1; i >= 0; i--) { L[i].want = Math.min(L[i].want, y); y = L[i].want - gap; want.set(L[i].id, L[i]); } });
   }
   for (const [id, t] of tips) if (!want.has(id)) { t.el.remove(); tips.delete(id); }
-  const floor = { '-1': -99, 1: -99 }; for (const [id, t] of [...want].sort((a, b) => a[1].want - b[1].want)) { let o = tips.get(id); if (!o) { o = { el: $(`<button class="tip" data-l="${t.l}" data-k="${t.k}">${esc(t.name)}</button>`), y: t.want }; tags.append(o.el); o.w = o.el.offsetWidth; tips.set(id, o); } if (o.side !== t.side) { o.side = t.side; o.el.classList.toggle('r', t.side > 0); o.y = t.want; } o.a = t.a; o.y = Math.max(o.y + (t.want - o.y) * (1 - Math.exp(-dt / 0.09)), floor[t.side] + 24.5); floor[t.side] = o.y; const hot = S.sel?.layer === t.l && S.sel.k === t.k, x = t.side < 0 ? 5 : W - 5 - o.w; o.el.classList.toggle('sel', hot); o.el.style.transform = `translate(${x.toFixed(1)}px,${(o.y - 13).toFixed(1)}px)`;
+  const floor = { '-1': -99, 1: -99 }, inOrder = [...want].sort((a, b) => a[1].want - b[1].want); for (const [id, t] of inOrder) { let o = tips.get(id); if (!o) { o = { el: $(`<button class="tip" data-key="${t.id}">${esc(t.name.length > 17 ? t.name.replace(/ \(.*/, '') : t.name)}</button>`), y: t.want }; tags.append(o.el); o.w = o.el.offsetWidth; tips.set(id, o); } if (o.side !== t.side) { o.side = t.side; o.el.classList.toggle('r', t.side > 0); o.y = t.want; } o.a = t.a; o.y = Math.max(o.y + (t.want - o.y) * (1 - Math.exp(-dt / 0.09)), floor[t.side] + 24.5); floor[t.side] = o.y; }
+  const roof = { '-1': low - 14, 1: low - 14 }; for (const [id, t] of inOrder.reverse()) { const o = tips.get(id); o.y = Math.min(o.y, roof[t.side]); roof[t.side] = o.y - 24.5; const hot = S.sel === t.id, x = t.side < 0 ? 5 : W - 5 - o.w; o.el.classList.toggle('sel', hot); o.el.style.transform = `translate(${x.toFixed(1)}px,${(o.y - 13).toFixed(1)}px)`;
     const ex = t.side < 0 ? x + o.w + 1 : x - 1, bx = ex - t.side * 8; lx.strokeStyle = hot ? '#ff8a6e' : '#ffffffa8'; lx.lineWidth = hot ? 2 : 1; lx.beginPath(); lx.moveTo(ex, o.y); lx.lineTo(bx, o.y); lx.lineTo(t.x, t.y); lx.stroke(); lx.fillStyle = hot ? '#ff8a6e' : '#fff'; lx.beginPath(); lx.arc(t.x, t.y, hot ? 3.5 : 2, 0, 7); lx.fill(); }
 }
 
 // ---------- begin
-try { draw = await createDrawing(canvas); handFit = createHandFit(draw.info.layers.hand); plain = fit.noWarp(draw.info.marks); paint(); go.disabled = false; go.textContent = 'Turn on the camera'; if (!navigator.mediaDevices?.getUserMedia) trouble({ name: 'NotFoundError' }); } catch (e) { trouble(e); go.addEventListener('click', () => location.reload(), { capture: true }); }
-window.__xray = { S, stats, draw, fit, get pose() { return pose; }, get jaw() { return jaw; }, get warp() { return warp; }, get scan() { return scan; }, get tips() { return tips; }, get lens() { return lens; }, open, paint };
+try { draw = await createDrawing(canvas); handFit = createHandFit(draw.info.layers.hand); plain = fit.noWarp(draw.info.marks); register(); paint();
+  draw.addBody().then(b => { bodyFit = bodyfit.createBodyFit(b); build = bodyfit.createBuild(b.seen); bodyState = 'ready'; register(); if (S.pop === 'parts') panel(); else paint(); }, e => { bodyState = 'failed'; stats.bodyTrouble = String(e); });
+  go.disabled = false; go.textContent = 'Turn on the camera'; if (!navigator.mediaDevices?.getUserMedia) trouble({ name: 'NotFoundError' }); } catch (e) { trouble(e); go.addEventListener('click', () => location.reload(), { capture: true }); }
+window.__xray = { bodyfit, stamp, get lastSeen() { return lastSeen; }, get bodyTrack() { return bodyTrack; }, get size() { return size; }, get video() { return video; }, get bodyNow() { return bodyNow; }, get bodyPts() { return bodyPts; }, get parts() { return PARTS; }, get girth() { return girth; }, get build() { return build; }, get bodyState() { return bodyState; }, get headNow() { return headNow; }, S, stats, draw, fit, get pose() { return pose; }, get jaw() { return jaw; }, get warp() { return warp; }, get scan() { return scan; }, get tips() { return tips; }, get lens() { return lens; }, open, paint };
