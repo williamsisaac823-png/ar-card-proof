@@ -96,7 +96,7 @@ export async function createDrawing(canvas, base = 'xray/') {
     // list: [[row name, part number], ...] or null for no picking
     pick(list) { shared.uPicking.value = list ? 1 : 0; picks.fill(0); for (const [r, k] of list || []) if (rows[r] !== undefined) picks[rows[r] * 256 + k] = 255; pickTex.needsUpdate = true; },
     size(w, h) { if (w === W && h === H) return; W = w; H = h; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); },
-    // the newest camera picture. The tracker looks at the same picture, so the bones never trail behind the face.
+    // the newest camera picture. It must be a frozen copy, the one the trackers read, never the running video: then the bones never trail behind the face.
     picture(src, w, h) { if (src.width !== w || src.height !== h) { src.width = w; src.height = h; film.dispose(); } film.image = src; film.needsUpdate = true; back.visible = true; const k = Math.max(W / w, H / h); back.material.uniforms.s.value.set(W / (w * k), H / (h * k)); return k; },
     view(f, scale) { const fov = 2 * Math.atan(H / 2 / (f * scale)) * 180 / Math.PI; if (Math.abs(cam.fov - fov) > 1e-3) { cam.fov = fov; cam.updateProjectionMatrix(); } },
     bend(data, now) { from = warpNow.slice(); to = data; mix = now ? 1 : 0; if (now) { warpNow.set(to); fill(); } },

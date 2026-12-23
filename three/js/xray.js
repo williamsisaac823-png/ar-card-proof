@@ -102,23 +102,32 @@ function finish() { const s = scan.shape(); warp = fit.makeWarp(draw.info.marks,
 let lastSeen = null, headK = 1; // how much further off the body tracker puts this person than the face tracker does (they each guess the size of a head)
 const own = () => (warp || plain).marks; // where this person's face points are on the bent head
 
+// One frozen copy of the camera picture, for every tracker and for the screen. The video itself moves on while the trackers work, and then the bones trail behind.
+const still = document.createElement('canvas'), stillX = still.getContext('2d', { alpha: false }); let bodyTime = 0, earsAtFace = null, faceAtBody = null; const earMid = () => bodyPts && [0, 1, 2].map(k => (bodyPts[7][k] + bodyPts[8][k]) / 2);
 function look(now) {
   const w = video.videoWidth, h = video.videoHeight, f = fit.focal(w, h); size = [w, h, f]; frame++;
   // close up the face matters most, further away the body does: the one that matters runs on every picture, the other on every second
   const near = pose && -pose.t[2] < 75, doBody = bodyTrack && draw.body && (!near || frame % (scan ? 5 : 2) === 1);
   if (doBody) bodyStep(now, w, h, f); // while a face is being fitted, the face goes first
-  if (near || !bodyNow || frame % 2 === 0) faceStep(now, w, h, f); if ((hands() || S.area === 'lens') && scan && near && frame % 3) return; if (hands() || S.area === 'lens') handStep(now, w, h, f); else for (const x of draw.hands) x.want = 0;
+  const doFace = near || !bodyNow || frame % 2 === 0; if (doFace) faceStep(now, w, h, f);
+  // the tracker that sat this picture out is moved along with the one that did not
+  const E = earMid(); if (doFace) { if (!doBody && bodyNow && faceAtBody && pose) { const d = pose.t.map((v, i) => (v - faceAtBody[i]) * headK); if (Math.hypot(...d) < 12) { bodyNow = { ...bodyNow, limbs: bodyNow.limbs.map(l => ({ m: l.m, t: l.t.map((v, i) => v + d[i]) })) }; faceAtBody = [...pose.t]; } } earsAtFace = E; } else if (doBody && pose && E && earsAtFace) { pose = { ...pose, t: pose.t.map((v, i) => v + (E[i] - earsAtFace[i]) / headK) }; earsAtFace = E; }
+  if (doBody) faceAtBody = pose && [...pose.t];
+  // a face left behind by a jump must not leave a skull hanging in the air
+  if (pose && E && Math.min(steady.see[7], steady.see[8]) > 0.5 && Math.hypot(pose.t[0] / pose.t[2] - E[0] / E[2], pose.t[1] / pose.t[2] - E[1] / E[2]) * -E[2] > 9 * (build.size || 1)) { pose = null; lost = Math.max(lost, 7); }
+  if ((hands() || S.area === 'lens') && scan && near && frame % 3) return; // from more than about a metre the fingers are too small to read well, and a hand read late hangs beside the arm: the body's own hand bones stay on
+  const far = bodyNow && S.area !== 'lens' && Math.min(-bodyPts[15][2], -bodyPts[16][2]) > 110; if ((hands() || S.area === 'lens') && !far) handStep(now, w, h, f); else for (const x of draw.hands) { x.want = 0; if (far) x.on = 0; }
 }
 function bodyStep(now, w, h, f) {
-  const t0 = performance.now(), r = bodyTrack.detectForVideo(video, stamp(now)), lm = r.landmarks[0], wl = r.worldLandmarks[0], J = lm && bodyfit.bodyJoints(lm, wl, w, h, f);
-  if (J) { bodyMiss = 0; lastSeen = lm; const P = steady.step(J); bodyPts = P; build.add(wl, J.see); const k = build.size; stats.size = k;
+  const t0 = performance.now(), r = bodyTrack.detectForVideo(still, stamp(now)), lm = r.landmarks[0], wl = r.worldLandmarks[0], J = lm && bodyfit.bodyJoints(lm, wl, w, h, f);
+  if (J) { bodyMiss = 0; lastSeen = lm; const P = steady.step(J, clamp((now - bodyTime) / 1000, 1 / 60, 0.15)); bodyTime = now; bodyPts = P; build.add(wl, J.see); const k = build.size; stats.size = k;
     const mask = r.segmentationMasks?.[0]; if (mask && frame % (girth.count < 14 ? 6 : 90) === 0) { const t1 = performance.now(); try { girth.add(bodyfit.measureGirth(mask.getAsFloat32Array(), mask.width, mask.height, J.p, J.see, f, w, h, draw.body.info, k)); } catch (e) { stats.maskTrouble = String(e); } stats.maskMs = performance.now() - t1; }
     bodyNow = bodyFit(P, steady.see, k, S.use === 'yours' ? girth.limbs() : null); farHead = bodyfit.headFromBody(P, steady.see, draw.body.info.joints, k); }
   else if (++bodyMiss > 5) { bodyNow = bodyPts = farHead = null; steady.reset(); if (bodyMiss === 40) { girth.reset(); build.reset(); } }
   r.segmentationMasks?.forEach(m => m.close()); stats.bodyMs = (stats.bodyMs || 0) + (performance.now() - t0 - (stats.bodyMs || 0)) * 0.1; stats.body = !!bodyNow;
 }
 function faceStep(now, w, h, f) {
-  const t0 = performance.now(), lm = face.detectForVideo(video, stamp(now)).faceLandmarks[0]; stats.faceMs += (performance.now() - t0 - stats.faceMs) * 0.1;
+  const t0 = performance.now(), lm = face.detectForVideo(still, stamp(now)).faceLandmarks[0]; stats.faceMs += (performance.now() - t0 - stats.faceMs) * 0.1;
   let P = lm && fit.solvePose(lm, own(), w, h, f, pose && { R: pose.raw.R, t: pose.raw.t });
   if (P && P.err > 2.2) P = null; stats.face = !!P;
   if (P) {
@@ -131,7 +140,7 @@ function faceStep(now, w, h, f) {
   } else { lost++; if (lost > 6) { pose = null; if (!coachUntil || coachUntil < now) coachText = bodyNow || (hand && draw.hands.some(x => x.on > 0.5)) ? '' : 'Show your face, your body or a hand'; } }
 }
 function handStep(now, w, h, f) {
-  if (hand) { const t1 = performance.now(); if (tick2++ % 2 === 0) { const r = hand.detectForVideo(video, stamp(now)); stats.handMs += (performance.now() - t1 - stats.handMs) * 0.1; readHands(r, w, h, f); } }
+  if (hand) { const t1 = performance.now(); if (tick2++ % 2 === 0) { const r = hand.detectForVideo(still, stamp(now)); stats.handMs += (performance.now() - t1 - stats.handMs) * 0.1; readHands(r, w, h, f); } }
 }
 let tick2 = 0, stampLast = 0; const stamp = now => (stampLast = Math.max(stampLast + 1, Math.round(now)));
 const square = R => { const x = [R[0], R[3], R[6]], y = [R[1], R[4], R[7]], n = a => { const l = Math.hypot(...a); return a.map(v => v / l); }, X = n(x), d = X.reduce((s, v, i) => s + v * y[i], 0), Y = n(y.map((v, i) => v - d * X[i])), Z = [X[1] * Y[2] - X[2] * Y[1], X[2] * Y[0] - X[0] * Y[2], X[0] * Y[1] - X[1] * Y[0]]; return [X[0], Y[0], Z[0], X[1], Y[1], Z[1], X[2], Y[2], Z[2]]; };
@@ -149,7 +158,7 @@ function shownAt(p, x, y, head = true) { if (head && p[1] < -12.8) return false;
 function loop(now) {
   requestAnimationFrame(loop); const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!running || document.hidden || video.readyState < 2 || !video.videoWidth) return;
   const W = innerWidth, H = innerHeight; draw.size(W, H);
-  if (video.currentTime !== seen) { seen = video.currentTime; scale = draw.picture(video, video.videoWidth, video.videoHeight); try { look(now); } catch (e) { stats.trouble = String(e?.stack || e); } } draw.view(size[2], scale);
+  if (video.currentTime !== seen) { seen = video.currentTime; const w = video.videoWidth, h = video.videoHeight; if (still.width !== w || still.height !== h) { still.width = w; still.height = h; } stillX.drawImage(video, 0, 0, w, h); scale = draw.picture(still, w, h); try { look(now); } catch (e) { stats.trouble = String(e?.stack || e); } } draw.view(size[2], scale);
   const ears = bodyPts && (bodyPts[7][2] + bodyPts[8][2]) / 2; headK = pose && ears ? headK + (clamp(ears / pose.t[2], 0.5, 2) - headK) * 0.2 : 1;
   const H0 = pose ? { m: [0, 1, 2].map(c => [0, 1, 2].map(r => pose.R[r * 3 + c] * headK)), t: pose.t.map(v => v * headK) } : farHead; headNow = H0; draw.head.visible = !!H0; draw.shared.uHeadOn.value = H0 ? 1 : 0;
   draw.pose(bodyNow, H0, [0, 1].map(i => hands() && draw.hands.some(h => h.want && h.J && bodyPts && near2(h.J[0], bodyPts[15 + i]))));
@@ -187,4 +196,4 @@ function label(W, H, dt) {
 try { draw = await createDrawing(canvas); handFit = createHandFit(draw.info.layers.hand); plain = fit.noWarp(draw.info.marks); register(); paint();
   draw.addBody().then(b => { bodyFit = bodyfit.createBodyFit(b); build = bodyfit.createBuild(b.seen); bodyState = 'ready'; register(); if (S.pop === 'parts') panel(); else paint(); }, e => { bodyState = 'failed'; stats.bodyTrouble = String(e); });
   go.disabled = false; go.textContent = 'Turn on the camera'; if (!navigator.mediaDevices?.getUserMedia) trouble({ name: 'NotFoundError' }); } catch (e) { trouble(e); go.addEventListener('click', () => location.reload(), { capture: true }); }
-window.__xray = { bodyfit, stamp, get lastSeen() { return lastSeen; }, get bodyTrack() { return bodyTrack; }, get size() { return size; }, get video() { return video; }, get bodyNow() { return bodyNow; }, get bodyPts() { return bodyPts; }, get parts() { return PARTS; }, get girth() { return girth; }, get build() { return build; }, get bodyState() { return bodyState; }, get headNow() { return headNow; }, S, stats, draw, fit, get pose() { return pose; }, get jaw() { return jaw; }, get warp() { return warp; }, get scan() { return scan; }, get tips() { return tips; }, get lens() { return lens; }, open, paint };
+window.__xray = { bodyfit, stamp, get lastSeen() { return lastSeen; }, get bodyTrack() { return bodyTrack; }, get size() { return size; }, get video() { return still; }, get bodyNow() { return bodyNow; }, get bodyPts() { return bodyPts; }, get parts() { return PARTS; }, get girth() { return girth; }, get build() { return build; }, get bodyState() { return bodyState; }, get headNow() { return headNow; }, S, stats, draw, fit, get pose() { return pose; }, get jaw() { return jaw; }, get warp() { return warp; }, get scan() { return scan; }, get tips() { return tips; }, get lens() { return lens; }, open, paint };
