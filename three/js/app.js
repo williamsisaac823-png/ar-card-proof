@@ -1,15 +1,15 @@
 // Ties one page together. <body data-mode> says which version this is:
 //   ar    = pinned in the room, touch only     hands = selfie camera, hand gestures     both = pinned in the room AND hand gestures
+//   view  = no camera at all: the model on a dark background, turned and zoomed with the fingers (viewer.js)
 import * as THREE from 'three';
 import { flatStage, roomStage, askMotion } from './stage.js';
 import { createSpecimen } from './specimen.js';
 import { createStudy } from './study.js';
-import { createHandTracker } from './handtrack.js';
 import { createGestures } from './gestures.js';
 import { groundShadow } from './look.js';
 
-const VERSION = 'three versions, build 3';
-const mode = document.body.dataset.mode, wantsRoom = mode !== 'hands', wantsHands = mode !== 'ar';
+const VERSION = 'four versions, build 4';
+const mode = document.body.dataset.mode, viewing = mode === 'view', wantsRoom = mode === 'ar' || mode === 'both', wantsHands = mode === 'hands' || mode === 'both';
 const q = new URLSearchParams(location.search), ui = document.getElementById('ui'), backdrop = document.getElementById('backdrop');
 const COPY = {
   ar: { h: 'Walk around it', li: ['Point your phone at a floor, bed or table.', 'Tap <b>Put it here</b>. It stays there while you move.', 'Tap a part to read about it. Swipe to turn it, pinch to resize.'], go: 'Start AR' },
@@ -24,12 +24,14 @@ const specimen = createSpecimen(), gestures = createGestures({ lossMs: wantsRoom
 const goal = { p: v(), q: quat(), s: 0.8 };       // where the model should be; the picture eases toward it
 let stage = null, live = false, placing = false, placed = false, onSurface = false, floor = 0, hand = null, tracker = null, trackerState = '', startedAt = 0, taught = 0, busy = false, lastDetect = 0, farSide = null;
 let held = null, notice = '', lastSeen = 0, stats = { fps: 0, hands: 0, ms: 0 };
+let viewer = null; // only on the Viewer page: it moves the picture there, instead of the easing in frame()
 
 const study = createStudy({
   root: ui, cards, onCard: openCard,
-  onPick: id => { specimen.select(id); farSide = id; if (id) face(id); },
-  onTags: on => specimen.colours(on),
-  onQuizPart: id => { specimen.select(id); farSide = id; face(id); },
+  onPick: id => { specimen.select(id); farSide = id; if (viewer) viewer.onPick(id); else if (id) face(id); },
+  onTags: on => { specimen.colours(on); viewer?.wake(); },
+  onQuizPart: id => { specimen.select(id); farSide = id; if (viewer) viewer.onPick(id); else face(id); },
+  partsText: viewing ? () => 'Parts' : undefined, // in the Viewer the button sits in a row of buttons, so it keeps its width
 });
 const placeBtn = Object.assign(document.createElement('button'), { className: 'place', textContent: 'Put it here', hidden: true });
 const moveBtn = Object.assign(document.createElement('button'), { className: 'chip move', textContent: 'Move it', hidden: true });
@@ -44,7 +46,8 @@ async function openCard(card) {
   try { if (!await specimen.load(card)) return; notice = ''; study.setCard(card); farSide = null; } // the names change only when the model has
   catch (e) { console.error(e); notice = 'That model did not load. Check your signal and pick the card again.'; setTimeout(() => { notice = ''; }, 6000); return; }
   finally { clearTimeout(slow); }
-  if (stage?.kind === 'room') { if (placed && onSurface) goal.p.y = floor + specimen.height() * goal.s / 2; } else home();
+  if (viewer) { viewer.cardChanged(); const u = new URL(location.href); u.searchParams.set('card', card.id); history.replaceState(null, '', u); } // a reload comes back to this card
+  else if (stage?.kind === 'room') { if (placed && onSurface) goal.p.y = floor + specimen.height() * goal.s / 2; } else home();
 }
 function home() {
   const h = 2 * 3.2 * Math.tan(18 * Math.PI / 180), w = h * innerWidth / innerHeight;
@@ -79,6 +82,7 @@ function reach(x, y) {
   if (!(x1 > x0)) return false; // an oval round the model, a thumb's width bigger
   return ((x - (x0 + x1) / 2) / ((x1 - x0) / 2 + 30)) ** 2 + ((y - (y0 + y1) / 2) / ((y1 - y0) / 2 + 30)) ** 2 < 1;
 }
+const hitAt = (x, y) => { ray.setFromCamera({ x: x / innerWidth * 2 - 1, y: 1 - y / innerHeight * 2 }, stage.camera); return specimen.pick(ray); };
 function pickAt(x, y) {
   if (!specimen.card) return; ray.setFromCamera({ x: x / innerWidth * 2 - 1, y: 1 - y / innerHeight * 2 }, stage.camera);
   const h = specimen.pick(ray); let best = h?.part || null;
@@ -162,8 +166,17 @@ function advice(m, now) {
   if (!(taught & 4)) return stage.kind === 'room' ? 'Hand closer to the phone = bigger' : 'Hand closer = bigger, further = smaller'; return 'Now pinch the blue button in the air';
 }
 
+// The Viewer's picture. The fingers move a lens (viewer.js); nothing here eases. A picture is drawn only when something changed.
+function viewFrame(dt, now) {
+  const cam = stage.camera; viewer.step(dt, now); specimen.update(dt); study.coach(notice || viewer.advice(now));
+  if (!viewer.awake(now)) return false;
+  cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+  if (specimen.card) study.layout(point, middle().x, dt, viewer.low);
+  if (dbg) dbg.textContent = `${VERSION}\nfps ${stats.fps.toFixed(0)}  zoom ${viewer.pose.zoom.toFixed(2)}  ${viewer.orbit.mode}`;
+}
 function frame(dt, now) {
   if (!stage?.camera) return; stats.fps += ((dt ? 1 / dt : 0) - stats.fps) * 0.05;
+  if (viewer) return viewFrame(dt, now);
   const cam = stage.camera, r = specimen.root; cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
   if (!live) goal.q.premultiply(Q.setFromAxisAngle(UP, dt * 0.35));
   if (live && placing) { aimAtSurface(); placeBtn.disabled = stage.tracking !== 'NORMAL' && now - startedAt < 6000; }
@@ -184,20 +197,20 @@ function frame(dt, now) {
 const dbg = q.has('debug') ? ui.appendChild(Object.assign(document.createElement('div'), { className: 'dbg' })) : null;
 
 // ---------- starting ----------
-const freshCanvas = () => { const old = document.getElementById('view'), c = document.createElement('canvas'); c.id = 'view'; old.replaceWith(c); wireTouch(c); return c; };
+const freshCanvas = () => { const old = document.getElementById('view'), c = document.createElement('canvas'); c.id = 'view'; old.replaceWith(c); if (viewer) viewer.wire(c); else wireTouch(c); return c; };
 function moveIn(s) { stage = s; s.scene.add(specimen.root); if (s.kind === 'room') s.scene.add(shadow); }
-async function desk(withCamera) { stage?.stop(); stage = null; moveIn(await flatStage({ canvas: freshCanvas(), backdrop, withCamera, onFrame: frame })); home(); }
+async function desk(withCamera) { stage?.stop(); stage = null; moveIn(await flatStage({ canvas: freshCanvas(), backdrop, withCamera, onFrame: frame, lens: !!viewer })); if (viewer) stage.onRestore = () => viewer.wake(3000); else home(); }
 
-const intro = document.createElement('section'); intro.className = 'start';
-intro.innerHTML = `<a class="chip back" href="./" aria-label="Back to the three versions">&#8592;</a><h1>${COPY.h}</h1><ol>${COPY.li.map(l => `<li>${l}</li>`).join('')}</ol><p class="err" role="alert" hidden></p><button class="go">${COPY.go}</button><button class="plain">Look at it without the camera</button>${wantsRoom ? '<p class="fine">Room tracking: XR Engine by Niantic Spatial, Inc., © 2026, all rights reserved, provided without warranty under the <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>. <a href="./#credits">All credits</a></p>' : ''}`;
-ui.append(intro); const err = intro.querySelector('.err'), go = intro.querySelector('.go'), plain = intro.querySelector('.plain');
+const intro = document.createElement('section'); intro.className = 'start'; // the Viewer has no start screen: there is nothing to ask for
+if (!viewing) intro.innerHTML = `<a class="chip back" href="./" aria-label="Back to all versions">&#8592;</a><h1>${COPY.h}</h1><ol>${COPY.li.map(l => `<li>${l}</li>`).join('')}</ol><p class="err" role="alert" hidden></p><button class="go">${COPY.go}</button><button class="plain">Look at it without the camera</button>${wantsRoom ? '<p class="fine">Room tracking: XR Engine by Niantic Spatial, Inc., © 2026, all rights reserved, provided without warranty under the <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>. <a href="./#credits">All credits</a></p>' : ''}`;
+if (!viewing) ui.append(intro); const err = intro.querySelector('.err'), go = intro.querySelector('.go'), plain = intro.querySelector('.plain');
 const WHY = {
   motion: 'Safari was told not to share motion, so it cannot tell where the phone is. Close this tab, open the link again and tap Allow.',
   NotAllowedError: 'The camera is blocked for this page. In Safari tap the page menu left of the address, then Website Settings, then Camera: Allow. Then reload.',
   nocamera: 'This browser does not give pages a camera. Open the link in Safari.', camera: 'The camera did not start. Close other apps that use it, check that Safari may use the camera, then reload.',
   engine: 'The room tracker did not start here. It needs a phone, in Safari or Chrome, with a good signal.',
 };
-async function loadTracker() { if (window.__hands) { trackerState = 'ready'; return; } trackerState = 'Getting hand control ready…'; try { tracker = await createHandTracker({ delegate: q.get('delegate')?.toUpperCase() }); trackerState = 'ready'; } catch (e) { console.error(e); trackerState = 'Hand control did not load. Touch still works.'; } }
+async function loadTracker() { if (window.__hands) { trackerState = 'ready'; return; } trackerState = 'Getting hand control ready…'; try { const { createHandTracker } = await import('./handtrack.js'); tracker = await createHandTracker({ delegate: q.get('delegate')?.toUpperCase() }); trackerState = 'ready'; } catch (e) { console.error(e); trackerState = 'Hand control did not load. Touch still works.'; } }
 function begin() { live = true; startedAt = performance.now(); intro.remove(); ui.classList.add('live'); navigator.wakeLock?.request('screen').catch(() => {}); }
 async function start() {
   if (busy) return; busy = true; go.disabled = plain.disabled = true; go.textContent = 'Starting…'; err.hidden = true;
@@ -209,8 +222,8 @@ async function start() {
     console.error(e); err.textContent = WHY[e.kind] || WHY[e.name] || WHY.camera; err.hidden = false; backdrop.hidden = false; await desk(false);
   } finally { busy = false; go.disabled = plain.disabled = false; go.textContent = COPY.go; }
 }
-go.addEventListener('click', start);
-plain.addEventListener('click', async () => { if (busy) return; busy = true; if (stage?.kind !== 'flat') await desk(false); home(); study.showParts(); begin(); trackerState = window.__hands ? 'ready' : 'Swipe to turn it, pinch to resize'; busy = false; });
+go?.addEventListener('click', start);
+plain?.addEventListener('click', async () => { if (busy) return; busy = true; if (stage?.kind !== 'flat') await desk(false); home(); study.showParts(); begin(); trackerState = window.__hands ? 'ready' : 'Swipe to turn it, pinch to resize'; busy = false; });
 document.addEventListener('visibilitychange', () => {
   if (!live || !stage) return; const drop = () => { held = null; hand = null; stats.hands = 0; gestures.reset(); };
   if (document.hidden) { drop(); stage.pause?.(); return; }
@@ -218,6 +231,8 @@ document.addEventListener('visibilitychange', () => {
   Promise.resolve(stage.resume?.()).then(() => { notice = ''; }).catch(() => { notice = 'The camera stopped. Reload the page to start it again.'; });
 });
 
-window.__app = { get stage() { return stage; }, goal, study, specimen, stats, get hand() { return hand; }, get held() { return held; }, get placing() { return placing; } };
+window.__app = { get stage() { return stage; }, goal, study, specimen, stats, get hand() { return hand; }, get held() { return held; }, get placing() { return placing; }, get viewer() { return viewer; } };
+if (viewing) viewer = (await import('./viewer.js')).createViewer({ ui, study, specimen, stage: () => stage, hitAt, point });
 await desk(false);
+if (viewer) { study.showParts(); begin(); }
 await openCard(cards.find(c => c.id === q.get('card')) || cards[0]);

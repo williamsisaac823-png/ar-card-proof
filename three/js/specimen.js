@@ -68,6 +68,26 @@ function quickPick(mesh) {
   };
 }
 
+// n points spread evenly over the whole surface of a model: x, y, z, one after another, in the space `scene` stands in.
+// The Viewer keeps one of them on screen, so the model cannot be lost off the edge however far in it is magnified.
+// Every n-th part of the total area gets one point, so a big smooth stretch of bone gets as many as a patch of fine detail.
+const SPREAD = 4096, R1 = 0.7548776662466927, R2 = 0.5698402909980532; // (two numbers that never repeat: they scatter the points inside a triangle)
+export function spread(scene, n = SPREAD) {
+  const meshes = [], a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), out = new Float32Array(n * 3); let total = 0, sum = 0, j = 0;
+  scene.traverse(o => { if (o.isMesh && o.geometry?.attributes.position) meshes.push(o); });
+  const walk = cb => { // every triangle: its first corner in a, its two edges from there in b and c; cb gets its area in the model
+    for (const m of meshes) {
+      const p = m.geometry.attributes.position, ix = m.geometry.index?.array, z = ix ? ix.length : p.count, k = Math.cbrt(Math.abs(m.matrixWorld.determinant())) ** 2 / 2;
+      for (let i = 0; i + 2 < z; i += 3) { a.fromBufferAttribute(p, ix ? ix[i] : i); b.fromBufferAttribute(p, ix ? ix[i + 1] : i + 1).sub(a); c.fromBufferAttribute(p, ix ? ix[i + 2] : i + 2).sub(a); cb(va.crossVectors(b, c).length() * k, m); }
+    }
+  };
+  walk(area => { total += area; });
+  walk((area, m) => {
+    for (sum += area; j < n && sum >= (j + 0.5) * total / n; j++) { let u = j * R1 % 1, v = j * R2 % 1; if (u + v > 1) { u = 1 - u; v = 1 - v; } va.copy(a).addScaledVector(b, u).addScaledVector(c, v).applyMatrix4(m.matrixWorld).toArray(out, 3 * j); }
+  });
+  return out.subarray(0, 3 * j);
+}
+
 function glass(m, on, f) {
   if (!on && !m.transparent) return; const to = on ? 0.1 : 1; m.opacity += (to - m.opacity) * f; const solid = !on && m.opacity > 0.97;
   if (solid) m.opacity = 1; if (m.transparent === solid) { m.transparent = !solid; m.needsUpdate = true; } m.depthWrite = solid;
@@ -101,14 +121,23 @@ export function createSpecimen(base = './models/') {
       for (const [id, p] of parts) p.meshes.forEach(m => { paint(m, p.natural); m.userData.part = id; });
       ctx?.traverse(o => { if (o.isMesh) paint(o, bone); });
       g.updateMatrixWorld(true); const inside = new Set(); // parts another part covers: picking one turns the rest to glass
+      { const all = new THREE.Box3(), one = new THREE.Box3(); // how big each part is and where its middle is, for the Viewer's "show me this part"
+        for (const p of parts.values()) { all.makeEmpty(); for (const m of p.meshes) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); all.union(one.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld)); } if (!all.isEmpty()) p.extent = { centre: all.getCenter(new THREE.Vector3()), half: all.getSize(new THREE.Vector3()).multiplyScalar(0.5).toArray() }; } }
       { const rc = new THREE.Raycaster(), P = new THREE.Vector3(), N = new THREE.Vector3(), R = Math.max(...info.size) * k * 2;
         for (const p of card.parts) { const a = info.parts[p.id]; if (a?.hidden) { inside.add(p.id); continue; } if (!a || p.landmark || !parts.get(p.id).meshes.length) continue; P.fromArray(a.anchor).applyMatrix4(g.matrixWorld); N.fromArray(a.normal).normalize(); rc.set(P.clone().addScaledVector(N, R), N.negate()); const h = rc.intersectObject(g, true)[0]; if (h && h.object.userData.part !== p.id && h.distance < R - 0.02) inside.add(p.id); } }
-      body.add(g); now = { card, info, parts, scene: g, k, ctx, bone, inside }; picked = null; pin.visible = false; root.visible = true;
+      body.add(g); now = { card, info, parts, scene: g, k, ctx, bone, inside, points: g.userData.points ||= spread(g) }; picked = null; pin.visible = false; root.visible = true;
       for (const [id, p] of cache) if (cache.size > KEEP && id !== card.id) { cache.delete(id); forget(p); }
       return true;
     },
     height: () => now ? now.info.size[1] * now.k : 1,
     width: () => now ? now.info.size[0] * now.k : 1,
+    points: () => now ? now.points : null, // the model's shape, for the Viewer: points spread over its surface, in the space of `root`
+    // In the model's own space (the space of `root`, before it is placed, turned and sized):
+    // where a part's label spot is, and the box round the part ({ centre, half: [x, y, z] }). A landmark is a spot on a bone with no shape
+    // of its own, so it has no box: { centre, radius }, wide enough to show the bone round it.
+    local(id, out) { const a = now?.info.parts[id]; return a ? out.fromArray(a.anchor).multiplyScalar(now.k) : null; },
+    extent(id) { const e = now?.parts.get(id)?.extent; if (e) return e; const a = now?.info.parts[id]; return a ? { centre: new THREE.Vector3().fromArray(a.anchor).multiplyScalar(now.k), radius: 0.14 } : null; },
+    pinSize(k) { pin.scale.setScalar(k); }, // the Viewer magnifies the picture: this keeps the marker of the chosen part from growing over what it marks
     select(id) { picked = id; pin.visible = false; const a = id && now?.info.parts[id]; if (a) { pin.position.fromArray(a.anchor).multiplyScalar(now.k); pin.visible = true; } },
     colours(on) { plateTo = on ? 1 : 0; },
     get inside() { return now ? [...now.inside] : []; },

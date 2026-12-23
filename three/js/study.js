@@ -6,14 +6,14 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const KEY = 'ar-cards-progress-v1';
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-export function createStudy({ root, cards, onCard, onPick, onTags, onQuizPart }) {
+export function createStudy({ root, cards, onCard, onPick, onTags, onQuizPart, partsText = on => on ? 'Hide parts' : 'Parts' }) {
   // progress stays on this phone: { cardId: { partId: 1 knew | 0 missed } }
   let saved = {}; try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') saved = s; } catch {}
   const mark = (c, p, v) => { (saved[c] ||= {})[p] = v; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} };
   const score = c => c.parts.filter(p => saved[c.id]?.[p.id] === 1).length;
 
   const el = {
-    top: $(`<header class="top"><a class="chip" href="./" aria-label="Back to the three versions">&#8592;</a><button class="chip card-name" data-act="deck"></button><button class="chip" data-act="quiz">Quiz</button></header>`),
+    top: $(`<header class="top"><a class="chip" href="./" aria-label="Back to all versions">&#8592;</a><button class="chip card-name" data-act="deck"></button><button class="chip" data-act="quiz">Quiz</button></header>`),
     lines: $('<canvas class="lines"></canvas>'), tags: $('<div class="tags"></div>'),
     parts: $('<button class="parts" data-act="parts" hidden>Parts</button>'),
     coach: $('<div class="coach" role="status" hidden></div>'),
@@ -30,7 +30,7 @@ export function createStudy({ root, cards, onCard, onPick, onTags, onQuizPart })
   const page = () => { const b = el.deck.hidden ? el.sheet : el.deck, end = b.scrollTop + b.clientHeight >= b.scrollHeight - 6; b.scrollTo({ top: end ? 0 : b.scrollTop + b.clientHeight * 0.55, behavior: 'smooth' }); };
   const say = p => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(p.name); u.rate = 0.8; u.lang = 'en-US'; speechSynthesis.speak(u); } catch {} };
 
-  function setTags(on) { tagsOn = on; el.parts.textContent = on ? 'Hide parts' : 'Parts'; el.parts.setAttribute('aria-pressed', on); el.tags.classList.toggle('on', on); onTags(on); }
+  function setTags(on) { tagsOn = on; el.parts.textContent = partsText(on); el.parts.setAttribute('aria-pressed', on); el.tags.classList.toggle('on', on); onTags(on); }
   function note(id) {
     const i = card.parts.findIndex(p => p.id === id); if (i < 0) return close();
     sel = id; const p = card.parts[i];
@@ -92,12 +92,12 @@ export function createStudy({ root, cards, onCard, onPick, onTags, onQuizPart })
     },
     // covered = how many pixels at the bottom a note is using
     covered: () => el.sheet.hidden ? 0 : innerHeight - el.sheet.getBoundingClientRect().top,
-    // point(id) -> { x, y, facing } on screen, or null. mid = the model's centre x.
-    layout(point, mid, dt) {
+    // point(id) -> { x, y, facing } on screen, or null. mid = the model's centre x. low = pixels at the bottom that buttons use.
+    layout(point, mid, dt, low = 84) {
       const W = innerWidth, H = innerHeight, r = Math.min(devicePixelRatio, 2);
       if (el.lines.width !== Math.round(W * r) || el.lines.height !== Math.round(H * r)) { el.lines.width = Math.round(W * r); el.lines.height = Math.round(H * r); }
       lx.setTransform(r, 0, 0, r, 0, 0); lx.clearRect(0, 0, W, H); if (!tagsOn || !card) return;
-      const top = el.top.getBoundingClientRect().bottom + 12, bottom = H - Math.max(this.covered(), 84) - 12, gap = 40, room = Math.max(1, Math.floor((bottom - top) / gap));
+      const top = el.top.getBoundingClientRect().bottom + 12, bottom = H - Math.max(this.covered(), low) - 12, gap = 40, room = Math.max(1, Math.floor((bottom - top) / gap));
       const side = { '-1': [], '1': [] };
       for (const t of tags) {
         const a = t.a = point(t.id); // hide what is on the far side; two limits so a tag does not flicker at the edge

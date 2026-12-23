@@ -18,14 +18,18 @@ export async function openCamera(facing) {
   return { video, close, dead: () => stream.getVideoTracks().every(t => t.readyState === 'ended') };
 }
 
-export async function flatStage({ canvas, backdrop, withCamera, onFrame }) {
+// lens: the page itself magnifies and slides the picture (the Viewer), so the stage leaves the camera's zoom and offset alone.
+// onFrame may answer false: nothing changed, so nothing is drawn and the phone stays cool.
+export async function flatStage({ canvas, backdrop, withCamera, onFrame, lens = false }) {
   let cam = withCamera ? await openCamera('user') : null; // first, so a refused camera leaves nothing behind
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene(), look = applyLook(renderer, scene, { room: !!cam });
+  const scene = new THREE.Scene(); let look = applyLook(renderer, scene, { room: !!cam }), gone = false;
   const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 60);
   const bg = backdrop.getContext('2d');
-  const stage = { kind: 'flat', scene, camera, renderer, canvas, video: cam?.video || null, mirrored: !!cam, covered: 0 };
+  const stage = { kind: 'flat', scene, camera, renderer, canvas, video: cam?.video || null, mirrored: !!cam, covered: 0, lens };
+  // A phone may take the graphics memory away and give it back. The reflections live only there, so they are made again.
+  canvas.addEventListener('webglcontextrestored', () => { if (gone) return; look.dispose(); look = applyLook(renderer, scene, { room: !!cam }); stage.onRestore?.(); });
   let shift = 0; // and shrinks to fit what is left
   const fit = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.set(0, 0, 3.2); camera.updateProjectionMatrix(); const r = Math.min(devicePixelRatio, 1.5); backdrop.width = w * r; backdrop.height = h * r; };
   fit(); addEventListener('resize', fit);
@@ -37,13 +41,14 @@ export async function flatStage({ canvas, backdrop, withCamera, onFrame }) {
       const W = backdrop.width, H = backdrop.height, k = Math.max(W / v.videoWidth, H / v.videoHeight), w = v.videoWidth * k, h = v.videoHeight * k;
       bg.setTransform(-1, 0, 0, 1, W, 0); bg.drawImage(v, (W - w) / 2, (H - h) / 2, w, h); // mirrored, like a mirror
     }
-    // the model slides up when a note covers the bottom of the screen
-    const f = 1 - Math.exp(-dt / 0.12), free = innerHeight - 64 - stage.covered; shift += ((stage.covered ? stage.covered / 2 - 32 : 0) - shift) * f;
-    const z = camera.zoom + ((stage.covered ? Math.min(1, free / innerHeight * 1.45) : 1) - camera.zoom) * f; if (Math.abs(z - camera.zoom) > 1e-4) { camera.zoom = z; camera.updateProjectionMatrix(); }
-    if (Math.abs(shift) > 0.5) camera.setViewOffset(innerWidth, innerHeight, 0, shift, innerWidth, innerHeight); else if (camera.view?.enabled) camera.clearViewOffset();
-    onFrame(dt, now); renderer.render(scene, camera);
+    if (!lens) { // the model slides up when a note covers the bottom of the screen
+      const f = 1 - Math.exp(-dt / 0.12), free = innerHeight - 64 - stage.covered; shift += ((stage.covered ? stage.covered / 2 - 32 : 0) - shift) * f;
+      const z = camera.zoom + ((stage.covered ? Math.min(1, free / innerHeight * 1.45) : 1) - camera.zoom) * f; if (Math.abs(z - camera.zoom) > 1e-4) { camera.zoom = z; camera.updateProjectionMatrix(); }
+      if (Math.abs(shift) > 0.5) camera.setViewOffset(innerWidth, innerHeight, 0, shift, innerWidth, innerHeight); else if (camera.view?.enabled) camera.clearViewOffset();
+    }
+    if (onFrame(dt, now) !== false) renderer.render(scene, camera);
   });
-  stage.stop = () => { renderer.setAnimationLoop(null); removeEventListener('resize', fit); cam?.close(); look.dispose(); renderer.dispose(); renderer.forceContextLoss(); }; // Safari allows few live 3D canvases
+  stage.stop = () => { gone = true; renderer.setAnimationLoop(null); removeEventListener('resize', fit); cam?.close(); look.dispose(); renderer.dispose(); renderer.forceContextLoss(); }; // Safari allows few live 3D canvases
   stage.pause = () => {}; stage.resume = async () => { if (!cam) return; if (cam.dead()) { cam.close(); cam = await openCamera('user'); stage.video = cam.video; } else await cam.video.play(); };
   return stage;
 }
