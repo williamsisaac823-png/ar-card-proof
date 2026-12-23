@@ -3,12 +3,7 @@
 // flat: our own scene over the selfie camera, or over a plain backdrop when there is no camera.
 // room: the 8th Wall XR engine works out where the phone is, so the model stays put while you walk.
 import * as THREE from 'three';
-
-function light(scene) {
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x6d7f96, 1.7));
-  const key = new THREE.DirectionalLight(0xfff4e2, 2.3); key.position.set(-1.5, 3, 2.5); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xbcd8ff, 0.9); rim.position.set(2, 1, -2.5); scene.add(rim);
-}
+import { applyLook } from './look.js'; // studio light, reflections and film-like tones: the same on every page
 
 export async function openCamera(facing) {
   if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error('no camera here'), { kind: 'nocamera' });
@@ -27,7 +22,7 @@ export async function flatStage({ canvas, backdrop, withCamera, onFrame }) {
   let cam = withCamera ? await openCamera('user') : null; // first, so a refused camera leaves nothing behind
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene(); light(scene);
+  const scene = new THREE.Scene(), look = applyLook(renderer, scene, { room: !!cam });
   const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 60);
   const bg = backdrop.getContext('2d');
   const stage = { kind: 'flat', scene, camera, renderer, canvas, video: cam?.video || null, mirrored: !!cam, covered: 0 };
@@ -48,7 +43,7 @@ export async function flatStage({ canvas, backdrop, withCamera, onFrame }) {
     if (Math.abs(shift) > 0.5) camera.setViewOffset(innerWidth, innerHeight, 0, shift, innerWidth, innerHeight); else if (camera.view?.enabled) camera.clearViewOffset();
     onFrame(dt, now); renderer.render(scene, camera);
   });
-  stage.stop = () => { renderer.setAnimationLoop(null); removeEventListener('resize', fit); cam?.close(); renderer.dispose(); renderer.forceContextLoss(); }; // Safari allows few live 3D canvases
+  stage.stop = () => { renderer.setAnimationLoop(null); removeEventListener('resize', fit); cam?.close(); look.dispose(); renderer.dispose(); renderer.forceContextLoss(); }; // Safari allows few live 3D canvases
   stage.pause = () => {}; stage.resume = async () => { if (!cam) return; if (cam.dead()) { cam.close(); cam = await openCamera('user'); stage.video = cam.video; } else await cam.video.play(); };
   return stage;
 }
@@ -76,7 +71,7 @@ export async function roomStage({ canvas, onFrame, onStatus }) {
   fit(); addEventListener('resize', fit);
   const stage = { kind: 'room', canvas, video: null, mirrored: false, tracking: 'INITIALIZING' };
   XR8.XrController.configure({ disableWorldTracking: false, scale: 'responsive' });
-  let last = performance.now();
+  let last = performance.now(), look = null;
   await new Promise((ok, no) => {
     const fail = (kind, e) => no(Object.assign(e instanceof Error ? e : new Error(String(e?.message || e || kind)), { kind }));
     XR8.clearCameraPipelineModules();
@@ -88,7 +83,7 @@ export async function roomStage({ canvas, onFrame, onStatus }) {
         onCameraStatusChange: ({ status, video }) => { if (video) stage.video = video; if (status === 'failed') fail('camera'); },
         onStart: () => {
           const { scene, camera, renderer } = XR8.Threejs.xrScene();
-          Object.assign(stage, { scene, camera, renderer }); light(scene);
+          Object.assign(stage, { scene, camera, renderer }); look = applyLook(renderer, scene, { room: true });
           camera.position.set(0, 1.6, 0); // the floor or table is y = 0
           XR8.XrController.updateCameraProjectionMatrix({ origin: camera.position, facing: camera.quaternion });
           ok();
@@ -107,6 +102,6 @@ export async function roomStage({ canvas, onFrame, onStatus }) {
   };
   stage.pause = () => { if (!XR8.isPaused?.()) XR8.pause(); }; stage.resume = async () => { if (XR8.isPaused?.()) XR8.resume(); await stage.video?.play?.(); };
   stage.recenter = () => XR8.XrController.recenter();
-  stage.stop = () => { removeEventListener('resize', fit); XR8.stop(); XR8.clearCameraPipelineModules(); };
+  stage.stop = () => { removeEventListener('resize', fit); look?.dispose(); XR8.stop(); XR8.clearCameraPipelineModules(); };
   return stage;
 }

@@ -6,8 +6,9 @@ import { createSpecimen } from './specimen.js';
 import { createStudy } from './study.js';
 import { createHandTracker } from './handtrack.js';
 import { createGestures } from './gestures.js';
+import { groundShadow } from './look.js';
 
-const VERSION = 'three versions, build 2';
+const VERSION = 'three versions, build 3';
 const mode = document.body.dataset.mode, wantsRoom = mode !== 'hands', wantsHands = mode !== 'ar';
 const q = new URLSearchParams(location.search), ui = document.getElementById('ui'), backdrop = document.getElementById('backdrop');
 const COPY = {
@@ -36,8 +37,7 @@ ui.append(placeBtn, moveBtn);
 const air = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'air'; d.hidden = true; ui.append(d); return d; });
 
 // a soft shadow makes it sit on the table instead of hovering over the picture
-const shadow = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, '#000b'); g.addColorStop(1, '#0000'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.visible = false; return m; })();
+const shadow = groundShadow(); shadow.visible = false;
 
 async function openCard(card) {
   const slow = setTimeout(() => { notice = `Loading ${card.title}…`; }, 250);
@@ -72,10 +72,12 @@ const point = id => {
 
 // ---------- touch: swipe to turn, two fingers to resize, tap to pick ----------
 const ray = new THREE.Raycaster();
-// Is there bone under this spot, or within a fingertip of it?
-function touches(x, y) {
-  for (const r of [0, 20, 42]) for (let i = 0; i < (r ? 8 : 1); i++) { ray.setFromCamera({ x: (x + r * Math.cos(i * Math.PI / 4)) / innerWidth * 2 - 1, y: 1 - (y + r * Math.sin(i * Math.PI / 4)) / innerHeight * 2 }, stage.camera); if (specimen.pick(ray)) return true; }
-  return false;
+// Is this spot on the model or close beside it? Generous on purpose, as the first hand test was: a pinch near it is a pinch on it.
+function reach(x, y) {
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  specimen.corners(p => { const s = toScreen(p); if (s.behind) return; x0 = Math.min(x0, s.x); x1 = Math.max(x1, s.x); y0 = Math.min(y0, s.y); y1 = Math.max(y1, s.y); }, D);
+  if (!(x1 > x0)) return false; // an oval round the model, a thumb's width bigger
+  return ((x - (x0 + x1) / 2) / ((x1 - x0) / 2 + 30)) ** 2 + ((y - (y0 + y1) / 2) / ((y1 - y0) / 2 + 30)) ** 2 < 1;
 }
 function pickAt(x, y) {
   if (!specimen.card) return; ray.setFromCamera({ x: x / innerWidth * 2 - 1, y: 1 - y / innerHeight * 2 }, stage.camera);
@@ -112,12 +114,12 @@ const overButton = (x, y) => { // a small snap: a pinch just beside a button sti
   for (const [dx, dy] of [[0, 0], [0, 16], [0, -16], [16, 0], [-16, 0]]) { const b = document.elementFromPoint(x + dx, y + dy)?.closest?.('button,a.chip'); if (b && ui.contains(b) && !b.disabled) return b; }
   return null;
 };
-const hit = (x, y) => overButton(x, y) ? 'button' : !placing && specimen.root.visible && touches(x, y) ? 'model' : null;
+const hit = (x, y) => overButton(x, y) ? 'button' : !placing && specimen.root.visible && reach(x, y) ? 'model' : null;
 function useHands(now) {
   let found = null;
   if (window.__hands) found = window.__hands(now); // test hook: made-up hands
-  else if (tracker && stage.video) { if (stage.kind === 'room' && now - lastDetect < 42) return; const t0 = performance.now(); found = tracker.detect(stage.video, now, stage.mirrored); if (found) { lastDetect = now; stats.ms += (performance.now() - t0 - stats.ms) * 0.1; } }
-  if (found) lastSeen = now; else if (now - lastSeen > 600 && stats.hands) found = []; // the camera stalled: let go rather than hang on
+  else if (tracker && stage.video) { if (stage.kind === 'room' && now - lastDetect < 30) return; const t0 = performance.now(); found = tracker.detect(stage.video, now, stage.mirrored); if (found) { lastDetect = now; stats.ms += (performance.now() - t0 - stats.ms) * 0.1; } }
+  if (found) lastSeen = now; else if (now - lastSeen > 600 && hand && hand.mode !== 'none') found = []; // the camera stalled: let go rather than hang on, however the last picture looked
   if (!found) return; stats.hands = found.length;
   const out = hand = gestures.update(found, now, hit);
   if (out.press) { const b = overButton(out.press.x, out.press.y); if (b) { b.click(); taught |= 8; } }
@@ -167,7 +169,8 @@ function frame(dt, now) {
   if (live && placing) { aimAtSurface(); placeBtn.disabled = stage.tracking !== 'NORMAL' && now - startedAt < 6000; }
   if (live && wantsHands) useHands(now);
   if (held) follow();
-  const f = 1 - Math.exp(-dt / (held ? 0.045 : 0.08)); r.position.lerp(goal.p, f); r.quaternion.slerp(goal.q, f); r.scale.setScalar(r.scale.x + (goal.s - r.scale.x) * f); r.updateMatrixWorld(true);
+  const f = 1 - Math.exp(-dt / (held ? 0.02 : 0.08)); // held: the hand control has smoothed it already, so stay close behind the hand
+   r.position.lerp(goal.p, f); r.quaternion.slerp(goal.q, f); r.scale.setScalar(r.scale.x + (goal.s - r.scale.x) * f); r.updateMatrixWorld(true);
   specimen.update(dt); if (!live || !specimen.card) return;
   const lift = r.position.y - specimen.height() * r.scale.x / 2 - floor; shadow.visible = stage.kind === 'room' && lift < 1.2; if (shadow.visible) { shadow.position.set(r.position.x, floor + 0.004, r.position.z); shadow.scale.setScalar(r.scale.x * (specimen.width() * 1.5 + Math.max(0, lift))); shadow.material.opacity = clamp(1 - lift / 1.2, 0, 1); }
   const m = middle(), b = study.el.parts, off = placing || m.behind || study.covered() > 0;
@@ -194,7 +197,7 @@ const WHY = {
   nocamera: 'This browser does not give pages a camera. Open the link in Safari.', camera: 'The camera did not start. Close other apps that use it, check that Safari may use the camera, then reload.',
   engine: 'The room tracker did not start here. It needs a phone, in Safari or Chrome, with a good signal.',
 };
-async function loadTracker() { if (window.__hands) { trackerState = 'ready'; return; } trackerState = 'Getting hand control ready…'; try { tracker = await createHandTracker(); trackerState = 'ready'; } catch (e) { console.error(e); trackerState = 'Hand control did not load. Touch still works.'; } }
+async function loadTracker() { if (window.__hands) { trackerState = 'ready'; return; } trackerState = 'Getting hand control ready…'; try { tracker = await createHandTracker({ delegate: q.get('delegate')?.toUpperCase() }); trackerState = 'ready'; } catch (e) { console.error(e); trackerState = 'Hand control did not load. Touch still works.'; } }
 function begin() { live = true; startedAt = performance.now(); intro.remove(); ui.classList.add('live'); navigator.wakeLock?.request('screen').catch(() => {}); }
 async function start() {
   if (busy) return; busy = true; go.disabled = plain.disabled = true; go.textContent = 'Starting…'; err.hidden = true;

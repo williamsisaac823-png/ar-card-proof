@@ -189,8 +189,25 @@
     "view": "front"
    }
   },
-  "triangles": 99962,
-  "bytes": 548932
+  "triangles": 181732,
+  "bytes": 3765256,
+  "tissue": {
+   "frontal-bone": "bone",
+   "parietal-bones": "bone",
+   "temporal-bones": "bone",
+   "occipital-bone": "bone",
+   "sphenoid-bone": "bone",
+   "ethmoid-bone": "bone",
+   "nasal-bones": "bone",
+   "lacrimal-bones": "bone",
+   "zygomatic-bones": "bone",
+   "maxillae": "bone",
+   "palatine-bones": "bone",
+   "inferior-nasal-conchae": "bone",
+   "vomer": "bone",
+   "mandible": "bone",
+   "_context_teeth": "tooth"
+  }
  },
  "spine": {
   "size": [
@@ -344,8 +361,19 @@
     "view": "back"
    }
   },
-  "triangles": 64330,
-  "bytes": 362272
+  "triangles": 124930,
+  "bytes": 3110576,
+  "tissue": {
+   "atlas": "bone",
+   "axis": "bone",
+   "cervical-vertebrae": "bone",
+   "vertebra-prominens": "bone",
+   "thoracic-vertebrae": "bone",
+   "lumbar-vertebrae": "bone",
+   "sacrum": "bone",
+   "intervertebral-discs": "disc",
+   "spinal-cord": "nerve"
+  }
  },
  "ribcage": {
   "size": [
@@ -511,8 +539,21 @@
     "view": "front"
    }
   },
-  "triangles": 99926,
-  "bytes": 563260
+  "triangles": 197826,
+  "bytes": 4046908,
+  "tissue": {
+   "manubrium": "bone",
+   "sternum-body": "bone",
+   "xiphoid-process": "bone",
+   "true-ribs": "bone",
+   "false-ribs": "bone",
+   "floating-ribs": "bone",
+   "costal-cartilage": "cartilage",
+   "thoracic-vertebrae": "bone",
+   "external-intercostals": "muscle",
+   "diaphragm": "muscle",
+   "_context_discs": "disc"
+  }
  },
  "arm": {
   "size": [
@@ -639,8 +680,18 @@
     "view": "back"
    }
   },
-  "triangles": 16720,
-  "bytes": 99976
+  "triangles": 179176,
+  "bytes": 2884224,
+  "tissue": {
+   "clavicle": "bone",
+   "scapula": "bone",
+   "humerus": "bone",
+   "radius": "bone",
+   "ulna": "bone",
+   "interosseous-membrane": "membrane",
+   "supraspinatus": "muscle",
+   "_context_bone": "bone"
+  }
  },
  "hand": {
   "size": [
@@ -806,8 +857,23 @@
     "view": "front"
    }
   },
-  "triangles": 9922,
-  "bytes": 69916,
+  "triangles": 41208,
+  "bytes": 1727844,
+  "tissue": {
+   "scaphoid": "bone",
+   "lunate": "bone",
+   "triquetrum": "bone",
+   "pisiform": "bone",
+   "trapezium": "bone",
+   "trapezoid": "bone",
+   "capitate": "bone",
+   "hamate": "bone",
+   "metacarpals": "bone",
+   "proximal-phalanges": "bone",
+   "middle-phalanges": "bone",
+   "distal-phalanges": "bone",
+   "_context_bone": "bone"
+  },
   "note": "Right hand, palm toward the viewer, fingers pointing down (anatomical position, not rotated)."
  },
  "pelvis": {
@@ -948,8 +1014,19 @@
     "view": "front"
    }
   },
-  "triangles": 48260,
-  "bytes": 277972
+  "triangles": 59264,
+  "bytes": 2193044,
+  "tissue": {
+   "hip-bones": "bone",
+   "sacrum": "bone",
+   "fifth-lumbar-vertebra": "bone",
+   "lumbosacral-disc": "disc",
+   "iliacus": "muscle",
+   "piriformis": "muscle",
+   "obturator-internus": "muscle",
+   "pelvic-floor": "muscle",
+   "_context_bone": "bone"
+  }
  },
  "leg": {
   "size": [
@@ -1076,8 +1153,18 @@
     "view": "front"
    }
   },
-  "triangles": 17884,
-  "bytes": 109016
+  "triangles": 134760,
+  "bytes": 2385592,
+  "tissue": {
+   "femur": "bone",
+   "patella": "bone",
+   "tibia": "bone",
+   "fibula": "bone",
+   "interosseous-membrane": "membrane",
+   "sartorius": "muscle",
+   "popliteus": "muscle",
+   "_context_bone": "bone"
+  }
  },
  "foot": {
   "size": [
@@ -1243,8 +1330,23 @@
     "view": "low"
    }
   },
-  "triangles": 17526,
-  "bytes": 110996,
+  "triangles": 75960,
+  "bytes": 2182604,
+  "tissue": {
+   "talus": "bone",
+   "calcaneus": "bone",
+   "navicular": "bone",
+   "cuboid": "bone",
+   "medial-cuneiform": "bone",
+   "intermediate-cuneiform": "bone",
+   "lateral-cuneiform": "bone",
+   "metatarsals": "bone",
+   "proximal-phalanges": "bone",
+   "middle-phalanges": "bone",
+   "distal-phalanges": "bone",
+   "long-plantar-ligament": "ligament",
+   "_context_bone": "bone"
+  },
   "note": "Right foot in standing position, toes toward the viewer. Seen level from the front it is foreshortened; open it from above and in front (startView).",
   "startView": {
    "yaw": 15,
@@ -1441,8 +1543,30 @@
     "view": "left34"
    }
   },
-  "triangles": 115866,
-  "bytes": 665972
+  "triangles": 199702,
+  "bytes": 4396700,
+  "tissue": {
+   "sternocleidomastoid": "muscle",
+   "trapezius": "muscle",
+   "deltoid": "muscle",
+   "pectoralis-major": "muscle",
+   "serratus-anterior": "muscle",
+   "external-oblique": "muscle",
+   "biceps-brachii": "muscle",
+   "triceps-brachii": "muscle",
+   "brachioradialis": "muscle",
+   "gluteus-maximus": "muscle",
+   "quadriceps-femoris": "muscle",
+   "hamstrings": "muscle",
+   "tibialis-anterior": "muscle",
+   "gastrocnemius": "muscle",
+   "_context_bone": "bone",
+   "_context_cartilage": "cartilage",
+   "_context_discs": "disc",
+   "_context_muscle": "muscle",
+   "_context_tendon": "tendon",
+   "_context_teeth": "tooth"
+  }
  },
  "brain": {
   "size": [
@@ -1636,7 +1760,25 @@
     "hidden": true
    }
   },
-  "triangles": 109934,
-  "bytes": 627292
+  "triangles": 197930,
+  "bytes": 4071076,
+  "tissue": {
+   "frontal-lobe": "brain",
+   "parietal-lobe": "brain",
+   "temporal-lobe": "brain",
+   "occipital-lobe": "brain",
+   "insula": "brain",
+   "cerebellum": "brain",
+   "midbrain": "nerve",
+   "pons": "nerve",
+   "medulla-oblongata": "nerve",
+   "corpus-callosum": "nerve",
+   "thalamus": "brain",
+   "hypothalamus": "nerve",
+   "pituitary-gland": "brain",
+   "hippocampus": "brain",
+   "_context_vessels": "vessel",
+   "_context_brain": "brain"
+  }
  }
 }

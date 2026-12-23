@@ -13,7 +13,7 @@ main{max-width:620px;margin:auto;padding:calc(env(safe-area-inset-top) + 8px) 18
 h1{font-size:clamp(38px,11vw,58px)}.lead{margin:10px 0 22px;color:#cfdbe7;font-size:18px}
 .v{display:block;text-decoration:none;color:var(--bone);background:var(--film);border-radius:18px;padding:16px 18px 18px;margin:12px 0}
 .v h2{font-size:27px}.v p{margin:6px 0 12px;color:#cfdbe7}.v b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--blue);color:#fff}
-.v small{display:block;margin-top:10px;color:var(--dim);font-size:14px}
+.v small{display:block;margin-top:10px;color:var(--dim);font-size:14px}.build{margin-top:22px;color:var(--dim);font-size:14px}
 details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}details p,details li{color:#cfdbe7}details a{color:#9cc7ff}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -28,22 +28,24 @@ details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:48px
 <details id="credits"><summary>Credits and privacy</summary>
 <p>Camera pictures are read on your phone and never sent anywhere. Quiz results stay on your phone.</p>
 <ul>
-<li>3D models: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. Simplified and regrouped for this tool.</li>
+<li>3D models: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. Simplified and regrouped for this tool. The colours and the fine surface detail were generated for it; they are not scans.</li>
 <li>Notes: written for this tool; facts checked against <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a>. If your teacher's handout says something different, go with the handout.</li>
 <li>Room tracking: XR Engine by Niantic Spatial, Inc. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. Used under the <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, including its disclaimer of warranties.</li>
 <li>Hand tracking: MediaPipe (Apache 2.0). 3D drawing: three.js (MIT).</li>
 </ul></details>
+<p class="build">Build 3 &middot; 22 December 2026</p>
 </main>
 <script type="module">
 if (location.hash === '#credits') document.getElementById('credits').open = true;
 import * as THREE from 'three';
 import { createSpecimen } from './js/specimen.js';
+import { applyLook } from './js/look.js';
 const { cards } = await fetch('data/cards.json').then(r => r.json());
 document.getElementById('list').innerHTML = cards.map(c => `<li>${c.title} (${c.parts.length} parts)</li>`).join('');
 const canvas = document.getElementById('hero'), r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.1, 20); cam.position.set(0, 0.05, 2.25);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x5d7794, 1.6)); const key = new THREE.DirectionalLight(0xfff4e2, 2.4); key.position.set(-1.5, 2, 2.5); scene.add(key);
-const s = createSpecimen(); scene.add(s.root); await s.load(cards[0]); s.colours(true);
+applyLook(r, scene);
+const s = createSpecimen(); scene.add(s.root); await s.load(cards[0]);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let last = 0;
 r.setAnimationLoop(t => { const dt = Math.min(0.1, (t - last) / 1000); last = t; const w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== Math.round(w * r.getPixelRatio())) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } s.root.rotation.y = still ? 0.5 : 0.5 + Math.sin(t / 2600) * 0.7; s.update(dt); r.render(scene, cam); });
 </script>
