@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anatomy cards: three versions</title>
+<meta name="description" content="Three ways to study the same ten anatomy cards on a phone: in your room, with your hands, or both.">
+<link rel="icon" href="data:,"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d1b2a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<style>
+main{max-width:620px;margin:auto;padding:calc(env(safe-area-inset-top) + 8px) 18px 40px}
+#hero{display:block;width:100%;height:290px;touch-action:pan-y}
+h1{font-size:clamp(38px,11vw,58px)}.lead{margin:10px 0 22px;color:#cfdbe7;font-size:18px}
+.v{display:block;text-decoration:none;color:var(--bone);background:var(--film);border-radius:18px;padding:16px 18px 18px;margin:12px 0}
+.v h2{font-size:27px}.v p{margin:6px 0 12px;color:#cfdbe7}.v b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--blue);color:#fff}
+.v small{display:block;margin-top:10px;color:var(--dim);font-size:14px}
+details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}details p,details li{color:#cfdbe7}details a{color:#9cc7ff}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><main>
+<canvas id="hero" aria-hidden="true"></canvas>
+<h1>Ten anatomy cards, three ways to hold them</h1>
+<p class="lead">Same models, notes and quiz in each one. Try all three on your phone and see which you would study with.</p>
+<a class="v" href="ar.html"><h2>1. AR</h2><p>Set the model on your bed or table and walk around it.</p><b>Open AR</b><small>Uses the back camera. Tap and swipe with your fingers.</small></a>
+<a class="v" href="hands.html"><h2>2. Hands</h2><p>Prop the phone up and move the model with your hands in the air.</p><b>Open Hands</b><small>Uses the selfie camera. No touching the screen.</small></a>
+<a class="v" href="both.html"><h2>3. AR + hands</h2><p>Set it in your room, then reach out, pinch it and pick it up.</p><b>Open AR + hands</b><small>Uses the back camera. The heaviest one, so the most likely to run warm or slow.</small></a>
+<details><summary>What is on the cards</summary><ol id="list"></ol></details>
+<details id="credits"><summary>Credits and privacy</summary>
+<p>Camera pictures are read on your phone and never sent anywhere. Quiz results stay on your phone.</p>
+<ul>
+<li>3D models: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. Simplified and regrouped for this tool.</li>
+<li>Notes: written for this tool; facts checked against <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a>. If your teacher's handout says something different, go with the handout.</li>
+<li>Room tracking: XR Engine by Niantic Spatial, Inc. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. Used under the <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, including its disclaimer of warranties.</li>
+<li>Hand tracking: MediaPipe (Apache 2.0). 3D drawing: three.js (MIT).</li>
+</ul></details>
+</main>
+<script type="module">
+if (location.hash === '#credits') document.getElementById('credits').open = true;
+import * as THREE from 'three';
+import { createSpecimen } from './js/specimen.js';
+const { cards } = await fetch('data/cards.json').then(r => r.json());
+document.getElementById('list').innerHTML = cards.map(c => `<li>${c.title} (${c.parts.length} parts)</li>`).join('');
+const canvas = document.getElementById('hero'), r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.1, 20); cam.position.set(0, 0.05, 2.25);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x5d7794, 1.6)); const key = new THREE.DirectionalLight(0xfff4e2, 2.4); key.position.set(-1.5, 2, 2.5); scene.add(key);
+const s = createSpecimen(); scene.add(s.root); await s.load(cards[0]); s.colours(true);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let last = 0;
+r.setAnimationLoop(t => { const dt = Math.min(0.1, (t - last) / 1000); last = t; const w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== Math.round(w * r.getPixelRatio())) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } s.root.rotation.y = still ? 0.5 : 0.5 + Math.sin(t / 2600) * 0.7; s.update(dt); r.render(scene, cam); });
+</script>
+</body></html>

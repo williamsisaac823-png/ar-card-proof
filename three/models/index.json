@@ -1,0 +1,1642 @@
+{
+ "skull": {
+  "size": [
+   0.151,
+   0.2146,
+   0.2088
+  ],
+  "parts": {
+   "frontal-bone": {
+    "anchor": [
+     0,
+     0.04666,
+     0.08907
+    ],
+    "normal": [
+     -0.018,
+     0.34,
+     0.94
+    ],
+    "view": "front"
+   },
+   "parietal-bones": {
+    "anchor": [
+     0.07031,
+     0.04925,
+     0.00069
+    ],
+    "normal": [
+     0.95,
+     0.213,
+     0.229
+    ],
+    "view": "left34"
+   },
+   "temporal-bones": {
+    "anchor": [
+     -0.06378,
+     -0.00647,
+     0.00317
+    ],
+    "normal": [
+     -0.917,
+     -0.156,
+     0.368
+    ],
+    "view": "right34"
+   },
+   "occipital-bone": {
+    "anchor": [
+     0,
+     -0.00677,
+     -0.09991
+    ],
+    "normal": [
+     0.003,
+     -0.345,
+     -0.939
+    ],
+    "view": "back"
+   },
+   "sphenoid-bone": {
+    "anchor": [
+     -0.0271,
+     -0.00903,
+     0.04296
+    ],
+    "normal": [
+     0.583,
+     0.067,
+     0.81
+    ],
+    "view": "front"
+   },
+   "ethmoid-bone": {
+    "anchor": [
+     0.0146,
+     -0.01265,
+     0.05562
+    ],
+    "normal": [
+     0.957,
+     0.264,
+     0.121
+    ],
+    "view": "left34"
+   },
+   "nasal-bones": {
+    "anchor": [
+     0.00226,
+     -0.01317,
+     0.09805
+    ],
+    "normal": [
+     0.569,
+     0.438,
+     0.696
+    ],
+    "view": "front"
+   },
+   "lacrimal-bones": {
+    "anchor": [
+     -0.01371,
+     -0.01457,
+     0.07207
+    ],
+    "normal": [
+     -0.936,
+     0.085,
+     0.342
+    ],
+    "view": "right34"
+   },
+   "zygomatic-bones": {
+    "anchor": [
+     0.04779,
+     -0.02935,
+     0.06713
+    ],
+    "normal": [
+     0.639,
+     0.083,
+     0.765
+    ],
+    "view": "front"
+   },
+   "maxillae": {
+    "anchor": [
+     -0.02333,
+     -0.0429,
+     0.07686
+    ],
+    "normal": [
+     -0.665,
+     0.058,
+     0.745
+    ],
+    "view": "front"
+   },
+   "palatine-bones": {
+    "anchor": [
+     0.02101,
+     -0.01925,
+     0.04247
+    ],
+    "normal": [
+     0.757,
+     0.647,
+     0.089
+    ],
+    "view": "left34"
+   },
+   "inferior-nasal-conchae": {
+    "anchor": [
+     -0.00838,
+     -0.03946,
+     0.07398
+    ],
+    "normal": [
+     0.881,
+     0.336,
+     0.334
+    ],
+    "view": "left34"
+   },
+   "vomer": {
+    "anchor": [
+     -0.00088,
+     -0.04433,
+     0.0708
+    ],
+    "normal": [
+     -0.997,
+     0.069,
+     -0.024
+    ],
+    "view": "right34"
+   },
+   "mandible": {
+    "anchor": [
+     -0.00151,
+     -0.09634,
+     0.085
+    ],
+    "normal": [
+     -0.389,
+     0.191,
+     0.901
+    ],
+    "view": "front"
+   }
+  },
+  "triangles": 99962,
+  "bytes": 548932
+ },
+ "spine": {
+  "size": [
+   0.1178,
+   0.7114,
+   0.1232
+  ],
+  "parts": {
+   "atlas": {
+    "anchor": [
+     -0.01642,
+     0.3333,
+     0.02713
+    ],
+    "normal": [
+     -0.254,
+     -0.185,
+     0.949
+    ],
+    "view": "front"
+   },
+   "axis": {
+    "anchor": [
+     -0.00082,
+     0.31853,
+     0.02936
+    ],
+    "normal": [
+     -0.358,
+     0.258,
+     0.897
+    ],
+    "view": "front"
+   },
+   "cervical-vertebrae": {
+    "anchor": [
+     -0.01806,
+     0.29554,
+     0.01706
+    ],
+    "normal": [
+     0.004,
+     -0.68,
+     0.733
+    ],
+    "view": "front"
+   },
+   "vertebra-prominens": {
+    "anchor": [
+     -0.00821,
+     0.23397,
+     0.03194
+    ],
+    "normal": [
+     -0.346,
+     -0.141,
+     0.927
+    ],
+    "view": "front"
+   },
+   "thoracic-vertebrae": {
+    "anchor": [
+     -0.00246,
+     -0.04844,
+     0.04303
+    ],
+    "normal": [
+     -0.039,
+     0.05,
+     0.998
+    ],
+    "view": "front"
+   },
+   "lumbar-vertebrae": {
+    "anchor": [
+     -0.00164,
+     -0.11329,
+     0.05675
+    ],
+    "normal": [
+     -0.164,
+     0.048,
+     0.985
+    ],
+    "view": "front"
+   },
+   "sacrum": {
+    "anchor": [
+     -0.02955,
+     -0.2586,
+     -0.00181
+    ],
+    "normal": [
+     0.577,
+     -0.723,
+     0.38
+    ],
+    "view": "front"
+   },
+   "coccyx": {
+    "anchor": [
+     0,
+     -0.35054,
+     -0.03418
+    ],
+    "normal": [
+     -0.04,
+     0.14,
+     0.989
+    ],
+    "view": "front"
+   },
+   "intervertebral-discs": {
+    "anchor": [
+     -0.00328,
+     -0.16829,
+     0.05774
+    ],
+    "normal": [
+     -0.051,
+     -0.219,
+     0.974
+    ],
+    "view": "front"
+   },
+   "spinal-cord": {
+    "anchor": [
+     0,
+     0.35383,
+     0.01006
+    ],
+    "normal": [
+     -0.43,
+     -0.082,
+     0.899
+    ],
+    "view": "front",
+    "hidden": true
+   },
+   "spinous-process": {
+    "anchor": [
+     0,
+     0.07471,
+     -0.05311
+    ],
+    "normal": [
+     0.014,
+     -0.161,
+     -0.987
+    ],
+    "view": "back"
+   }
+  },
+  "triangles": 64330,
+  "bytes": 362272
+ },
+ "ribcage": {
+  "size": [
+   0.2733,
+   0.391,
+   0.2139
+  ],
+  "parts": {
+   "manubrium": {
+    "anchor": [
+     0,
+     0.12555,
+     0.05696
+    ],
+    "normal": [
+     0.049,
+     0.581,
+     0.813
+    ],
+    "view": "front"
+   },
+   "sternum-body": {
+    "anchor": [
+     0.00059,
+     0.02699,
+     0.10096
+    ],
+    "normal": [
+     -0.033,
+     0.319,
+     0.947
+    ],
+    "view": "front"
+   },
+   "xiphoid-process": {
+    "anchor": [
+     0,
+     -0.00469,
+     0.10307
+    ],
+    "normal": [
+     0.047,
+     -0.227,
+     0.973
+    ],
+    "view": "front"
+   },
+   "true-ribs": {
+    "anchor": [
+     0.06864,
+     0.03227,
+     0.07807
+    ],
+    "normal": [
+     0.536,
+     -0.598,
+     0.596
+    ],
+    "view": "front"
+   },
+   "false-ribs": {
+    "anchor": [
+     -0.1191,
+     -0.09563,
+     0.05335
+    ],
+    "normal": [
+     -0.738,
+     -0.181,
+     0.65
+    ],
+    "view": "front"
+   },
+   "floating-ribs": {
+    "anchor": [
+     0.03403,
+     -0.1103,
+     -0.05621
+    ],
+    "normal": [
+     0.733,
+     -0.141,
+     0.665
+    ],
+    "view": "front"
+   },
+   "costal-cartilage": {
+    "anchor": [
+     -0.04224,
+     -0.03696,
+     0.10542
+    ],
+    "normal": [
+     -0.075,
+     0.069,
+     0.995
+    ],
+    "view": "front"
+   },
+   "thoracic-vertebrae": {
+    "anchor": [
+     0.00352,
+     -0.10091,
+     -0.00694
+    ],
+    "normal": [
+     0.273,
+     0.388,
+     0.88
+    ],
+    "view": "front"
+   },
+   "external-intercostals": {
+    "anchor": [
+     0.09915,
+     0.02992,
+     0.06087
+    ],
+    "normal": [
+     0.648,
+     0.364,
+     0.669
+    ],
+    "view": "front"
+   },
+   "diaphragm": {
+    "anchor": [
+     -0.08449,
+     -0.10619,
+     0.0714
+    ],
+    "normal": [
+     -0.596,
+     -0.097,
+     0.797
+    ],
+    "view": "front"
+   },
+   "jugular-notch": {
+    "anchor": [
+     0.00059,
+     0.13494,
+     0.04862
+    ],
+    "normal": [
+     0.032,
+     0.876,
+     0.48
+    ],
+    "view": "front"
+   },
+   "sternal-angle": {
+    "anchor": [
+     0.00059,
+     0.10854,
+     0.0716
+    ],
+    "normal": [
+     0.032,
+     0.256,
+     0.966
+    ],
+    "view": "front"
+   }
+  },
+  "triangles": 99926,
+  "bytes": 563260
+ },
+ "arm": {
+  "size": [
+   0.3143,
+   0.7024,
+   0.2005
+  ],
+  "parts": {
+   "clavicle": {
+    "anchor": [
+     0.141,
+     0.32216,
+     0.05007
+    ],
+    "normal": [
+     0.114,
+     0.388,
+     0.914
+    ],
+    "view": "front"
+   },
+   "scapula": {
+    "anchor": [
+     0.07228,
+     0.2811,
+     -0.07093
+    ],
+    "normal": [
+     0.417,
+     -0.225,
+     0.881
+    ],
+    "view": "front"
+   },
+   "humerus": {
+    "anchor": [
+     -0.02499,
+     0.19454,
+     -0.0157
+    ],
+    "normal": [
+     0.5,
+     -0.19,
+     0.845
+    ],
+    "view": "front"
+   },
+   "radius": {
+    "anchor": [
+     -0.08656,
+     -0.09727,
+     0.00003
+    ],
+    "normal": [
+     -0.133,
+     0.199,
+     0.971
+    ],
+    "view": "front"
+   },
+   "ulna": {
+    "anchor": [
+     -0.05354,
+     -0.04194,
+     -0.01686
+    ],
+    "normal": [
+     0.216,
+     0.229,
+     0.949
+    ],
+    "view": "front"
+   },
+   "interosseous-membrane": {
+    "anchor": [
+     -0.07318,
+     -0.12137,
+     0.00451
+    ],
+    "normal": [
+     -0.39,
+     0.33,
+     0.86
+    ],
+    "view": "front"
+   },
+   "supraspinatus": {
+    "anchor": [
+     0.02409,
+     0.33197,
+     -0.02391
+    ],
+    "normal": [
+     0.39,
+     -0.402,
+     0.828
+    ],
+    "view": "front"
+   },
+   "acromion": {
+    "anchor": [
+     0.00178,
+     0.34268,
+     -0.03549
+    ],
+    "normal": [
+     -0.781,
+     0.603,
+     0.162
+    ],
+    "view": "front"
+   },
+   "olecranon": {
+    "anchor": [
+     -0.04908,
+     0.04373,
+     -0.04491
+    ],
+    "normal": [
+     -0.301,
+     0.654,
+     -0.694
+    ],
+    "view": "back"
+   }
+  },
+  "triangles": 16720,
+  "bytes": 99976
+ },
+ "hand": {
+  "size": [
+   0.105,
+   0.2016,
+   0.0987
+  ],
+  "parts": {
+   "scaphoid": {
+    "anchor": [
+     0.0139,
+     0.05423,
+     -0.0233
+    ],
+    "normal": [
+     0.109,
+     0.199,
+     0.974
+    ],
+    "view": "front"
+   },
+   "lunate": {
+    "anchor": [
+     0.02614,
+     0.05089,
+     -0.01962
+    ],
+    "normal": [
+     0.258,
+     -0.006,
+     0.966
+    ],
+    "view": "front"
+   },
+   "triquetrum": {
+    "anchor": [
+     0.03093,
+     0.04362,
+     -0.02042
+    ],
+    "normal": [
+     -0.875,
+     0.147,
+     0.461
+    ],
+    "view": "right34"
+   },
+   "pisiform": {
+    "anchor": [
+     0.0356,
+     0.04116,
+     -0.00859
+    ],
+    "normal": [
+     0.471,
+     0.021,
+     0.882
+    ],
+    "view": "front"
+   },
+   "trapezium": {
+    "anchor": [
+     -0.00028,
+     0.04505,
+     -0.01246
+    ],
+    "normal": [
+     -0.302,
+     0.226,
+     0.926
+    ],
+    "view": "front"
+   },
+   "trapezoid": {
+    "anchor": [
+     0.0064,
+     0.03726,
+     -0.01843
+    ],
+    "normal": [
+     0.201,
+     -0.032,
+     0.979
+    ],
+    "view": "front"
+   },
+   "capitate": {
+    "anchor": [
+     0.01446,
+     0.04144,
+     -0.01966
+    ],
+    "normal": [
+     0.15,
+     0.348,
+     0.925
+    ],
+    "view": "front"
+   },
+   "hamate": {
+    "anchor": [
+     0.02531,
+     0.03615,
+     -0.01218
+    ],
+    "normal": [
+     -0.147,
+     -0.007,
+     0.989
+    ],
+    "view": "front"
+   },
+   "metacarpals": {
+    "anchor": [
+     0.00862,
+     -0.00083,
+     -0.01686
+    ],
+    "normal": [
+     0.03,
+     0.34,
+     0.94
+    ],
+    "view": "front"
+   },
+   "proximal-phalanges": {
+    "anchor": [
+     0.00362,
+     -0.03587,
+     0.00013
+    ],
+    "normal": [
+     -0.044,
+     0.179,
+     0.983
+    ],
+    "view": "front"
+   },
+   "middle-phalanges": {
+    "anchor": [
+     -0.00222,
+     -0.07231,
+     0.02123
+    ],
+    "normal": [
+     -0.249,
+     0.258,
+     0.934
+    ],
+    "view": "front"
+   },
+   "distal-phalanges": {
+    "anchor": [
+     -0.04422,
+     -0.01752,
+     0.02124
+    ],
+    "normal": [
+     0.861,
+     0.008,
+     0.508
+    ],
+    "view": "front"
+   }
+  },
+  "triangles": 9922,
+  "bytes": 69916,
+  "note": "Right hand, palm toward the viewer, fingers pointing down (anatomical position, not rotated)."
+ },
+ "pelvis": {
+  "size": [
+   0.3004,
+   0.2544,
+   0.1463
+  ],
+  "parts": {
+   "hip-bones": {
+    "anchor": [
+     -0.05043,
+     0.03676,
+     -0.00515
+    ],
+    "normal": [
+     0.764,
+     -0.218,
+     0.607
+    ],
+    "view": "front"
+   },
+   "sacrum": {
+    "anchor": [
+     -0.041,
+     0.06551,
+     -0.0042
+    ],
+    "normal": [
+     -0.006,
+     0.392,
+     0.92
+    ],
+    "view": "front"
+   },
+   "fifth-lumbar-vertebra": {
+    "anchor": [
+     -0.00141,
+     0.09567,
+     0.03066
+    ],
+    "normal": [
+     0.074,
+     -0.419,
+     0.905
+    ],
+    "view": "front"
+   },
+   "lumbosacral-disc": {
+    "anchor": [
+     -0.00236,
+     0.06928,
+     0.02285
+    ],
+    "normal": [
+     -0.056,
+     -0.529,
+     0.847
+    ],
+    "view": "front"
+   },
+   "iliacus": {
+    "anchor": [
+     0.09519,
+     0.06971,
+     0.03906
+    ],
+    "normal": [
+     -0.518,
+     0.434,
+     0.737
+    ],
+    "view": "right34"
+   },
+   "piriformis": {
+    "anchor": [
+     -0.0443,
+     0.01979,
+     -0.02518
+    ],
+    "normal": [
+     0.613,
+     -0.288,
+     0.736
+    ],
+    "view": "front"
+   },
+   "obturator-internus": {
+    "anchor": [
+     0.03818,
+     -0.04516,
+     0.01509
+    ],
+    "normal": [
+     0.859,
+     -0.416,
+     0.297
+    ],
+    "view": "left34"
+   },
+   "pelvic-floor": {
+    "anchor": [
+     -0.03523,
+     -0.02089,
+     -0.04045
+    ],
+    "normal": [
+     0.643,
+     0.12,
+     0.757
+    ],
+    "view": "left34"
+   },
+   "iliac-crest": {
+    "anchor": [
+     0.13479,
+     0.11217,
+     0.02984
+    ],
+    "normal": [
+     0.335,
+     0.85,
+     0.405
+    ],
+    "view": "front"
+   },
+   "pubic-symphysis": {
+    "anchor": [
+     0.00848,
+     -0.03393,
+     0.06613
+    ],
+    "normal": [
+     -0.71,
+     -0.307,
+     0.634
+    ],
+    "view": "front"
+   }
+  },
+  "triangles": 48260,
+  "bytes": 277972
+ },
+ "leg": {
+  "size": [
+   0.1665,
+   1.0283,
+   0.2349
+  ],
+  "parts": {
+   "femur": {
+    "anchor": [
+     -0.02756,
+     0.16178,
+     -0.02113
+    ],
+    "normal": [
+     -0.969,
+     -0.088,
+     0.229
+    ],
+    "view": "front"
+   },
+   "patella": {
+    "anchor": [
+     0.0024,
+     -0.06112,
+     0.00264
+    ],
+    "normal": [
+     -0.014,
+     -0.345,
+     0.938
+    ],
+    "view": "front"
+   },
+   "tibia": {
+    "anchor": [
+     0.01198,
+     -0.27922,
+     -0.02474
+    ],
+    "normal": [
+     0.678,
+     -0.029,
+     0.735
+    ],
+    "view": "front"
+   },
+   "fibula": {
+    "anchor": [
+     -0.02037,
+     -0.18095,
+     -0.05008
+    ],
+    "normal": [
+     -0.685,
+     0.068,
+     0.726
+    ],
+    "view": "front"
+   },
+   "interosseous-membrane": {
+    "anchor": [
+     -0.01239,
+     -0.21516,
+     -0.0408
+    ],
+    "normal": [
+     -0.838,
+     0,
+     0.546
+    ],
+    "view": "right34"
+   },
+   "sartorius": {
+    "anchor": [
+     0.00959,
+     0.22889,
+     0.0206
+    ],
+    "normal": [
+     0.069,
+     0.051,
+     0.996
+    ],
+    "view": "front"
+   },
+   "popliteus": {
+    "anchor": [
+     0.02894,
+     -0.12583,
+     -0.04919
+    ],
+    "normal": [
+     0.953,
+     -0.197,
+     -0.232
+    ],
+    "view": "left"
+   },
+   "greater-trochanter": {
+    "anchor": [
+     -0.05872,
+     0.35711,
+     -0.0417
+    ],
+    "normal": [
+     -0.898,
+     0.428,
+     0.105
+    ],
+    "view": "front"
+   },
+   "medial-malleolus": {
+    "anchor": [
+     0.03955,
+     -0.441,
+     -0.03307
+    ],
+    "normal": [
+     0.879,
+     -0.152,
+     0.453
+    ],
+    "view": "front"
+   }
+  },
+  "triangles": 17884,
+  "bytes": 109016
+ },
+ "foot": {
+  "size": [
+   0.1247,
+   0.1403,
+   0.212
+  ],
+  "parts": {
+   "talus": {
+    "anchor": [
+     0.03654,
+     -0.00518,
+     -0.03529
+    ],
+    "normal": [
+     0.147,
+     0.907,
+     0.394
+    ],
+    "view": "high"
+   },
+   "calcaneus": {
+    "anchor": [
+     0.05044,
+     -0.03999,
+     -0.07312
+    ],
+    "normal": [
+     0.857,
+     0.113,
+     0.502
+    ],
+    "view": "left34"
+   },
+   "navicular": {
+    "anchor": [
+     0.02987,
+     -0.01106,
+     -0.01466
+    ],
+    "normal": [
+     0.281,
+     0.869,
+     0.408
+    ],
+    "view": "high"
+   },
+   "cuboid": {
+    "anchor": [
+     -0.00002,
+     -0.03209,
+     -0.03445
+    ],
+    "normal": [
+     -0.799,
+     0.465,
+     -0.382
+    ],
+    "view": "right"
+   },
+   "medial-cuneiform": {
+    "anchor": [
+     0.02669,
+     -0.01946,
+     0.00256
+    ],
+    "normal": [
+     0.213,
+     0.824,
+     0.525
+    ],
+    "view": "high"
+   },
+   "intermediate-cuneiform": {
+    "anchor": [
+     0.01493,
+     -0.01325,
+     -0.00876
+    ],
+    "normal": [
+     -0.221,
+     0.962,
+     0.158
+    ],
+    "view": "high"
+   },
+   "lateral-cuneiform": {
+    "anchor": [
+     0.00159,
+     -0.02007,
+     -0.01064
+    ],
+    "normal": [
+     -0.637,
+     0.748,
+     -0.183
+    ],
+    "view": "high"
+   },
+   "metatarsals": {
+    "anchor": [
+     -0.00667,
+     -0.0299,
+     0.00291
+    ],
+    "normal": [
+     -0.694,
+     0.675,
+     0.251
+    ],
+    "view": "high"
+   },
+   "proximal-phalanges": {
+    "anchor": [
+     0.00763,
+     -0.05451,
+     0.06997
+    ],
+    "normal": [
+     0.068,
+     0.906,
+     0.419
+    ],
+    "view": "high"
+   },
+   "middle-phalanges": {
+    "anchor": [
+     -0.03686,
+     -0.06204,
+     0.07592
+    ],
+    "normal": [
+     0.241,
+     0.853,
+     0.463
+    ],
+    "view": "high"
+   },
+   "distal-phalanges": {
+    "anchor": [
+     -0.00636,
+     -0.06143,
+     0.0936
+    ],
+    "normal": [
+     0.063,
+     0.915,
+     0.399
+    ],
+    "view": "high"
+   },
+   "long-plantar-ligament": {
+    "anchor": [
+     0.01525,
+     -0.05264,
+     -0.02922
+    ],
+    "normal": [
+     0.446,
+     -0.877,
+     0.18
+    ],
+    "view": "low"
+   }
+  },
+  "triangles": 17526,
+  "bytes": 110996,
+  "note": "Right foot in standing position, toes toward the viewer. Seen level from the front it is foreshortened; open it from above and in front (startView).",
+  "startView": {
+   "yaw": 15,
+   "pitch": 40
+  }
+ },
+ "muscles": {
+  "size": [
+   0.6478,
+   1.7067,
+   0.2606
+  ],
+  "parts": {
+   "sternocleidomastoid": {
+    "anchor": [
+     0.02897,
+     0.5815,
+     0.02185
+    ],
+    "normal": [
+     0.531,
+     0.232,
+     0.815
+    ],
+    "view": "front"
+   },
+   "trapezius": {
+    "anchor": [
+     -0.07357,
+     0.58278,
+     -0.03203
+    ],
+    "normal": [
+     -0.548,
+     0.759,
+     0.35
+    ],
+    "view": "right34"
+   },
+   "deltoid": {
+    "anchor": [
+     0.18963,
+     0.53141,
+     -0.00338
+    ],
+    "normal": [
+     0.031,
+     0.078,
+     0.996
+    ],
+    "view": "left34"
+   },
+   "pectoralis-major": {
+    "anchor": [
+     -0.07657,
+     0.47182,
+     0.08875
+    ],
+    "normal": [
+     -0.191,
+     0.572,
+     0.798
+    ],
+    "view": "front"
+   },
+   "serratus-anterior": {
+    "anchor": [
+     0.14178,
+     0.41891,
+     -0.00678
+    ],
+    "normal": [
+     0.983,
+     0.153,
+     0.104
+    ],
+    "view": "left34"
+   },
+   "external-oblique": {
+    "anchor": [
+     -0.09477,
+     0.24984,
+     0.07762
+    ],
+    "normal": [
+     -0.613,
+     -0.262,
+     0.746
+    ],
+    "view": "right34"
+   },
+   "biceps-brachii": {
+    "anchor": [
+     0.18831,
+     0.39525,
+     0.00078
+    ],
+    "normal": [
+     0.371,
+     0.18,
+     0.911
+    ],
+    "view": "front"
+   },
+   "triceps-brachii": {
+    "anchor": [
+     -0.21994,
+     0.39794,
+     -0.04669
+    ],
+    "normal": [
+     -0.757,
+     0.121,
+     0.642
+    ],
+    "view": "right34"
+   },
+   "brachioradialis": {
+    "anchor": [
+     0.24419,
+     0.24005,
+     -0.00287
+    ],
+    "normal": [
+     0.165,
+     0.31,
+     0.936
+    ],
+    "view": "front"
+   },
+   "gluteus-maximus": {
+    "anchor": [
+     -0.09241,
+     0.04601,
+     -0.09533
+    ],
+    "normal": [
+     0.259,
+     0.217,
+     0.941
+    ],
+    "view": "right34"
+   },
+   "quadriceps-femoris": {
+    "anchor": [
+     0.10761,
+     -0.22349,
+     0.0446
+    ],
+    "normal": [
+     0.012,
+     -0.056,
+     0.998
+    ],
+    "view": "front"
+   },
+   "hamstrings": {
+    "anchor": [
+     -0.0636,
+     -0.15619,
+     -0.04754
+    ],
+    "normal": [
+     0.674,
+     0.003,
+     0.739
+    ],
+    "view": "left34"
+   },
+   "tibialis-anterior": {
+    "anchor": [
+     0.10762,
+     -0.51675,
+     -0.00144
+    ],
+    "normal": [
+     0.738,
+     0.032,
+     0.674
+    ],
+    "view": "left34"
+   },
+   "gastrocnemius": {
+    "anchor": [
+     -0.03369,
+     -0.52468,
+     -0.03008
+    ],
+    "normal": [
+     0.843,
+     0.078,
+     0.532
+    ],
+    "view": "left34"
+   }
+  },
+  "triangles": 115866,
+  "bytes": 665972
+ },
+ "brain": {
+  "size": [
+   0.1408,
+   0.166,
+   0.18
+  ],
+  "parts": {
+   "frontal-lobe": {
+    "anchor": [
+     0.02726,
+     0.03518,
+     0.07458
+    ],
+    "normal": [
+     0.886,
+     -0.192,
+     0.423
+    ],
+    "view": "front"
+   },
+   "parietal-lobe": {
+    "anchor": [
+     -0.0635,
+     0.03823,
+     -0.01597
+    ],
+    "normal": [
+     -0.491,
+     0.449,
+     0.747
+    ],
+    "view": "right34"
+   },
+   "temporal-lobe": {
+    "anchor": [
+     0.06686,
+     0.00168,
+     -0.00178
+    ],
+    "normal": [
+     0.979,
+     0.001,
+     0.206
+    ],
+    "view": "left34"
+   },
+   "occipital-lobe": {
+    "anchor": [
+     -0.03691,
+     -0.01585,
+     -0.07441
+    ],
+    "normal": [
+     -0.747,
+     -0.314,
+     -0.586
+    ],
+    "view": "right"
+   },
+   "insula": {
+    "anchor": [
+     0.0411,
+     0.01725,
+     0.03272
+    ],
+    "normal": [
+     0.732,
+     -0.063,
+     0.679
+    ],
+    "view": "left34",
+    "hidden": true
+   },
+   "cerebellum": {
+    "anchor": [
+     -0.03011,
+     -0.04311,
+     -0.01796
+    ],
+    "normal": [
+     -0.109,
+     0.013,
+     0.994
+    ],
+    "view": "front"
+   },
+   "midbrain": {
+    "anchor": [
+     -0.00888,
+     -0.0149,
+     0.00969
+    ],
+    "normal": [
+     -0.532,
+     -0.659,
+     0.532
+    ],
+    "view": "front"
+   },
+   "pons": {
+    "anchor": [
+     -0.00285,
+     -0.03423,
+     0.01206
+    ],
+    "normal": [
+     0.19,
+     -0.417,
+     0.889
+    ],
+    "view": "front"
+   },
+   "medulla-oblongata": {
+    "anchor": [
+     0,
+     -0.05389,
+     -0.00257
+    ],
+    "normal": [
+     0.964,
+     0.039,
+     0.264
+    ],
+    "view": "front"
+   },
+   "corpus-callosum": {
+    "anchor": [
+     0,
+     0.00951,
+     0.0466
+    ],
+    "normal": [
+     -0.005,
+     -0.877,
+     0.481
+    ],
+    "view": "front"
+   },
+   "thalamus": {
+    "anchor": [
+     -0.00824,
+     0.00188,
+     0.01502
+    ],
+    "normal": [
+     0.112,
+     -0.822,
+     0.559
+    ],
+    "view": "low"
+   },
+   "hypothalamus": {
+    "anchor": [
+     0,
+     0.00222,
+     0.02562
+    ],
+    "normal": [
+     0.621,
+     0.118,
+     0.775
+    ],
+    "view": "front"
+   },
+   "pituitary-gland": {
+    "anchor": [
+     0,
+     -0.02029,
+     0.03088
+    ],
+    "normal": [
+     -0.057,
+     0.036,
+     0.998
+    ],
+    "view": "front"
+   },
+   "hippocampus": {
+    "anchor": [
+     0.02916,
+     -0.01173,
+     0.01602
+    ],
+    "normal": [
+     0.314,
+     0.874,
+     0.372
+    ],
+    "view": "front",
+    "hidden": true
+   }
+  },
+  "triangles": 109934,
+  "bytes": 627292
+ }
+}

@@ -1,0 +1,1748 @@
+{
+  "cards": [
+    {
+      "id": "skull",
+      "title": "Skull",
+      "system": "Skeletal",
+      "number": 1,
+      "blurb": "The skull is 22 bones: 8 cranial bones around the brain and 14 facial bones. It protects the brain, holds the eyes, nose and teeth, and gives the chewing muscles something to pull on.",
+      "parts": [
+        {
+          "id": "frontal-bone",
+          "name": "Frontal bone",
+          "say": "FRUN-tul",
+          "what": "The single bone that forms your forehead and the roof of each eye socket.",
+          "does": "It protects the front of the brain and shades the eyes with the brow ridges.",
+          "remember": "Front = frontal. Feel the ridges just behind your eyebrows: that is this bone.",
+          "concepts": [
+            "frontal bone"
+          ],
+          "sided": false
+        },
+        {
+          "id": "parietal-bones",
+          "name": "Parietal bones",
+          "say": "puh-RY-uh-tul",
+          "what": "A pair of curved plates that form most of the top and upper sides of the skull.",
+          "does": "They cover and protect the top and sides of the brain.",
+          "remember": "The Latin word paries means wall: these are the walls of the skull. They meet along the top at the sagittal suture.",
+          "concepts": [
+            "right parietal bone",
+            "left parietal bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "temporal-bones",
+          "name": "Temporal bones",
+          "say": "TEM-puh-rul",
+          "what": "A pair of bones on the lower sides of the skull, around the ears.",
+          "does": "They house the middle and inner ear and form the socket for the jaw joint.",
+          "remember": "Feel the hard bump just behind your earlobe: that is the mastoid process of this bone.",
+          "concepts": [
+            "right temporal bone",
+            "left temporal bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "occipital-bone",
+          "name": "Occipital bone",
+          "say": "ok-SIP-ih-tul",
+          "what": "The single bone at the back and lower base of the skull.",
+          "does": "It protects the back of the brain, rests on the first vertebra, and lets the spinal cord out through a big hole, the foramen magnum.",
+          "remember": "Foramen magnum simply means large hole. This is the bone you rest on a pillow when you lie on your back.",
+          "concepts": [
+            "occipital bone"
+          ],
+          "sided": false
+        },
+        {
+          "id": "sphenoid-bone",
+          "name": "Sphenoid bone",
+          "say": "SFEE-noyd",
+          "what": "A single butterfly-shaped bone in the middle of the skull base, reaching out to both temples.",
+          "does": "It ties the skull together and holds the pituitary gland in a small seat called the sella turcica.",
+          "remember": "Think butterfly: it has two pairs of wings. It is called the keystone because it touches almost every other skull bone.",
+          "concepts": [
+            "sphenoid bone"
+          ],
+          "sided": false
+        },
+        {
+          "id": "ethmoid-bone",
+          "name": "Ethmoid bone",
+          "say": "ETH-moyd",
+          "what": "A single light bone between the eyes, behind the bridge of the nose.",
+          "does": "It forms the roof of the nasal cavity, the upper part of the nasal septum, and the superior and middle nasal conchae.",
+          "remember": "Ethmoid means like a sieve: the smell nerves pass through its tiny holes. It counts as a cranial bone, not a facial one.",
+          "concepts": [
+            "ethmoid"
+          ],
+          "sided": false
+        },
+        {
+          "id": "nasal-bones",
+          "name": "Nasal bones",
+          "say": "NAY-zul",
+          "what": "Two small bones side by side that form the bridge of the nose.",
+          "does": "They support the cartilage that shapes the rest of the nose.",
+          "remember": "Pinch the bridge of your nose: the hard part is bone and the bendy part below it is cartilage.",
+          "concepts": [
+            "right nasal bone",
+            "left nasal bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "lacrimal-bones",
+          "name": "Lacrimal bones",
+          "say": "LAK-rih-mul",
+          "what": "A pair of small, thin bones in the inner corner of each eye socket.",
+          "does": "They hold the start of the channel that drains tears into the nose.",
+          "remember": "Lacrima is Latin for tear. This drain is why your nose runs when you cry.",
+          "concepts": [
+            "right lacrimal bone",
+            "left lacrimal bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "zygomatic-bones",
+          "name": "Zygomatic bones",
+          "say": "zy-goh-MAT-ik",
+          "what": "The pair of cheekbones, below and to the outside of each eye.",
+          "does": "They shape the cheeks, form part of the eye socket, and make the front of the zygomatic arch.",
+          "remember": "Put your fingers on your cheekbones and slide back toward your ears: you are following the zygomatic arch.",
+          "concepts": [
+            "right zygomatic bone",
+            "left zygomatic bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "maxillae",
+          "name": "Maxillae",
+          "say": "mak-SIL-ee",
+          "what": "The two bones that join in the middle to form the upper jaw.",
+          "does": "They hold the upper teeth and form most of the hard palate, the bony roof of the mouth.",
+          "remember": "One is a maxilla (mak-SIL-uh), two are maxillae. Maxilla is the upper jaw, mandible is the lower jaw: the mandible moves.",
+          "concepts": [
+            "right maxilla",
+            "left maxilla"
+          ],
+          "sided": true
+        },
+        {
+          "id": "palatine-bones",
+          "name": "Palatine bones",
+          "say": "PAL-uh-tyn",
+          "what": "Two small L-shaped bones behind the maxillae, at the back of the roof of the mouth.",
+          "does": "They form the back quarter of the hard palate and small parts of the nasal cavity and eye sockets.",
+          "remember": "Palatine goes with palate. Slide your tongue back along the hard roof of your mouth: these are the last bit before it turns soft.",
+          "concepts": [
+            "right palatine bone",
+            "left palatine bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "inferior-nasal-conchae",
+          "name": "Inferior nasal conchae",
+          "say": "in-FEER-ee-ur NAY-zul KONG-kee",
+          "what": "A pair of thin, curled bones on the lower side walls of the nasal cavity.",
+          "does": "They swirl the air you breathe in so that the lining over them can warm, moisten and clean it.",
+          "remember": "Concha means shell, and they curl like one. Only the inferior pair are separate bones: the upper two pairs belong to the ethmoid.",
+          "concepts": [
+            "right inferior nasal concha",
+            "left inferior nasal concha"
+          ],
+          "sided": true
+        },
+        {
+          "id": "vomer",
+          "name": "Vomer",
+          "say": "VOH-mur",
+          "what": "A single thin, triangular plate in the middle of the nasal cavity.",
+          "does": "It forms the lower back part of the nasal septum, the wall between your two nostrils.",
+          "remember": "Vomer is Latin for ploughshare, the blade of a plough. It and the mandible are the only facial bones that are not in pairs.",
+          "concepts": [
+            "vomer"
+          ],
+          "sided": false
+        },
+        {
+          "id": "mandible",
+          "name": "Mandible",
+          "say": "MAN-dih-bul",
+          "what": "The lower jaw, a single U-shaped bone that holds the lower teeth.",
+          "does": "It moves up and down so you can bite, chew and speak.",
+          "remember": "It is the only movable skull bone. Put your fingers just in front of your ears and open your mouth to feel its joint move.",
+          "concepts": [
+            "mandible"
+          ],
+          "sided": false
+        }
+      ]
+    },
+    {
+      "id": "spine",
+      "title": "Spine",
+      "system": "Skeletal",
+      "number": 2,
+      "blurb": "The spine is 24 separate vertebrae (7 neck, 12 chest, 5 lower back) plus the sacrum and coccyx. It holds you upright, lets you bend and twist, and protects the spinal cord.",
+      "parts": [
+        {
+          "id": "atlas",
+          "name": "Atlas (C1)",
+          "say": "AT-lus",
+          "what": "The first neck vertebra (C1), a ring with no body, right under the skull.",
+          "does": "It holds up the skull and lets your head nod yes.",
+          "remember": "In Greek myth Atlas held up the sky. This Atlas holds up your head.",
+          "concepts": [
+            "atlas"
+          ],
+          "sided": false
+        },
+        {
+          "id": "axis",
+          "name": "Axis (C2)",
+          "say": "AK-sis",
+          "what": "The second neck vertebra (C2), with a peg called the dens that sticks up into the atlas.",
+          "does": "The atlas turns around its peg, so you can shake your head no.",
+          "remember": "An axis is what something spins around. C1 atlas = yes, C2 axis = no.",
+          "concepts": [
+            "axis"
+          ],
+          "sided": false
+        },
+        {
+          "id": "cervical-vertebrae",
+          "name": "Cervical vertebrae (C3 to C6)",
+          "say": "SUR-vih-kul VUR-tuh-bree",
+          "what": "The small, light vertebrae in the middle of the neck. The neck has seven in all, C1 to C7.",
+          "does": "They support the head, give the neck its wide range of movement, and carry arteries to the brain through holes in their sides.",
+          "remember": "Breakfast at 7, lunch at 12, dinner at 5: 7 cervical, 12 thoracic, 5 lumbar. Holes in the side processes mean cervical.",
+          "concepts": [
+            "third cervical vertebra",
+            "fourth cervical vertebra",
+            "fifth cervical vertebra",
+            "sixth cervical vertebra"
+          ],
+          "sided": false
+        },
+        {
+          "id": "vertebra-prominens",
+          "name": "Vertebra prominens (C7)",
+          "say": "VUR-tuh-bruh PROM-ih-nenz",
+          "what": "The last neck vertebra (C7), with a long spinous process at the base of the neck.",
+          "does": "It gives neck and upper back muscles a place to attach, and helps people count vertebrae by touch.",
+          "remember": "Tip your head forward and run a finger down the back of your neck: the first big bump is usually C7.",
+          "concepts": [
+            "seventh cervical vertebra"
+          ],
+          "sided": false
+        },
+        {
+          "id": "thoracic-vertebrae",
+          "name": "Thoracic vertebrae (T1 to T12)",
+          "say": "thuh-RAS-ik VUR-tuh-bree",
+          "what": "The 12 vertebrae of the upper and middle back, T1 to T12.",
+          "does": "They anchor the 12 pairs of ribs at the back of the chest.",
+          "remember": "12 thoracic vertebrae, 12 pairs of ribs. Look for a long spinous process that points down.",
+          "concepts": [
+            "thoracic vertebra"
+          ],
+          "sided": false
+        },
+        {
+          "id": "lumbar-vertebrae",
+          "name": "Lumbar vertebrae (L1 to L5)",
+          "say": "LUM-bar VUR-tuh-bree",
+          "what": "The five big, thick vertebrae of the lower back, L1 to L5.",
+          "does": "They carry more body weight than any other separate vertebrae.",
+          "remember": "L is for lumbar, large and low. The bodies get bigger going down because each one holds up more of you.",
+          "concepts": [
+            "lumbar vertebra"
+          ],
+          "sided": false
+        },
+        {
+          "id": "sacrum",
+          "name": "Sacrum",
+          "say": "SAY-krum",
+          "what": "A triangle-shaped bone below L5, made of five vertebrae fused into one.",
+          "does": "It locks the spine to the two hip bones and passes your weight to them.",
+          "remember": "Five fuse to form the sacrum. It is the flat, hard area at the back of your hips, below the curve of your lower back.",
+          "concepts": [
+            "sacrum"
+          ],
+          "sided": false
+        },
+        {
+          "id": "coccyx",
+          "name": "Coccyx",
+          "say": "KOK-siks",
+          "what": "The tailbone, a small pointed bone below the sacrum, usually made of four tiny fused vertebrae.",
+          "does": "It anchors pelvic floor muscles and ligaments, and takes some weight when you sit.",
+          "remember": "Coccyx comes from the Greek word for cuckoo, because it looks like the bird's beak. It is what hurts if you fall on your backside.",
+          "concepts": [],
+          "sided": false,
+          "landmark": {
+            "on": "sacrum",
+            "hint": "The narrow pointed tail at the bottom of the sacrum mesh (the mesh includes the coccyx): roughly its lowest fifth."
+          }
+        },
+        {
+          "id": "intervertebral-discs",
+          "name": "Intervertebral discs",
+          "say": "in-tur-VUR-tuh-brul disks",
+          "what": "Pads of tough cartilage between the bodies of the vertebrae. There is none between the atlas and the axis.",
+          "does": "They cushion the spine, hold the vertebrae together and let the spine bend.",
+          "remember": "Think of a jam doughnut: a tough outer ring (anulus fibrosus) around a soft middle (nucleus pulposus). In a slipped disc the jam pushes out.",
+          "concepts": [
+            "intervertebral disk"
+          ],
+          "sided": false
+        },
+        {
+          "id": "spinal-cord",
+          "name": "Spinal cord",
+          "say": "SPY-nul KORD",
+          "what": "A long bundle of nerve tissue that runs from the brainstem down through the holes in the vertebrae.",
+          "does": "It carries messages between the brain and the body and handles quick reflexes.",
+          "remember": "It is shorter than the spine: in adults it ends near L1 or L2. Below that, loose nerves hang like a horse's tail, the cauda equina.",
+          "concepts": [
+            "spinal cord"
+          ],
+          "sided": false
+        },
+        {
+          "id": "spinous-process",
+          "name": "Spinous process",
+          "say": "SPY-nus PRAH-ses",
+          "what": "The single bony point that sticks out from the back of a vertebra.",
+          "does": "It gives back muscles and ligaments a place to attach and pull.",
+          "remember": "Run your fingers down the middle of your back: each bump is the tip of one of these.",
+          "concepts": [],
+          "sided": false,
+          "landmark": {
+            "on": "thoracic-vertebrae",
+            "hint": "The single point sticking out of the back of each vertebra, on the midline. Use a middle thoracic one."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ribcage",
+      "title": "Rib cage",
+      "system": "Skeletal",
+      "number": 3,
+      "blurb": "The rib cage is 12 pairs of ribs, the sternum and the costal cartilages, anchored to the 12 thoracic vertebrae behind. It guards the heart and lungs and moves with every breath.",
+      "parts": [
+        {
+          "id": "manubrium",
+          "name": "Manubrium",
+          "say": "muh-NOO-bree-um",
+          "what": "The wide top part of the sternum (breastbone).",
+          "does": "It joins the clavicles and the first pair of ribs, and shares the second pair with the body of the sternum.",
+          "remember": "Manubrium means handle. The sternum looks like a short sword: handle, blade, tip.",
+          "concepts": [
+            "manubrium"
+          ],
+          "sided": false
+        },
+        {
+          "id": "sternum-body",
+          "name": "Body of the sternum",
+          "say": "BOD-ee uv thuh STUR-num",
+          "what": "The long middle part of the sternum, down the center of the chest.",
+          "does": "It shields the heart and anchors the cartilages of ribs 2 to 7.",
+          "remember": "It is the blade of the sword, below the handle. This is the flat bone you feel in the middle of your chest.",
+          "concepts": [
+            "body of sternum"
+          ],
+          "sided": false
+        },
+        {
+          "id": "xiphoid-process",
+          "name": "Xiphoid process",
+          "say": "ZY-foyd PRAH-ses",
+          "what": "The small tip at the bottom of the sternum.",
+          "does": "It gives the diaphragm and some abdominal muscles a place to attach.",
+          "remember": "Xiphoid means sword-shaped: it is the tip of the sword. It starts as cartilage and slowly turns to bone in adults.",
+          "concepts": [
+            "xiphoid process"
+          ],
+          "sided": false
+        },
+        {
+          "id": "true-ribs",
+          "name": "True ribs (1 to 7)",
+          "say": "TROO RIBZ",
+          "what": "The upper seven pairs of ribs, 1 to 7.",
+          "does": "They protect the heart and lungs, and each one joins the sternum through its own costal cartilage.",
+          "remember": "True ribs have a true, direct link to the sternum. Seven true, five false, and the last two of the false float.",
+          "concepts": [
+            "true rib"
+          ],
+          "sided": true
+        },
+        {
+          "id": "false-ribs",
+          "name": "False ribs (8 to 10)",
+          "say": "FAWLS RIBZ",
+          "what": "Pairs 8 to 10, shown here. Pairs 11 and 12 are false ribs too, but they get their own name: floating.",
+          "does": "They protect the upper belly organs and reach the sternum only by joining the cartilage of the rib above.",
+          "remember": "False = no direct link to the sternum. All of ribs 8 to 12 are false, so the count is 5 pairs.",
+          "concepts": [
+            "right eighth rib",
+            "left eighth rib",
+            "right ninth rib",
+            "left ninth rib",
+            "right tenth rib",
+            "left tenth rib"
+          ],
+          "sided": true
+        },
+        {
+          "id": "floating-ribs",
+          "name": "Floating ribs (11 and 12)",
+          "say": "FLOH-ting RIBZ",
+          "what": "The last two pairs of ribs, 11 and 12, which are short and end in the muscle of the body wall.",
+          "does": "They give some cover to the kidneys and a place for back and belly muscles to attach.",
+          "remember": "They float only at the front. At the back they are still joined to T11 and T12.",
+          "concepts": [
+            "floating rib"
+          ],
+          "sided": true
+        },
+        {
+          "id": "costal-cartilage",
+          "name": "Costal cartilage",
+          "say": "KOS-tul KAR-tih-lij",
+          "what": "Bars of hyaline cartilage at the front ends of the ribs.",
+          "does": "They link the ribs to the sternum and give the rib cage the stretch it needs for breathing.",
+          "remember": "Costal means rib. Bone is stiff and cartilage bends, so this is the springy part of the cage.",
+          "concepts": [
+            "costal cartilage"
+          ],
+          "sided": true
+        },
+        {
+          "id": "thoracic-vertebrae",
+          "name": "Thoracic vertebrae",
+          "say": "thuh-RAS-ik VUR-tuh-bree",
+          "what": "The 12 vertebrae at the back of the rib cage, T1 to T12.",
+          "does": "They hold the back ends of the ribs at small joints called facets.",
+          "remember": "The numbers match: rib 5 goes with T5. All 12 pairs of ribs attach here, even the floating ones.",
+          "concepts": [
+            "thoracic vertebra"
+          ],
+          "sided": false
+        },
+        {
+          "id": "external-intercostals",
+          "name": "External intercostal muscles",
+          "say": "eks-TUR-nul in-tur-KOS-tulz",
+          "what": "Thin sheets of muscle that fill the gaps between the ribs, on the outer side.",
+          "does": "They lift the ribs when you breathe in, which makes the chest bigger.",
+          "remember": "Inter = between, costal = rib. External for inhale. This is the meat you eat on spare ribs.",
+          "concepts": [
+            "external intercostal muscle"
+          ],
+          "sided": true
+        },
+        {
+          "id": "diaphragm",
+          "name": "Diaphragm",
+          "say": "DY-uh-fram",
+          "what": "A dome-shaped sheet of muscle that forms the floor of the chest.",
+          "does": "It flattens downward when it contracts, which pulls air into the lungs. It is the main breathing muscle.",
+          "remember": "Breathe in deeply with a hand on your belly: it pushes out because the diaphragm is moving down. A hiccup is this muscle twitching.",
+          "concepts": [
+            "diaphragm"
+          ],
+          "sided": false
+        },
+        {
+          "id": "jugular-notch",
+          "name": "Jugular notch",
+          "say": "JUG-yuh-lur NOTCH",
+          "what": "The dip in the top edge of the manubrium, between the two clavicles.",
+          "does": "It is a landmark for finding the top of the sternum and the windpipe just above it.",
+          "remember": "Put a fingertip in the soft hollow at the base of your throat, then press down: the bony edge is the notch. It is also called the suprasternal notch.",
+          "concepts": [],
+          "sided": false,
+          "landmark": {
+            "on": "manubrium",
+            "hint": "The dip in the middle of the top edge of the manubrium."
+          }
+        },
+        {
+          "id": "sternal-angle",
+          "name": "Sternal angle",
+          "say": "STUR-nul ANG-gul",
+          "what": "The slight ridge where the manubrium meets the body of the sternum.",
+          "does": "It marks where the second rib attaches, so it is the starting point for counting ribs.",
+          "remember": "Slide a finger down from the jugular notch to the first small ridge, then go sideways: that is rib 2.",
+          "concepts": [],
+          "sided": false,
+          "landmark": {
+            "on": "manubrium",
+            "hint": "The bottom edge of the manubrium on the front, where it meets the body of the sternum."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arm",
+      "title": "Shoulder and arm",
+      "system": "Skeletal",
+      "number": 4,
+      "blurb": "The clavicle and scapula (the pectoral girdle) hang the arm on the body. Below them come one bone in the upper arm and two in the forearm.",
+      "parts": [
+        {
+          "id": "clavicle",
+          "name": "Clavicle",
+          "say": "KLAV-ih-kul",
+          "what": "The collarbone, a slim S-shaped bone from the sternum to the shoulder.",
+          "does": "It props the shoulder out from the chest so the arm can swing freely.",
+          "remember": "Its inner end makes the only bony joint between the arm and the trunk. It is the bone people break most, and you can feel its whole length.",
+          "concepts": [
+            "right clavicle",
+            "left clavicle"
+          ],
+          "sided": true
+        },
+        {
+          "id": "scapula",
+          "name": "Scapula",
+          "say": "SKAP-yuh-luh",
+          "what": "The shoulder blade, a flat triangle of bone on the upper back.",
+          "does": "It holds the shallow socket for the humerus and gives shoulder muscles a wide place to attach.",
+          "remember": "It does not join the ribs: it slides over them on muscle. Reach across your back and move your arm to feel it glide.",
+          "concepts": [
+            "right scapula",
+            "left scapula"
+          ],
+          "sided": true
+        },
+        {
+          "id": "humerus",
+          "name": "Humerus",
+          "say": "HYOO-mur-us",
+          "what": "The single bone of the upper arm, from the shoulder to the elbow.",
+          "does": "It works as the lever for lifting and swinging the arm, and forms joints with the scapula, radius and ulna.",
+          "remember": "The funny bone is not a bone: it is a nerve passing behind the inner elbow end of the humerus. Humerus, humorous.",
+          "concepts": [
+            "right humerus",
+            "left humerus"
+          ],
+          "sided": true
+        },
+        {
+          "id": "radius",
+          "name": "Radius",
+          "say": "RAY-dee-us",
+          "what": "The forearm bone on the thumb side.",
+          "does": "It rolls around the ulna to turn your palm up or down, and carries most of the wrist joint.",
+          "remember": "Radius on the thumb side: give a thumbs up and say it is rad. A radius also turns around a circle, as this bone turns around the ulna.",
+          "concepts": [
+            "right radius",
+            "left radius"
+          ],
+          "sided": true
+        },
+        {
+          "id": "ulna",
+          "name": "Ulna",
+          "say": "UL-nuh",
+          "what": "The forearm bone on the little finger side.",
+          "does": "It forms the main hinge of the elbow with the humerus.",
+          "remember": "Ulna is Latin for elbow. P-U: pinky side, ulna. It is big at the elbow and thin at the wrist, the opposite of the radius.",
+          "concepts": [
+            "right ulna",
+            "left ulna"
+          ],
+          "sided": true
+        },
+        {
+          "id": "interosseous-membrane",
+          "name": "Interosseous membrane",
+          "say": "in-tur-OSS-ee-us MEM-brayn",
+          "what": "A thin, tough sheet stretched between the radius and the ulna.",
+          "does": "It ties the two forearm bones together, passes force between them, and gives muscles more room to attach.",
+          "remember": "Inter = between, osseous = bone. It is simply the sheet between the bones. The lower leg has one too.",
+          "concepts": [
+            "interosseous membrane of right forearm",
+            "interosseous membrane of left forearm"
+          ],
+          "sided": true
+        },
+        {
+          "id": "supraspinatus",
+          "name": "Supraspinatus",
+          "say": "soo-pruh-spy-NAY-tus",
+          "what": "A small muscle that sits in the hollow above the spine of the scapula and runs to the top of the humerus.",
+          "does": "It starts lifting the arm out to the side and helps hold the humerus in its socket.",
+          "remember": "Supra = above, spinatus = the spine (of the scapula). It is the S in SITS, the four rotator cuff muscles, and the one torn most often.",
+          "concepts": [
+            "right supraspinatus",
+            "left supraspinatus"
+          ],
+          "sided": true
+        },
+        {
+          "id": "acromion",
+          "name": "Acromion",
+          "say": "uh-KROH-mee-un",
+          "what": "The flat, bony tip of the scapula that forms the top of the shoulder.",
+          "does": "It makes a roof over the shoulder joint and meets the outer end of the clavicle.",
+          "remember": "Akros means highest, as in acrophobia, the fear of heights. It is the hard point at the top outer edge of your shoulder.",
+          "concepts": [],
+          "sided": true,
+          "landmark": {
+            "on": "scapula",
+            "hint": "The flat tip at the top outer corner of the scapula, over the shoulder joint, where the clavicle meets it."
+          }
+        },
+        {
+          "id": "olecranon",
+          "name": "Olecranon",
+          "say": "oh-LEK-ruh-non",
+          "what": "The big point at the upper back end of the ulna: the tip of your elbow.",
+          "does": "It hooks around the humerus to stop the elbow bending backward, and the triceps pulls on it to straighten the arm.",
+          "remember": "Rest your elbow on a table: you are leaning on the olecranon.",
+          "concepts": [],
+          "sided": true,
+          "landmark": {
+            "on": "ulna",
+            "hint": "The big blunt point at the top back end of the ulna, at the elbow."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand",
+      "title": "Wrist and hand",
+      "system": "Skeletal",
+      "number": 5,
+      "blurb": "Each hand has 27 bones: 8 carpals in the wrist, 5 metacarpals in the palm and 14 phalanges in the fingers and thumb. Many small bones make a hand that can both grip hard and move precisely.",
+      "parts": [
+        {
+          "id": "scaphoid",
+          "name": "Scaphoid",
+          "say": "SKAF-oyd",
+          "what": "A carpal in the row next to the forearm, on the thumb side.",
+          "does": "It joins the radius at the wrist and links the two rows of carpals.",
+          "remember": "Scaphoid means boat-shaped. It is the carpal people break most, often by falling on an outstretched hand. Feel for it in the hollow at the base of your thumb.",
+          "concepts": [
+            "right scaphoid",
+            "left scaphoid"
+          ],
+          "sided": true
+        },
+        {
+          "id": "lunate",
+          "name": "Lunate",
+          "say": "LOO-nayt",
+          "what": "The carpal in the middle of the row next to the forearm, beside the scaphoid.",
+          "does": "It joins the radius and helps the wrist bend and straighten.",
+          "remember": "Luna is the moon: from the side this bone is a crescent.",
+          "concepts": [
+            "right lunate",
+            "left lunate"
+          ],
+          "sided": true
+        },
+        {
+          "id": "triquetrum",
+          "name": "Triquetrum",
+          "say": "try-KWEE-trum",
+          "what": "A carpal in the row next to the forearm, on the little finger side, behind the pisiform.",
+          "does": "It helps form the wrist joint on the little finger side and supports the pisiform.",
+          "remember": "Tri = three: it means three-cornered. Do not mix it up with the trapezium, which is under the thumb.",
+          "concepts": [
+            "right triquetral",
+            "left triquetral"
+          ],
+          "sided": true
+        },
+        {
+          "id": "pisiform",
+          "name": "Pisiform",
+          "say": "PY-sih-form",
+          "what": "A small round carpal on the palm side of the wrist, below the little finger.",
+          "does": "It sits in a tendon and gives that wrist muscle a better pull.",
+          "remember": "Pisiform means pea-shaped. Feel the hard little bump on your palm at the little finger side of the wrist crease.",
+          "concepts": [
+            "right pisiform",
+            "left pisiform"
+          ],
+          "sided": true
+        },
+        {
+          "id": "trapezium",
+          "name": "Trapezium",
+          "say": "truh-PEE-zee-um",
+          "what": "The carpal at the base of the thumb, in the row next to the palm.",
+          "does": "It forms the saddle joint that lets the thumb swing across the palm.",
+          "remember": "TrapeziUM is at the thUMb: both have UM in them.",
+          "concepts": [
+            "right trapezium",
+            "left trapezium"
+          ],
+          "sided": true
+        },
+        {
+          "id": "trapezoid",
+          "name": "Trapezoid",
+          "say": "TRAP-uh-zoyd",
+          "what": "A small wedge-shaped carpal between the trapezium and the capitate.",
+          "does": "It holds the metacarpal of the index finger firmly in place.",
+          "remember": "Trapezium comes first, at the thumb. Trapezoid is next, under your pointer finger.",
+          "concepts": [
+            "right trapezoid",
+            "left trapezoid"
+          ],
+          "sided": true
+        },
+        {
+          "id": "capitate",
+          "name": "Capitate",
+          "say": "KAP-ih-tayt",
+          "what": "The largest carpal, in the center of the wrist.",
+          "does": "It is the center point for wrist movement and supports the metacarpal of the middle finger.",
+          "remember": "Caput means head: it has a round head and it is the head of the group, the biggest and most central.",
+          "concepts": [
+            "right capitate",
+            "left capitate"
+          ],
+          "sided": true
+        },
+        {
+          "id": "hamate",
+          "name": "Hamate",
+          "say": "HAY-mayt",
+          "what": "The carpal at the base of the ring and little fingers, with a hook on the palm side.",
+          "does": "It supports those two metacarpals, and its hook helps hold the roof of the carpal tunnel.",
+          "remember": "Hamus means hook. All eight, starting on the thumb side: So Long To Pinky, Here Comes The Thumb.",
+          "concepts": [
+            "right hamate",
+            "left hamate"
+          ],
+          "sided": true
+        },
+        {
+          "id": "metacarpals",
+          "name": "Metacarpals",
+          "say": "met-uh-KAR-pulz",
+          "what": "The five long bones of the palm, numbered 1 to 5 starting at the thumb.",
+          "does": "They link the wrist to the fingers and form the frame of the palm.",
+          "remember": "Make a fist: your knuckles are the far ends of these bones. Meta = beyond, carpal = wrist.",
+          "concepts": [
+            "right first metacarpal bone",
+            "left first metacarpal bone",
+            "right second metacarpal bone",
+            "left second metacarpal bone",
+            "right third metacarpal bone",
+            "left third metacarpal bone",
+            "right fourth metacarpal bone",
+            "left fourth metacarpal bone",
+            "right fifth metacarpal bone",
+            "left fifth metacarpal bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "proximal-phalanges",
+          "name": "Proximal phalanges",
+          "say": "PROK-sih-mul fuh-LAN-jeez",
+          "what": "The first bone of each finger and of the thumb, next to the palm: five in each hand.",
+          "does": "They join the metacarpals at the knuckles, where the fingers bend and spread.",
+          "remember": "Proximal = in close proximity to the body. One bone is a phalanx (FAY-lanks), many are phalanges.",
+          "concepts": [
+            "proximal phalanx of right thumb",
+            "proximal phalanx of left thumb",
+            "proximal phalanx of right index finger",
+            "proximal phalanx of left index finger",
+            "proximal phalanx of right middle finger",
+            "proximal phalanx of left middle finger",
+            "proximal phalanx of right ring finger",
+            "proximal phalanx of left ring finger",
+            "proximal phalanx of right little finger",
+            "proximal phalanx of left little finger"
+          ],
+          "sided": true
+        },
+        {
+          "id": "middle-phalanges",
+          "name": "Middle phalanges",
+          "say": "MID-ul fuh-LAN-jeez",
+          "what": "The middle bone of each of the four fingers. The thumb does not have one.",
+          "does": "They give each finger a second bend, so it can curl around things.",
+          "remember": "Count the bends in your thumb and then in a finger. Thumb 2 bones, fingers 3 each: 2 + 12 = 14.",
+          "concepts": [
+            "middle phalanx of right index finger",
+            "middle phalanx of left index finger",
+            "middle phalanx of right middle finger",
+            "middle phalanx of left middle finger",
+            "middle phalanx of right ring finger",
+            "middle phalanx of left ring finger",
+            "middle phalanx of right little finger",
+            "middle phalanx of left little finger"
+          ],
+          "sided": true
+        },
+        {
+          "id": "distal-phalanges",
+          "name": "Distal phalanges",
+          "say": "DIS-tul fuh-LAN-jeez",
+          "what": "The last bone of each finger and of the thumb, at the fingertip: five in each hand.",
+          "does": "They support the fingertips and nails for touch and fine grip.",
+          "remember": "Distal = distant from the body. These are the bones under your fingernails.",
+          "concepts": [
+            "distal phalanx of right thumb",
+            "distal phalanx of left thumb",
+            "distal phalanx of right index finger",
+            "distal phalanx of left index finger",
+            "distal phalanx of right middle finger",
+            "distal phalanx of left middle finger",
+            "distal phalanx of right ring finger",
+            "distal phalanx of left ring finger",
+            "distal phalanx of right little finger",
+            "distal phalanx of left little finger"
+          ],
+          "sided": true
+        }
+      ]
+    },
+    {
+      "id": "pelvis",
+      "title": "Pelvis",
+      "system": "Skeletal",
+      "number": 6,
+      "blurb": "The pelvis is a strong ring made of two hip bones, the sacrum and the coccyx. It passes your body weight from the spine to the legs and protects the organs inside it.",
+      "parts": [
+        {
+          "id": "hip-bones",
+          "name": "Hip bones",
+          "say": "HIP BOHNZ",
+          "what": "Two large curved bones, one on each side. Each is three bones fused into one: the ilium on top, the ischium low at the back, the pubis at the front.",
+          "does": "They join the legs to the spine and carry your weight when you stand and sit. The deep cup on the outside, the acetabulum, holds the head of the femur.",
+          "remember": "Hands on your hips: ilium. The part you sit on: ischium. The part at the front in the middle: pubis. Hip bone, coxal bone and os coxae all mean the same bone.",
+          "concepts": [
+            "right hip bone",
+            "left hip bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "sacrum",
+          "name": "Sacrum",
+          "say": "SAY-krum",
+          "what": "The triangle of five fused vertebrae wedged between the two hip bones at the back.",
+          "does": "It passes the weight of the upper body into the hip bones at the sacroiliac joints.",
+          "remember": "Sacroiliac = sacrum + ilium: the joint is named after the two bones it joins.",
+          "concepts": [
+            "sacrum"
+          ],
+          "sided": false
+        },
+        {
+          "id": "fifth-lumbar-vertebra",
+          "name": "Fifth lumbar vertebra (L5)",
+          "say": "FIFTH LUM-bar VUR-tuh-bruh",
+          "what": "The last separate vertebra of the spine, sitting on top of the sacrum.",
+          "does": "It hands the weight of the upper body over to the sacrum.",
+          "remember": "L5 is the lowest and usually the biggest-bodied. It is part of the spine, not part of the pelvis.",
+          "concepts": [
+            "fifth lumbar vertebra"
+          ],
+          "sided": false
+        },
+        {
+          "id": "lumbosacral-disc",
+          "name": "Lumbosacral disc",
+          "say": "lum-boh-SAY-krul DISK",
+          "what": "The cartilage pad between L5 and the top of the sacrum.",
+          "does": "It cushions the join between the spine and the pelvis and lets it bend a little.",
+          "remember": "Doctors call it L5/S1. It is one of the two discs that slip most often, along with L4/L5, and that can cause sciatica down the leg.",
+          "concepts": [
+            "intervertebral disk of fifth lumbar vertebra"
+          ],
+          "sided": false
+        },
+        {
+          "id": "iliacus",
+          "name": "Iliacus",
+          "say": "ih-LY-uh-kus",
+          "what": "A fan-shaped muscle that lines the inner, hollow side of the ilium.",
+          "does": "It bends the hip, lifting the thigh toward the belly.",
+          "remember": "Iliacus lies on the ilium. It teams up with the psoas major, and together they are called the iliopsoas.",
+          "concepts": [
+            "right iliacus",
+            "left iliacus"
+          ],
+          "sided": true
+        },
+        {
+          "id": "piriformis",
+          "name": "Piriformis",
+          "say": "peer-ih-FOR-mis",
+          "what": "A muscle deep in the buttock, from the front of the sacrum to the top of the femur.",
+          "does": "It turns the thigh outward at the hip.",
+          "remember": "Piriformis means pear-shaped. The sciatic nerve usually passes just under it, so a tight piriformis can hurt down the leg.",
+          "concepts": [
+            "right piriformis",
+            "left piriformis"
+          ],
+          "sided": true
+        },
+        {
+          "id": "obturator-internus",
+          "name": "Obturator internus",
+          "say": "OB-tuh-ray-tur in-TUR-nus",
+          "what": "A muscle on the inside wall of the pelvis that covers the big hole in the hip bone, then turns out to the femur.",
+          "does": "It turns the thigh outward and helps keep the hip joint steady.",
+          "remember": "To obturate means to block a hole: it covers the obturator foramen from the inside (internus).",
+          "concepts": [
+            "right obturator internus",
+            "left obturator internus"
+          ],
+          "sided": true
+        },
+        {
+          "id": "pelvic-floor",
+          "name": "Pelvic floor muscles",
+          "say": "PEL-vik FLOR",
+          "what": "A sling of muscles across the bottom of the pelvis: the levator ani and the coccygeus.",
+          "does": "It holds up the pelvic organs and helps control the bladder and bowel.",
+          "remember": "Levator means lifter, like an elevator. These are the muscles you squeeze to hold in urine, and the ones Kegel exercises train.",
+          "concepts": [
+            "right pubococcygeus",
+            "left pubococcygeus",
+            "right iliococcygeus",
+            "left iliococcygeus",
+            "right coccygeus",
+            "left coccygeus"
+          ],
+          "sided": true
+        },
+        {
+          "id": "iliac-crest",
+          "name": "Iliac crest",
+          "say": "IL-ee-ak KREST",
+          "what": "The long curved top edge of the ilium, part of the hip bone.",
+          "does": "It gives muscles of the belly, back and hip a long edge to attach to.",
+          "remember": "Put your hands on your hips: they rest on the iliac crests. A crest is the top edge, as on a wave.",
+          "concepts": [],
+          "sided": true,
+          "landmark": {
+            "on": "hip-bones",
+            "hint": "The long curved top edge of the hip bone. Put the point on the front half of the edge."
+          }
+        },
+        {
+          "id": "pubic-symphysis",
+          "name": "Pubic symphysis",
+          "say": "PYOO-bik SIM-fih-sis",
+          "what": "The joint at the front of the pelvis where the two pubic bones meet through a pad of cartilage.",
+          "does": "It holds the front of the pelvic ring together and allows only a tiny amount of movement.",
+          "remember": "Symphysis means growing together. It loosens slightly in pregnancy to help the baby through.",
+          "concepts": [],
+          "sided": false,
+          "landmark": {
+            "on": "hip-bones",
+            "hint": "At the front, low on the midline, where the right and left hip bones meet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "leg",
+      "title": "Thigh and lower leg",
+      "system": "Skeletal",
+      "number": 7,
+      "blurb": "The thigh has one bone, the femur. The lower leg has two: the tibia, which carries the weight, and the slim fibula on the outside.",
+      "parts": [
+        {
+          "id": "femur",
+          "name": "Femur",
+          "say": "FEE-mur",
+          "what": "The thigh bone, from the hip to the knee.",
+          "does": "It carries your weight from the hip to the knee and is the lever for walking and running.",
+          "remember": "It is the longest and strongest bone in the body, about a quarter of your height. Its round head fits into the hip socket.",
+          "concepts": [
+            "right femur",
+            "left femur"
+          ],
+          "sided": true
+        },
+        {
+          "id": "patella",
+          "name": "Patella",
+          "say": "puh-TEL-uh",
+          "what": "The kneecap, a small bone inside the tendon at the front of the knee.",
+          "does": "It protects the tendon and gives the quadriceps more leverage to straighten the knee.",
+          "remember": "Patella means little dish. It is the largest sesamoid bone, which means a bone that grows inside a tendon.",
+          "concepts": [
+            "right patella",
+            "left patella"
+          ],
+          "sided": true
+        },
+        {
+          "id": "tibia",
+          "name": "Tibia",
+          "say": "TIB-ee-uh",
+          "what": "The shin bone, the thicker of the two lower leg bones, on the inner (big toe) side.",
+          "does": "It carries your body weight from the knee to the ankle.",
+          "remember": "The Tibia is the Thick one that Takes the weight. The sharp edge down your shin is this bone right under the skin.",
+          "concepts": [
+            "right tibia",
+            "left tibia"
+          ],
+          "sided": true
+        },
+        {
+          "id": "fibula",
+          "name": "Fibula",
+          "say": "FIB-yuh-luh",
+          "what": "The thin bone on the outer (little toe) side of the lower leg.",
+          "does": "It gives leg muscles a place to attach and steadies the outer side of the ankle, but does not carry your body weight.",
+          "remember": "A small lie is a fib, and this is the small one. FibuLa is LateraL. The bump on the outside of your ankle is its lower end.",
+          "concepts": [
+            "right fibula",
+            "left fibula"
+          ],
+          "sided": true
+        },
+        {
+          "id": "interosseous-membrane",
+          "name": "Interosseous membrane",
+          "say": "in-tur-OSS-ee-us MEM-brayn",
+          "what": "A tough sheet stretched between the tibia and the fibula.",
+          "does": "It holds the two bones together and gives lower leg muscles more room to attach.",
+          "remember": "Same name and same idea as in the forearm: inter = between, osseous = bone.",
+          "concepts": [
+            "interosseous membrane of right leg",
+            "interosseous membrane of left leg"
+          ],
+          "sided": true
+        },
+        {
+          "id": "sartorius",
+          "name": "Sartorius",
+          "say": "sar-TOR-ee-us",
+          "what": "A long strap of muscle that crosses the front of the thigh, from the outer hip to the inner knee.",
+          "does": "It bends the hip and the knee and turns the thigh outward.",
+          "remember": "Sartor is Latin for tailor: it moves your leg into the cross-legged pose tailors sat in. It is the longest muscle in the body.",
+          "concepts": [
+            "right sartorius",
+            "left sartorius"
+          ],
+          "sided": true
+        },
+        {
+          "id": "popliteus",
+          "name": "Popliteus",
+          "say": "pop-LIT-ee-us",
+          "what": "A small, flat muscle deep behind the knee.",
+          "does": "It unlocks a fully straight knee so that it can start to bend.",
+          "remember": "The hollow behind your knee is the popliteal region. Popliteus pops the lock on the knee.",
+          "concepts": [
+            "right popliteus",
+            "left popliteus"
+          ],
+          "sided": true
+        },
+        {
+          "id": "greater-trochanter",
+          "name": "Greater trochanter",
+          "say": "GRAY-tur troh-KAN-tur",
+          "what": "The big bump on the outer side of the top of the femur.",
+          "does": "It gives the hip muscles a handle to pull on, which adds leverage.",
+          "remember": "Press the side of your upper thigh and rock your leg in and out: the hard lump that moves is this. Only the femur has trochanters.",
+          "concepts": [],
+          "sided": true,
+          "landmark": {
+            "on": "femur",
+            "hint": "The big bump at the top of the femur on the outer side, just below and outside the ball."
+          }
+        },
+        {
+          "id": "medial-malleolus",
+          "name": "Medial malleolus",
+          "say": "MEE-dee-ul muh-LEE-uh-lus",
+          "what": "The bony bump on the inner side of the ankle, at the lower end of the tibia.",
+          "does": "It grips the inner side of the talus and keeps the ankle from sliding inward.",
+          "remember": "Malleolus means little hammer. Inner bump = tibia, outer bump (lateral malleolus) = fibula.",
+          "concepts": [],
+          "sided": true,
+          "landmark": {
+            "on": "tibia",
+            "hint": "The bump at the bottom of the tibia on the inner side, at the ankle."
+          }
+        }
+      ]
+    },
+    {
+      "id": "foot",
+      "title": "Ankle and foot",
+      "system": "Skeletal",
+      "number": 8,
+      "blurb": "Each foot has 26 bones: 7 tarsals, 5 metatarsals and 14 phalanges. Together they form springy arches that carry your weight and soften each step.",
+      "parts": [
+        {
+          "id": "talus",
+          "name": "Talus",
+          "say": "TAY-lus",
+          "what": "The top tarsal bone, which sits between the lower leg bones and the heel bone.",
+          "does": "It forms the ankle joint with the tibia and fibula and passes your weight down into the foot.",
+          "remember": "Talus is at the Top. It is the one foot bone that meets the leg.",
+          "concepts": [
+            "right talus",
+            "left talus"
+          ],
+          "sided": true
+        },
+        {
+          "id": "calcaneus",
+          "name": "Calcaneus",
+          "say": "kal-KAY-nee-us",
+          "what": "The heel bone, the largest bone in the foot.",
+          "does": "It takes your weight when your heel hits the ground, and the calf muscles pull on it through the Achilles tendon.",
+          "remember": "Calcaneus is under your heel. The strong cord you can pinch above it is the Achilles, or calcaneal, tendon.",
+          "concepts": [
+            "right calcaneus",
+            "left calcaneus"
+          ],
+          "sided": true
+        },
+        {
+          "id": "navicular",
+          "name": "Navicular",
+          "say": "nuh-VIK-yuh-lur",
+          "what": "A curved tarsal bone on the inner side of the foot, in front of the talus.",
+          "does": "It links the talus to the three cuneiforms and helps hold up the inner arch.",
+          "remember": "Navicular means little ship, as in navy. The hand has a boat too: the scaphoid.",
+          "concepts": [
+            "navicular bone of right foot",
+            "navicular bone of left foot"
+          ],
+          "sided": true
+        },
+        {
+          "id": "cuboid",
+          "name": "Cuboid",
+          "say": "KYOO-boyd",
+          "what": "A roughly cube-shaped tarsal on the outer side of the foot, in front of the heel bone.",
+          "does": "It joins the heel bone to the fourth and fifth metatarsals and steadies the outer edge of the foot.",
+          "remember": "Cuboid looks like a cube and lies on the little toe side.",
+          "concepts": [
+            "right cuboid bone",
+            "left cuboid bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "medial-cuneiform",
+          "name": "Medial cuneiform",
+          "say": "MEE-dee-ul kyoo-NEE-ih-form",
+          "what": "The largest of the three wedge-shaped tarsals, on the big toe side.",
+          "does": "It supports the first metatarsal and helps form the arch.",
+          "remember": "Cuneiform means wedge-shaped, like the wedge marks of ancient cuneiform writing. Medial = toward the middle of the body.",
+          "concepts": [
+            "right medial cuneiform bone",
+            "left medial cuneiform bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "intermediate-cuneiform",
+          "name": "Intermediate cuneiform",
+          "say": "in-tur-MEE-dee-ut kyoo-NEE-ih-form",
+          "what": "The smallest wedge-shaped tarsal, between the other two cuneiforms.",
+          "does": "It locks the second metatarsal in place and helps form the arch across the foot.",
+          "remember": "Intermediate = in the middle. It lines up with your second toe.",
+          "concepts": [
+            "right intermediate cuneiform bone",
+            "left intermediate cuneiform bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "lateral-cuneiform",
+          "name": "Lateral cuneiform",
+          "say": "LAT-ur-ul kyoo-NEE-ih-form",
+          "what": "The outer wedge-shaped tarsal, between the intermediate cuneiform and the cuboid.",
+          "does": "It supports the third metatarsal and helps form the arch across the foot.",
+          "remember": "The three wedges fit like stones in an arch: wide on top, narrow below. Lateral = away from the middle of the body.",
+          "concepts": [
+            "right lateral cuneiform bone",
+            "left lateral cuneiform bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "metatarsals",
+          "name": "Metatarsals",
+          "say": "met-uh-TAR-sulz",
+          "what": "The five long bones in the middle of the foot, numbered 1 to 5 starting at the big toe.",
+          "does": "They carry weight to the ball of the foot and form the front of the arches.",
+          "remember": "Tarsal and Toes both start with T, so metatarsals are in the foot and metacarpals in the hand. Their front ends are the ball of your foot.",
+          "concepts": [
+            "right first metatarsal bone",
+            "left first metatarsal bone",
+            "right second metatarsal bone",
+            "left second metatarsal bone",
+            "right third metatarsal bone",
+            "left third metatarsal bone",
+            "right fourth metatarsal bone",
+            "left fourth metatarsal bone",
+            "right fifth metatarsal bone",
+            "left fifth metatarsal bone"
+          ],
+          "sided": true
+        },
+        {
+          "id": "proximal-phalanges",
+          "name": "Proximal phalanges",
+          "say": "PROK-sih-mul fuh-LAN-jeez",
+          "what": "The first bone of each toe, next to the ball of the foot: five in each foot.",
+          "does": "They join the metatarsals and bend as you push off the ground.",
+          "remember": "Proximal = close to the body. The big toe has one of these and one distal phalanx, and that is all.",
+          "concepts": [
+            "proximal phalanx of right big toe",
+            "proximal phalanx of left big toe",
+            "proximal phalanx of right second toe",
+            "proximal phalanx of left second toe",
+            "proximal phalanx of right third toe",
+            "proximal phalanx of left third toe",
+            "proximal phalanx of right fourth toe",
+            "proximal phalanx of left fourth toe",
+            "proximal phalanx of right little toe",
+            "proximal phalanx of left little toe"
+          ],
+          "sided": true
+        },
+        {
+          "id": "middle-phalanges",
+          "name": "Middle phalanges",
+          "say": "MID-ul fuh-LAN-jeez",
+          "what": "The short middle bone of toes 2 to 5. The big toe does not have one.",
+          "does": "They give the smaller toes an extra bend to grip the ground.",
+          "remember": "Same rule as the hand: the thumb and the big toe have 2 bones, all the others have 3. That makes 14.",
+          "concepts": [
+            "middle phalanx of right second toe",
+            "middle phalanx of left second toe",
+            "middle phalanx of right third toe",
+            "middle phalanx of left third toe",
+            "middle phalanx of right fourth toe",
+            "middle phalanx of left fourth toe",
+            "middle phalanx of right little toe",
+            "middle phalanx of left little toe"
+          ],
+          "sided": true
+        },
+        {
+          "id": "distal-phalanges",
+          "name": "Distal phalanges",
+          "say": "DIS-tul fuh-LAN-jeez",
+          "what": "The last bone of each toe, at the tip: five in each foot.",
+          "does": "They support the toenails and press on the ground for balance.",
+          "remember": "Distal = distant from the body. These are the bones you stub.",
+          "concepts": [
+            "distal phalanx of right big toe",
+            "distal phalanx of left big toe",
+            "distal phalanx of right second toe",
+            "distal phalanx of left second toe",
+            "distal phalanx of right third toe",
+            "distal phalanx of left third toe",
+            "distal phalanx of right fourth toe",
+            "distal phalanx of left fourth toe",
+            "distal phalanx of right little toe",
+            "distal phalanx of left little toe"
+          ],
+          "sided": true
+        },
+        {
+          "id": "long-plantar-ligament",
+          "name": "Long plantar ligament",
+          "say": "LONG PLAN-tur LIG-uh-ment",
+          "what": "A strong band along the sole of the foot, from the heel bone to the cuboid and the metatarsals.",
+          "does": "It helps hold up the arch on the outer side of the foot.",
+          "remember": "Plantar = sole of the foot, where you plant your foot. A ligament joins bone to bone, a tendon joins muscle to bone.",
+          "concepts": [
+            "right long plantar ligament",
+            "left long plantar ligament"
+          ],
+          "sided": true
+        }
+      ]
+    },
+    {
+      "id": "muscles",
+      "title": "Big surface muscles",
+      "system": "Muscular",
+      "number": 9,
+      "blurb": "These are big muscles near the surface, many of which you can see or feel on yourself. For each one, learn where it is and the main movement it makes.",
+      "parts": [
+        {
+          "id": "sternocleidomastoid",
+          "name": "Sternocleidomastoid",
+          "say": "stur-noh-kly-doh-MAS-toyd",
+          "what": "A strap of muscle on each side of the neck, from the sternum and clavicle up to the bump behind the ear.",
+          "does": "One side turns your head to the opposite side; both together bend the neck forward.",
+          "remember": "The name lists where it attaches: sterno (sternum), cleido (clavicle), mastoid (behind the ear). Turn your head and feel it stand out.",
+          "concepts": [
+            "right sternocleidomastoid",
+            "left sternocleidomastoid"
+          ],
+          "sided": true
+        },
+        {
+          "id": "trapezius",
+          "name": "Trapezius",
+          "say": "truh-PEE-zee-us",
+          "what": "A large, flat muscle over the back of the neck, the shoulders and the upper back.",
+          "does": "It shrugs the shoulders and pulls the shoulder blades back and down.",
+          "remember": "The two sides together form a kite shape, a trapezoid. It is the muscle people rub when their shoulders are tense.",
+          "concepts": [
+            "descending part of right trapezius",
+            "descending part of left trapezius",
+            "transverse part of right trapezius",
+            "transverse part of left trapezius",
+            "ascending part of right trapezius",
+            "ascending part of left trapezius"
+          ],
+          "sided": true
+        },
+        {
+          "id": "deltoid",
+          "name": "Deltoid",
+          "say": "DEL-toyd",
+          "what": "The thick muscle that caps the shoulder.",
+          "does": "It lifts the arm out to the side (abduction), and its front and back parts swing the arm forward and back.",
+          "remember": "Delta is the Greek letter shaped like a triangle, and so is this muscle. Many vaccine shots go here.",
+          "concepts": [
+            "clavicular part of right deltoid",
+            "clavicular part of left deltoid",
+            "acromial part of right deltoid",
+            "acromial part of left deltoid",
+            "spinal part of right deltoid",
+            "spinal part of left deltoid"
+          ],
+          "sided": true
+        },
+        {
+          "id": "pectoralis-major",
+          "name": "Pectoralis major",
+          "say": "pek-tuh-RAY-lis MAY-jur",
+          "what": "The big fan-shaped chest muscle, from the clavicle and sternum to the humerus.",
+          "does": "It pulls the arm across the chest and turns it inward.",
+          "remember": "Pectus means chest: these are the pecs. Press your palms together and feel them harden.",
+          "concepts": [
+            "clavicular part of right pectoralis major",
+            "clavicular part of left pectoralis major",
+            "sternocostal part of right pectoralis major",
+            "sternocostal part of left pectoralis major",
+            "abdominal part of right pectoralis major",
+            "abdominal part of left pectoralis major"
+          ],
+          "sided": true
+        },
+        {
+          "id": "serratus-anterior",
+          "name": "Serratus anterior",
+          "say": "suh-RAY-tus an-TEER-ee-ur",
+          "what": "A muscle on the side of the ribs that runs back under the shoulder blade.",
+          "does": "It pulls the shoulder blade forward around the ribs, as when you punch or push.",
+          "remember": "Serrated like a bread knife: its edge looks like saw teeth on the ribs. It is nicknamed the boxer's muscle.",
+          "concepts": [
+            "right serratus anterior",
+            "left serratus anterior"
+          ],
+          "sided": true
+        },
+        {
+          "id": "external-oblique",
+          "name": "External oblique",
+          "say": "eks-TUR-nul oh-BLEEK",
+          "what": "The outermost flat muscle on the side of the belly.",
+          "does": "It twists the trunk and bends it to the side.",
+          "remember": "Put your hands in your front pockets: your fingers point the way its fibers run, down and in.",
+          "concepts": [
+            "right external oblique",
+            "left external oblique"
+          ],
+          "sided": true
+        },
+        {
+          "id": "biceps-brachii",
+          "name": "Biceps brachii",
+          "say": "BY-seps BRAY-kee-eye",
+          "what": "The muscle on the front of the upper arm, with two heads.",
+          "does": "It bends the elbow and turns the palm up.",
+          "remember": "Bi = two, ceps = heads, brachii = of the arm. Think of a corkscrew and a cork: turn the palm up, then pull.",
+          "concepts": [
+            "long head of right biceps brachii",
+            "long head of left biceps brachii",
+            "short head of right biceps brachii",
+            "short head of left biceps brachii"
+          ],
+          "sided": true
+        },
+        {
+          "id": "triceps-brachii",
+          "name": "Triceps brachii",
+          "say": "TRY-seps BRAY-kee-eye",
+          "what": "The muscle on the back of the upper arm, with three heads.",
+          "does": "It straightens the elbow.",
+          "remember": "Tri = three heads. Biceps bends, triceps straightens: they are opposites, or antagonists. Push down on a table to feel it work.",
+          "concepts": [
+            "long head of right triceps brachii",
+            "long head of left triceps brachii",
+            "lateral head of right triceps brachii",
+            "lateral head of left triceps brachii",
+            "medial head of right triceps brachii",
+            "medial head of left triceps brachii"
+          ],
+          "sided": true
+        },
+        {
+          "id": "brachioradialis",
+          "name": "Brachioradialis",
+          "say": "bray-kee-oh-ray-dee-AL-is",
+          "what": "The muscle along the thumb side of the forearm, from the lower humerus to the end of the radius.",
+          "does": "It helps bend the elbow, most of all with the thumb pointing up.",
+          "remember": "Brachio = arm, radialis = radius. Hold a mug and lift it: the bulge near your elbow on the thumb side is this one.",
+          "concepts": [
+            "right brachioradialis",
+            "left brachioradialis"
+          ],
+          "sided": true
+        },
+        {
+          "id": "gluteus-maximus",
+          "name": "Gluteus maximus",
+          "say": "GLOO-tee-us MAK-sih-mus",
+          "what": "The large muscle that forms most of the buttock.",
+          "does": "It pulls the thigh back (hip extension), as when you stand up, climb stairs or run.",
+          "remember": "Maximus = the largest, with gluteus medius and minimus beneath it. Squeeze your seat as you stand up to feel it.",
+          "concepts": [
+            "right gluteus maximus",
+            "left gluteus maximus"
+          ],
+          "sided": true
+        },
+        {
+          "id": "quadriceps-femoris",
+          "name": "Quadriceps femoris",
+          "say": "KWOD-rih-seps FEM-uh-ris",
+          "what": "The big muscle group on the front of the thigh, made of four muscles that share one tendon at the kneecap.",
+          "does": "It straightens the knee, as when you kick or stand up.",
+          "remember": "Quad = four: rectus femoris, vastus lateralis, vastus medialis and vastus intermedius, which is hidden beneath the rectus femoris.",
+          "concepts": [
+            "right rectus femoris",
+            "left rectus femoris",
+            "right vastus lateralis",
+            "left vastus lateralis",
+            "right vastus medialis",
+            "left vastus medialis",
+            "right vastus intermedius",
+            "left vastus intermedius"
+          ],
+          "sided": true
+        },
+        {
+          "id": "hamstrings",
+          "name": "Hamstrings",
+          "say": "HAM-stringz",
+          "what": "Three muscles on the back of the thigh: the biceps femoris, semitendinosus and semimembranosus.",
+          "does": "They bend the knee and pull the thigh back.",
+          "remember": "Sit and feel the two cords behind your knee: those strings are their tendons. They work against the quadriceps.",
+          "concepts": [
+            "long head of right biceps femoris",
+            "long head of left biceps femoris",
+            "short head of right biceps femoris",
+            "short head of left biceps femoris",
+            "right semitendinosus",
+            "left semitendinosus",
+            "right semimembranosus",
+            "left semimembranosus"
+          ],
+          "sided": true
+        },
+        {
+          "id": "tibialis-anterior",
+          "name": "Tibialis anterior",
+          "say": "tib-ee-AY-lis an-TEER-ee-ur",
+          "what": "The muscle along the outer front of the shin.",
+          "does": "It lifts the front of the foot up (dorsiflexion) so your toes clear the ground when you walk.",
+          "remember": "Named for its place: anterior, on the tibia. Tap your foot and feel it work beside your shin bone.",
+          "concepts": [
+            "right tibialis anterior",
+            "left tibialis anterior"
+          ],
+          "sided": true
+        },
+        {
+          "id": "gastrocnemius",
+          "name": "Gastrocnemius",
+          "say": "gas-trok-NEE-mee-us",
+          "what": "The two-headed muscle that gives the calf its shape.",
+          "does": "It points the foot down (plantar flexion) and helps bend the knee.",
+          "remember": "The name means belly of the leg. Stand on your toes to see it. It joins the heel through the Achilles tendon.",
+          "concepts": [
+            "medial head of right gastrocnemius",
+            "medial head of left gastrocnemius",
+            "lateral head of right gastrocnemius",
+            "lateral head of left gastrocnemius"
+          ],
+          "sided": true
+        }
+      ]
+    },
+    {
+      "id": "brain",
+      "title": "Brain",
+      "system": "Nervous",
+      "number": 10,
+      "blurb": "The brain has four main regions: the cerebrum, the diencephalon, the brainstem and the cerebellum. Each part here has jobs it is best known for, but they all work together.",
+      "parts": [
+        {
+          "id": "frontal-lobe",
+          "name": "Frontal lobe",
+          "say": "FRUN-tul LOHB",
+          "what": "The front part of the cerebrum, behind the forehead.",
+          "does": "It plans, makes decisions, controls voluntary movement and, usually on the left side, produces speech.",
+          "remember": "Front = the boss: it plans and gives the orders. Its back edge, the precentral gyrus, is the main motor area.",
+          "concepts": [
+            "right frontal lobe",
+            "left frontal lobe"
+          ],
+          "sided": true
+        },
+        {
+          "id": "parietal-lobe",
+          "name": "Parietal lobe",
+          "say": "puh-RY-uh-tul LOHB",
+          "what": "The upper part of the cerebrum behind the frontal lobe.",
+          "does": "It handles touch, pressure, pain, temperature and knowing where your body is.",
+          "remember": "It lies under the parietal bone. P for parietal, pressure and pain. The central sulcus separates it from the frontal lobe.",
+          "concepts": [
+            "right parietal lobe",
+            "left parietal lobe"
+          ],
+          "sided": true
+        },
+        {
+          "id": "temporal-lobe",
+          "name": "Temporal lobe",
+          "say": "TEM-puh-rul LOHB",
+          "what": "The part of the cerebrum on the side of the brain, near the ear.",
+          "does": "It handles hearing and plays a big part in memory.",
+          "remember": "It sits by your temples and ears, so think hearing. On a side view it looks like the thumb of a boxing glove.",
+          "concepts": [
+            "right temporal lobe",
+            "left temporal lobe"
+          ],
+          "sided": true
+        },
+        {
+          "id": "occipital-lobe",
+          "name": "Occipital lobe",
+          "say": "ok-SIP-ih-tul LOHB",
+          "what": "The part of the cerebrum at the very back of the head.",
+          "does": "It handles vision.",
+          "remember": "The eyes are in front, but sight is worked out at the back. A knock on the back of the head can make you see stars.",
+          "concepts": [
+            "right occipital lobe",
+            "left occipital lobe"
+          ],
+          "sided": true
+        },
+        {
+          "id": "insula",
+          "name": "Insula",
+          "say": "IN-suh-luh",
+          "what": "A patch of cortex hidden deep in the groove between the temporal lobe and the lobes above it.",
+          "does": "It helps with taste and with sensing the state of your insides, such as pain or a full stomach.",
+          "remember": "Insula is Latin for island: it is a hidden island. You see it only when the lobes over it are pulled apart.",
+          "concepts": [
+            "right insula",
+            "left insula"
+          ],
+          "sided": true
+        },
+        {
+          "id": "cerebellum",
+          "name": "Cerebellum",
+          "say": "sair-uh-BEL-um",
+          "what": "The small, tightly folded part at the back, under the occipital lobes.",
+          "does": "It compares the movement you meant with the one you made and corrects it, for balance and smooth movement.",
+          "remember": "It means little brain. Touching your nose with your eyes closed tests it.",
+          "concepts": [
+            "cerebellum"
+          ],
+          "sided": false
+        },
+        {
+          "id": "midbrain",
+          "name": "Midbrain",
+          "say": "MID-brayn",
+          "what": "The short top part of the brainstem, between the diencephalon and the pons.",
+          "does": "It handles visual and hearing reflexes, such as turning your eyes toward a sudden sound.",
+          "remember": "The brainstem from top to bottom is midbrain, pons, medulla: My Pet Monkey.",
+          "concepts": [
+            "midbrain"
+          ],
+          "sided": false
+        },
+        {
+          "id": "pons",
+          "name": "Pons",
+          "say": "PONZ",
+          "what": "The rounded bulge in the middle of the brainstem.",
+          "does": "It links the brain to the cerebellum and helps control breathing.",
+          "remember": "Pons is Latin for bridge. It looks like a bridge between the two sides of the cerebellum.",
+          "concepts": [
+            "pons"
+          ],
+          "sided": false
+        },
+        {
+          "id": "medulla-oblongata",
+          "name": "Medulla oblongata",
+          "say": "muh-DUL-uh ob-long-GAH-tuh",
+          "what": "The lowest part of the brainstem, where the brain becomes the spinal cord.",
+          "does": "It controls heart rate, blood pressure and breathing without you thinking about it.",
+          "remember": "M for medulla, must-have: damage here can be fatal. It passes into the spinal cord at the foramen magnum.",
+          "concepts": [
+            "medulla oblongata"
+          ],
+          "sided": false
+        },
+        {
+          "id": "corpus-callosum",
+          "name": "Corpus callosum",
+          "say": "KOR-pus kuh-LOH-sum",
+          "what": "A thick curved band of white matter deep in the middle of the cerebrum.",
+          "does": "It carries messages between the left and right hemispheres.",
+          "remember": "It means tough body. Think of it as the cable that lets the two halves talk to each other.",
+          "concepts": [
+            "corpus callosum"
+          ],
+          "sided": false
+        },
+        {
+          "id": "thalamus",
+          "name": "Thalamus",
+          "say": "THAL-uh-mus",
+          "what": "A pair of egg-shaped masses deep in the center of the brain, part of the diencephalon.",
+          "does": "It sorts sensory messages and passes them on to the right part of the cortex.",
+          "remember": "It is the switchboard: every sense except smell stops here first.",
+          "concepts": [
+            "right thalamus",
+            "left thalamus"
+          ],
+          "sided": true
+        },
+        {
+          "id": "hypothalamus",
+          "name": "Hypothalamus",
+          "say": "hy-poh-THAL-uh-mus",
+          "what": "A small area just below and in front of the thalamus, part of the diencephalon.",
+          "does": "It keeps the body in balance: temperature, hunger, thirst and sleep. It also directs the pituitary gland.",
+          "remember": "Hypo = below, so it is below the thalamus. Think of it as the body's thermostat.",
+          "concepts": [
+            "hypothalamus"
+          ],
+          "sided": false
+        },
+        {
+          "id": "pituitary-gland",
+          "name": "Pituitary gland",
+          "say": "pih-TOO-ih-tair-ee GLAND",
+          "what": "A pea-sized gland that hangs from the hypothalamus on a short stalk.",
+          "does": "It releases hormones that control growth, other glands, water balance and more.",
+          "remember": "It is called the master gland, but the hypothalamus is its boss. It sits in the sella turcica, the saddle in the sphenoid bone.",
+          "concepts": [
+            "pituitary gland"
+          ],
+          "sided": false
+        },
+        {
+          "id": "hippocampus",
+          "name": "Hippocampus",
+          "say": "hip-oh-KAM-pus",
+          "what": "A curled strip of tissue deep inside each temporal lobe.",
+          "does": "It turns new experiences into long-term memories.",
+          "remember": "Hippocampus is Greek for seahorse, which it looks like. To find your way around campus you need your hippocampus.",
+          "concepts": [
+            "right hippocampus",
+            "left hippocampus"
+          ],
+          "sided": true
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 7.2 The Skull",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 7.3 The Vertebral Column",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 7.4 The Thoracic Cage",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-4-the-thoracic-cage"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 8.1 The Pectoral Girdle",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-1-the-pectoral-girdle"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 8.2 Bones of the Upper Limb",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 8.3 The Pelvic Girdle and Pelvis",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 8.4 Bones of the Lower Limb",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 11.3 Axial Muscles of the Head, Neck, and Back",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 11.4 Axial Muscles of the Abdominal Wall, and Thorax",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 11.6 Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 13.2 The Central Nervous System",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e, 17.3 The Pituitary Gland and Hypothalamus",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-3-the-pituitary-gland-and-hypothalamus"
+    }
+  ]
+}
