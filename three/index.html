@@ -1,59 +1,83 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Anatomy cards: things to try</title>
-<meta name="description" content="Four ways to study the same ten anatomy cards on a phone, plus X-Ray, Sections and Air slice: see inside a body, or your own.">
+<title>Anatomy</title>
+<meta name="description" content="Study anatomy on your phone three ways: a viewer, AR in your room, and AR with your hands.">
 <link rel="icon" href="data:,"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d1b2a">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
 <link rel="stylesheet" href="css/app.css">
-<style>
-main{max-width:620px;margin:auto;padding:calc(env(safe-area-inset-top) + 8px) 18px 40px}
-#hero{display:block;width:100%;height:290px;touch-action:pan-y}
-h1{font-size:clamp(38px,11vw,58px)}.lead{margin:10px 0 22px;color:#cfdbe7;font-size:18px}
-.v{display:block;text-decoration:none;color:var(--bone);background:var(--film);border-radius:18px;padding:16px 18px 18px;margin:12px 0}
-.v h2{font-size:27px}.v p{margin:6px 0 12px;color:#cfdbe7}.v b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--blue);color:#fff}
-.v small{display:block;margin-top:10px;color:var(--dim);font-size:14px}.build{margin-top:22px;color:var(--dim);font-size:14px}
-details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}details p,details li{color:#cfdbe7}details a{color:#9cc7ff}
-</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-</head><body><main>
-<canvas id="hero" aria-hidden="true"></canvas>
-<h1>Ten anatomy cards, four ways to hold them</h1>
-<p class="lead">Plus three ways to look inside a body: Sections, Air slice and X-Ray. Try them on your phone and see which you would study with.</p>
-<a class="v" href="section.html"><h2>Sections</h2><p>Cut a head, chest, belly, knee, hand or whole body at any angle. The main parts get name tags; tap any other part for its name.</p><b>Open Sections</b><small>New in build 10. No camera needed. <em>In your room</em> uses the back camera and makes your phone the knife. These are models, not scans of a person.</small></a>
-<a class="v" href="air.html"><h2>Air slice</h2><p>A glowing skull on your own head. Pull it off, hold it, and cut it open with your hand.</p><b>Open Air slice</b><small>New in build 10. Selfie camera. Prop the phone up to use both hands, or use the buttons.</small></a>
-<a class="v" href="looks.html"><h2>Pick a look</h2><p>Three designs for the finished tool. Flip between A, B and C.</p><b>Compare the looks</b><small>Only the design is being compared: just the skull opens.</small></a>
-<a class="v" href="xray.html"><h2>X-Ray</h2><p>See bones, muscles, organs, vessels and nerves inside your own face and body, bent to fit you. Pick one area or one part at a time.</p><b>Open X-Ray</b><small>Selfie camera, or Flip to point it at someone else. Separate from the ten cards.</small></a>
-<a class="v" href="view.html"><h2>Viewer</h2><p>Just the model on a dark screen. Turn it, zoom right in, tap any part.</p><b>Open the Viewer</b><small>No camera, so it works anywhere.</small></a>
-<a class="v" href="ar.html"><h2>1. AR</h2><p>Set the model on your bed or table and walk around it.</p><b>Open AR</b><small>Uses the back camera. Tap and swipe with your fingers.</small></a>
-<a class="v" href="hands.html"><h2>2. Hands</h2><p>Prop the phone up and move the model with your hands in the air.</p><b>Open Hands</b><small>Uses the selfie camera. No touching the screen.</small></a>
-<a class="v" href="both.html"><h2>3. AR + hands</h2><p>Set it in your room, then reach out, pinch it and pick it up.</p><b>Open AR + hands</b><small>Uses the back camera. The heaviest one, so the most likely to run warm or slow.</small></a>
-<details><summary>What is on the cards</summary><ol id="list"></ol></details>
+</head><body class="home">
+<!-- The home. Three choices; each opens a short second screen with its two or three things. The screens are #viewer, #ar and #hands. -->
+<header class="top"><span data-up></span><h1 class="name">Anatomy</h1><span data-gear></span></header>
+<main>
+<section data-screen="">
+  <h2 class="ask">How do you want to study?</h2>
+  <div class="rail"></div>
+  <nav class="films big" aria-label="Three ways to study">
+    <a class="film" href="#viewer"><span><b>Viewer</b><small>Turn a model with your fingers, or cut a body open.</small><i class="cam" data-i="nocam">No camera</i></span><i class="pic" style="--c:0;--w:0"></i></a>
+    <a class="film" href="#ar"><span><b>AR</b><small>Stand a model in your room, or see inside a person.</small><i class="cam" data-i="cam">Back camera</i></span><i class="pic" style="--c:2;--w:0"></i></a>
+    <a class="film" href="#hands"><span><b>AR + hands</b><small>Pick the model up and cut it with your hands in the air.</small><i class="cam" data-i="hand">Camera and your hands</i></span><i class="pic" style="--c:4;--w:0"></i></a>
+  </nav>
+</section>
+<section data-screen="viewer" data-name="Viewer" hidden>
+  <p class="lead">On the screen, with your fingers. Works anywhere.</p>
+  <div class="rail"></div>
+  <nav class="films" aria-label="Viewer">
+    <a class="film" href="view.html"><span><b>Cards</b><small>Ten models, from skull to brain. Turn, zoom, tap a part for its note, then quiz yourself.</small><i class="cam" data-i="nocam">No camera</i></span><i class="pic" style="--c:0;--w:0"></i></a>
+    <a class="film" href="section.html"><span><b>Cut it open</b><small>Slice a head, chest, belly, knee, hand or whole body at any angle. Find any part. Open your own scans.</small><i class="cam" data-i="nocam">No camera</i></span><i class="pic shot" data-shot="welcome"></i></a>
+  </nav>
+</section>
+<section data-screen="ar" data-name="AR" hidden>
+  <p class="lead">In your room, through the back camera.</p>
+  <div class="rail"></div>
+  <nav class="films" aria-label="AR">
+    <a class="film" href="ar.html"><span><b>In your room</b><small>Set a card’s model on your table or bed and walk around it.</small><i class="cam" data-i="cam">Back camera</i></span><i class="pic" style="--c:2;--w:0"></i></a>
+    <a class="film" href="section.html?from=ar"><span><b>Cut it open in your room</b><small>Stand a body in the room. Your phone is the knife.</small><i class="cam" data-i="cam">Back camera</i></span><i class="pic shot" data-shot="body"></i></a>
+    <a class="film" href="xray.html?camera=back"><span><b>X-Ray</b><small>See bones, muscles and organs drawn on a person.</small><i class="cam" data-i="cam">Back camera, or flip it to yourself</i></span><i class="pic" style="--c:3;--w:1"></i></a>
+  </nav>
+</section>
+<section data-screen="hands" data-name="AR + hands" hidden>
+  <p class="lead">The camera watches your hands. Pinch to grab.</p>
+  <div class="rail"></div>
+  <nav class="films" aria-label="AR + hands">
+    <a class="film" href="both.html"><span><b>Grab it in your room</b><small>Set the model down, then reach out, pinch it and pick it up.</small><i class="cam" data-i="cam">Back camera</i></span><i class="pic" style="--c:3;--w:0"></i></a>
+    <a class="film" href="hands.html"><span><b>Hold it in your hand</b><small>Prop the phone up and move the model with your hand in the air.</small><i class="cam" data-i="selfie">Selfie camera</i></span><i class="pic" style="--c:4;--w:0"></i></a>
+    <a class="film" href="air.html"><span><b>Air slice</b><small>A glowing skull on your own head. Pull it off and cut it with your hand.</small><i class="cam" data-i="selfie">Selfie camera</i></span><i class="pic shot" data-shot="head"></i></a>
+  </nav>
+</section>
+<div class="foot" data-foot>
 <details id="credits"><summary>Credits and privacy</summary>
 <p>Camera pictures and scans you open are read on your phone and never sent anywhere. Quiz results stay on your phone.</p>
 <ul>
 <li>3D models: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. Simplified and regrouped for this tool. The colours and the fine surface detail were generated for it; they are not scans.</li>
 <li>X-Ray anatomy: <a href="https://www.z-anatomy.com/">Z-Anatomy</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC Attribution-ShareAlike 4.0</a>, itself built on BodyParts3D. Simplified, regrouped and recoloured here, and bent on your phone to fit the person in view; the outlines of head and body come from BodyParts3D. The changed model files (<a href="xray/head.bin">head.bin</a>, <a href="xray/head.json">head.json</a>, <a href="xray/body.bin">body.bin</a>, <a href="xray/body.json">body.json</a>) are shared under the same CC BY-SA 4.0 licence.</li>
-<li>Sections and Air slice: the bodies you cut are made from <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), with outlines from BodyParts3D (CC BY 4.0), turned into solid blocks. The densities, the grain and the filling between parts are generated; they are not scans of a person. The files (<a href="vol/index.json">list</a>) are shared under the same CC BY-SA 4.0 licence. For studying, not for diagnosis.</li>
+<li>Cut it open and Air slice: the bodies you cut are made from <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), with outlines from BodyParts3D (CC BY 4.0), turned into solid blocks. The densities, the grain and the filling between parts are generated; they are not scans of a person. The files (<a href="vol/index.json">list</a>) are shared under the same CC BY-SA 4.0 licence. For studying, not for diagnosis.</li>
 <li>Notes: written for this tool; facts checked against <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a>. If your teacher's handout says something different, go with the handout.</li>
 <li>Room tracking: XR Engine by Niantic Spatial, Inc. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. Used under the <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, including its disclaimer of warranties.</li>
 <li>Hand and face tracking: MediaPipe (Apache 2.0). 3D drawing: three.js (MIT).</li>
 </ul></details>
-<p class="build">Build 10 &middot; 24 December 2026</p>
+<p class="build"><span>Build 11 &middot; 24 December 2026</span><a href="all.html">Every page, as a list</a></p>
+</div>
 </main>
+<noscript><p style="padding:0 14px">This app needs JavaScript.</p></noscript>
 <script type="module">
-if (location.hash === '#credits') document.getElementById('credits').open = true;
-import * as THREE from 'three';
-import { createSpecimen } from './js/specimen.js';
-import { applyLook } from './js/look.js';
-const { cards } = await fetch('data/cards.json').then(r => r.json());
-document.getElementById('list').innerHTML = cards.map(c => `<li>${c.title} (${c.parts.length} parts)</li>`).join('');
-const canvas = document.getElementById('hero'), r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2));
-const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.1, 20); cam.position.set(0, 0.05, 2.25);
-applyLook(r, scene);
-const s = createSpecimen(); scene.add(s.root); await s.load(cards[0]);
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let last = 0;
-r.setAnimationLoop(t => { const dt = Math.min(0.1, (t - last) / 1000); last = t; const w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== Math.round(w * r.getPixelRatio())) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } s.root.rotation.y = still ? 0.5 : 0.5 + Math.sin(t / 2600) * 0.7; s.update(dt); r.render(scene, cam); });
+import { icon, upLink, gearButton, page } from './js/shell.js';
+const $ = (s, r = document) => r.querySelector(s), screens = [...document.querySelectorAll('[data-screen]')], credits = $('#credits');
+for (const n of document.querySelectorAll('[data-i]')) n.insertAdjacentHTML('afterbegin', icon(n.dataset.i));
+$('[data-gear]').outerHTML = gearButton(); page({});
+let shots = null;   // the small pictures of the cut bodies are big, so they are fetched only when a screen shows one
+async function fill(scr) { const want = [...scr.querySelectorAll('[data-shot]')]; if (!want.length) return; try { shots ||= (await import('./js/section-previews.js')).default; } catch { return; } for (const n of want) if (shots[n.dataset.shot]) n.style.backgroundImage = `url(${shots[n.dataset.shot]})`; }
+function show(move) {
+  let at = location.hash.slice(1); const want = at === 'credits'; if (!screens.some(s => s.dataset.screen === at)) at = '';
+  const scr = screens.find(s => s.dataset.screen === at); for (const s of screens) s.hidden = s !== scr;
+  $('.top .name').textContent = scr.dataset.name || 'Anatomy'; document.title = scr.dataset.name ? scr.dataset.name + ' · Anatomy' : 'Anatomy';
+  const up = $('.top [data-up], .top .up'); up.outerHTML = at ? upLink('./') : '<span data-up hidden></span>';
+  $('[data-foot]').hidden = !!at; if (want) { credits.open = true; credits.scrollIntoView(); } else if (move) scrollTo(0, 0);
+  fill(scr); if (move) $('.top .name').focus?.();
+}
+// the back button of a second screen goes up to the home without loading the page again
+document.addEventListener('click', e => { const a = e.target.closest('a.up'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); history.pushState(null, '', location.pathname + location.search); show(true); });
+addEventListener('hashchange', () => show(true)); addEventListener('popstate', () => show(true)); show(false);
 </script>
 </body></html>

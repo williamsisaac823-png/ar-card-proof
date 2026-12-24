@@ -1,12 +1,14 @@
 // Ties one page together. <body data-mode> says which version this is:
 //   ar    = pinned in the room, touch only     hands = selfie camera, hand gestures     both = pinned in the room AND hand gestures
-//   view  = no camera at all: the model on a dark background, turned and zoomed with the fingers (viewer.js)
+//   view  = no camera at all: the model on the film-blue page, turned and zoomed with the fingers (viewer.js)
+// The top bar, the icons and the one Settings sheet (names, quality) are shell.js; the look is css/app.css and css/cards.css.
 import * as THREE from 'three';
 import { flatStage, roomStage, askMotion } from './stage.js';
 import { createSpecimen } from './specimen.js';
 import { createStudy } from './study.js';
 import { createGestures } from './gestures.js';
 import { groundShadow } from './look.js';
+import { page, settings } from './shell.js';
 
 const VERSION = 'four versions, build 4';
 const mode = document.body.dataset.mode, viewing = mode === 'view', wantsRoom = mode === 'ar' || mode === 'both', wantsHands = mode === 'hands' || mode === 'both';
@@ -26,14 +28,20 @@ let stage = null, live = false, placing = false, placed = false, onSurface = fal
 let held = null, notice = '', lastSeen = 0, stats = { fps: 0, hands: 0, ms: 0 };
 let viewer = null; // only on the Viewer page: it moves the picture there, instead of the easing in frame()
 
+// What every page shares, from the one Settings sheet. Names start off here, as they always did; quality 1 is the sharpness of before.
+const use = page({
+  names: { first: false, set: on => study.setNames(on) },
+  quality: { first: 1, set: q => { stage?.setQuality?.(q); viewer?.wake(); } },
+});
 const study = createStudy({
-  root: ui, cards, onCard: openCard,
+  root: ui, cards, onCard: openCard, names: use.names(),
+  onNames: on => settings.set('names', on), // the Names button here is the quick switch: every page remembers it
   onPick: id => { specimen.select(id); farSide = id; if (viewer) viewer.onPick(id); else if (id) face(id); },
   onTags: on => { specimen.colours(on); viewer?.wake(); },
   onQuizPart: id => { specimen.select(id); farSide = id; if (viewer) viewer.onPick(id); else face(id); },
-  partsText: viewing ? () => 'Parts' : undefined, // in the Viewer the button sits in a row of buttons, so it keeps its width
+  namesIcon: !viewing, // in the Viewer the button sits in a row of words
 });
-const placeBtn = Object.assign(document.createElement('button'), { className: 'place', textContent: 'Put it here', hidden: true });
+const placeBtn = Object.assign(document.createElement('button'), { className: 'place go', textContent: 'Put it here', hidden: true });
 const moveBtn = Object.assign(document.createElement('button'), { className: 'chip move', textContent: 'Move it', hidden: true });
 ui.append(placeBtn, moveBtn);
 const air = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'air'; d.hidden = true; ui.append(d); return d; });
@@ -103,8 +111,10 @@ function wireTouch(canvas) {
 }
 
 // ---------- room: choosing the spot ----------
-placeBtn.addEventListener('click', () => { if (!placing) return; placing = false; placed = true; placeBtn.hidden = true; moveBtn.hidden = false; study.showParts(); });
-moveBtn.addEventListener('click', () => { study.close(); placing = true; placed = false; placeBtn.hidden = false; moveBtn.hidden = true; });
+// While the spot is being chosen "Put it here" is the one main button: the page hides Quiz for that moment (#ui.placing in cards.css).
+const choosing = on => { placing = on; ui.classList.toggle('placing', on); };
+placeBtn.addEventListener('click', () => { if (!placing) return; choosing(false); placed = true; placeBtn.hidden = true; moveBtn.hidden = false; study.showParts(); });
+moveBtn.addEventListener('click', () => { study.close(); choosing(true); placed = false; placeBtn.hidden = false; moveBtn.hidden = true; });
 function aimAtSurface() {
   const cam = stage.camera; cam.getWorldPosition(A); cam.getWorldDirection(D);
   floor += ((stage.surfaceHeight?.(performance.now()) || 0) - floor) * 0.12; if (floor < 0.02) floor = 0;
@@ -114,8 +124,8 @@ function aimAtSurface() {
 }
 
 // ---------- hands ----------
-const overButton = (x, y) => { // a small snap: a pinch just beside a button still counts
-  for (const [dx, dy] of [[0, 0], [0, 16], [0, -16], [16, 0], [-16, 0]]) { const b = document.elementFromPoint(x + dx, y + dy)?.closest?.('button,a.chip'); if (b && ui.contains(b) && !b.disabled) return b; }
+const overButton = (x, y) => { // a small snap: a pinch just beside a button still counts. Never the back link or the settings button: a hand in the air must not leave the page by accident
+  for (const [dx, dy] of [[0, 0], [0, 16], [0, -16], [16, 0], [-16, 0]]) { const b = document.elementFromPoint(x + dx, y + dy)?.closest?.('button,a.chip'); if (b && ui.contains(b) && !b.disabled && !b.matches('a.up,[data-shell]')) return b; }
   return null;
 };
 const hit = (x, y) => overButton(x, y) ? 'button' : !placing && specimen.root.visible && reach(x, y) ? 'model' : null;
@@ -163,7 +173,7 @@ function advice(m, now) {
   if (taught === 15) return '';
   if (!stats.hands) return stage.kind === 'room' ? 'Reach in front of the phone' : 'Show your hand to the camera';
   if (!(taught & 1)) return 'Pinch on the model to grab it'; if (!(taught & 2)) return 'Keep the pinch and turn your wrist';
-  if (!(taught & 4)) return stage.kind === 'room' ? 'Hand closer to the phone = bigger' : 'Hand closer = bigger, further = smaller'; return 'Now pinch the blue button in the air';
+  if (!(taught & 4)) return stage.kind === 'room' ? 'Hand closer to the phone = bigger' : 'Hand closer = bigger, further = smaller'; return 'Now pinch the Names button in the air';
 }
 
 // The Viewer's picture. The fingers move a lens (viewer.js); nothing here eases. A picture is drawn only when something changed.
@@ -199,10 +209,12 @@ const dbg = q.has('debug') ? ui.appendChild(Object.assign(document.createElement
 // ---------- starting ----------
 const freshCanvas = () => { const old = document.getElementById('view'), c = document.createElement('canvas'); c.id = 'view'; old.replaceWith(c); if (viewer) viewer.wire(c); else wireTouch(c); return c; };
 function moveIn(s) { stage = s; s.scene.add(specimen.root); if (s.kind === 'room') s.scene.add(shadow); }
-async function desk(withCamera) { stage?.stop(); stage = null; moveIn(await flatStage({ canvas: freshCanvas(), backdrop, withCamera, onFrame: frame, lens: !!viewer })); if (viewer) stage.onRestore = () => viewer.wake(3000); else home(); }
+async function desk(withCamera) { stage?.stop(); stage = null; moveIn(await flatStage({ canvas: freshCanvas(), backdrop, withCamera, onFrame: frame, lens: !!viewer, quality: use.quality() })); if (viewer) stage.onRestore = () => viewer.wake(3000); else home(); }
 
-const intro = document.createElement('section'); intro.className = 'start'; // the Viewer has no start screen: there is nothing to ask for
-if (!viewing) intro.innerHTML = `<a class="chip back" href="./" aria-label="Back to all versions">&#8592;</a><h1>${COPY.h}</h1><ol>${COPY.li.map(l => `<li>${l}</li>`).join('')}</ol><p class="err" role="alert" hidden></p><button class="go">${COPY.go}</button><button class="plain">Look at it without the camera</button>${wantsRoom ? '<p class="fine">Room tracking: XR Engine by Niantic Spatial, Inc., © 2026, all rights reserved, provided without warranty under the <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>. <a href="./#credits">All credits</a></p>' : ''}`;
+// The first screen of a camera page. The top bar stays above it, with the one back button. The Viewer has none: there is nothing to ask for.
+// "Look at it without the camera" is the Viewer again, so it only appears, with the reason, when the camera has failed.
+const intro = document.createElement('section'); intro.className = 'start';
+if (!viewing) intro.innerHTML = `<h1>${COPY.h}</h1><ol>${COPY.li.map(l => `<li>${l}</li>`).join('')}</ol><p class="err" role="alert" hidden></p><button class="go">${COPY.go}</button><button class="plain" hidden>Look at it without the camera</button>${wantsRoom ? '<p class="fine">Room tracking: XR Engine by Niantic Spatial, Inc., © 2026, all rights reserved, provided without warranty under the <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>. <a href="./#credits">All credits</a></p>' : ''}`;
 if (!viewing) ui.append(intro); const err = intro.querySelector('.err'), go = intro.querySelector('.go'), plain = intro.querySelector('.plain');
 const WHY = {
   motion: 'Safari was told not to share motion, so it cannot tell where the phone is. Close this tab, open the link again and tap Allow.',
@@ -215,11 +227,11 @@ function begin() { live = true; startedAt = performance.now(); intro.remove(); u
 async function start() {
   if (busy) return; busy = true; go.disabled = plain.disabled = true; go.textContent = 'Starting…'; err.hidden = true;
   try {
-    if (wantsRoom) { await askMotion(); stage?.stop(); stage = null; backdrop.hidden = true; moveIn(await roomStage({ canvas: freshCanvas(), onFrame: frame, onStatus: () => {} })); placing = true; placeBtn.hidden = false; }
+    if (wantsRoom) { await askMotion(); stage?.stop(); stage = null; backdrop.hidden = true; moveIn(await roomStage({ canvas: freshCanvas(), onFrame: frame, onStatus: () => {}, quality: use.quality() })); choosing(true); placeBtn.hidden = false; }
     else { await desk(true); study.showParts(); }
     begin(); if (wantsHands) loadTracker();
   } catch (e) {
-    console.error(e); err.textContent = WHY[e.kind] || WHY[e.name] || WHY.camera; err.hidden = false; backdrop.hidden = false; await desk(false);
+    console.error(e); err.textContent = WHY[e.kind] || WHY[e.name] || WHY.camera; err.hidden = false; plain.hidden = false; backdrop.hidden = false; await desk(false);
   } finally { busy = false; go.disabled = plain.disabled = false; go.textContent = COPY.go; }
 }
 go?.addEventListener('click', start);

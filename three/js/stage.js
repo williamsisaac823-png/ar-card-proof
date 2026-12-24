@@ -5,6 +5,9 @@
 import * as THREE from 'three';
 import { applyLook } from './look.js'; // studio light, reflections and film-like tones: the same on every page
 
+// Quality, from the Settings sheet: the most picture points drawn for one point of the screen. 0 fast, 1 balanced (as it always was), 2 smooth.
+export const sharp = q => q === 0 ? 1 : Math.min(devicePixelRatio, q === 2 ? 3 : 2);
+
 export async function openCamera(facing) {
   if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error('no camera here'), { kind: 'nocamera' });
   const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } } });
@@ -20,10 +23,10 @@ export async function openCamera(facing) {
 
 // lens: the page itself magnifies and slides the picture (the Viewer), so the stage leaves the camera's zoom and offset alone.
 // onFrame may answer false: nothing changed, so nothing is drawn and the phone stays cool.
-export async function flatStage({ canvas, backdrop, withCamera, onFrame, lens = false }) {
+export async function flatStage({ canvas, backdrop, withCamera, onFrame, lens = false, quality = 1 }) {
   let cam = withCamera ? await openCamera('user') : null; // first, so a refused camera leaves nothing behind
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(sharp(quality));
   const scene = new THREE.Scene(); let look = applyLook(renderer, scene, { room: !!cam }), gone = false;
   const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 60);
   const bg = backdrop.getContext('2d');
@@ -33,6 +36,7 @@ export async function flatStage({ canvas, backdrop, withCamera, onFrame, lens = 
   let shift = 0; // and shrinks to fit what is left
   const fit = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.set(0, 0, 3.2); camera.updateProjectionMatrix(); const r = Math.min(devicePixelRatio, 1.5); backdrop.width = w * r; backdrop.height = h * r; };
   fit(); addEventListener('resize', fit);
+  stage.setQuality = q => { if (q === quality || gone) return; quality = q; renderer.setPixelRatio(sharp(q)); fit(); }; // live; the page draws one new picture
   let last = performance.now();
   renderer.setAnimationLoop(now => {
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
@@ -68,13 +72,13 @@ const engine = () => window.XR8 ? Promise.resolve(window.XR8) : new Promise((ok,
   addEventListener('xrloaded', () => { clearTimeout(t); ok(window.XR8); }, { once: true });
 });
 
-export async function roomStage({ canvas, onFrame, onStatus }) {
+export async function roomStage({ canvas, onFrame, onStatus, quality = 1 }) {
   const XR8 = await engine();
   window.THREE = { ...THREE }; // the engine builds its scene with the page's three.js
   if (XR8.loadChunk) await XR8.loadChunk('slam');
-  const fit = () => { const r = Math.min(devicePixelRatio, 2); canvas.width = Math.round(innerWidth * r); canvas.height = Math.round(innerHeight * r); };
+  const fit = () => { const r = sharp(quality); canvas.width = Math.round(innerWidth * r); canvas.height = Math.round(innerHeight * r); };
   fit(); addEventListener('resize', fit);
-  const stage = { kind: 'room', canvas, video: null, mirrored: false, tracking: 'INITIALIZING' };
+  const stage = { kind: 'room', canvas, video: null, mirrored: false, tracking: 'INITIALIZING', setQuality(q) { if (q === quality) return; quality = q; fit(); } };
   XR8.XrController.configure({ disableWorldTracking: false, scale: 'responsive' });
   let last = performance.now(), look = null;
   await new Promise((ok, no) => {

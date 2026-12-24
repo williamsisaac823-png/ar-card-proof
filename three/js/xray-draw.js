@@ -32,7 +32,7 @@ const screenBlend = { blending: THREE.CustomBlending, blendEquation: THREE.AddEq
 
 export async function createDrawing(canvas, base = 'xray/') {
   const [info, bin] = await Promise.all([fetch(base + 'head.json').then(r => { if (!r.ok) throw new Error('head.json'); return r.json(); }), fetch(base + 'head.bin').then(r => { if (!r.ok) throw new Error('head.bin'); return r.arrayBuffer(); })]);
-  const gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); let sharp = Math.min(devicePixelRatio, 1.6); gl.setPixelRatio(sharp); // 1.6 on a phone is about as fine as the camera picture itself gl.autoClear = false; gl.outputColorSpace = THREE.LinearSRGBColorSpace;
+  const gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); let sharp = Math.min(devicePixelRatio, 1.6), cap = sharp; gl.setPixelRatio(sharp); // 1.6 on a phone is about as fine as the camera picture itself gl.autoClear = false; gl.outputColorSpace = THREE.LinearSRGBColorSpace;
   const scene = new THREE.Scene(), head = new THREE.Group(), cam = new THREE.PerspectiveCamera(50, 1, 1, 400), v3 = a => new THREE.Vector3(...a); head.matrixAutoUpdate = false; scene.add(head);
 
   const half = new Uint16Array(GRID.n[0] * GRID.n[1] * GRID.n[2] * 4), warpNow = new Float32Array(half.length / 4 * 3), grid = new THREE.Data3DTexture(half, ...GRID.n); Object.assign(grid, { format: THREE.RGBAFormat, type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, unpackAlignment: 1 }); grid.needsUpdate = true;
@@ -104,6 +104,8 @@ export async function createDrawing(canvas, base = 'xray/') {
     get isSolid() { return solid; },
     // one step less sharp; false when it is already as soft as it should get
     softer() { if (sharp <= 1) return false; sharp = Math.max(1, sharp - 0.3); gl.setPixelRatio(sharp); return true; },
+    // the sharpest it may draw (Settings, Quality). A slow phone still gets softer() below it. Asking for the same again changes nothing.
+    sharpness(most) { most = +most > 0 ? +most : 1; if (most === cap) return sharp; cap = sharp = most; gl.setPixelRatio(sharp); return sharp; },
     get moving() { return mix < 1 || Object.values(layers).some(l => l.on !== l.want); },
     render(dt) {
       if (mix < 1) { mix = Math.min(1, mix + dt / 0.7); const e = mix * mix * (3 - 2 * mix); for (let i = 0; i < warpNow.length; i++) warpNow[i] = from[i] + (to[i] - from[i]) * e; fill(); }

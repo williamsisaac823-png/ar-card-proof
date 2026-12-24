@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Every page · Anatomy</title>
+<meta name="description" content="Every page of the anatomy app as one plain list.">
+<link rel="icon" href="data:,"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d1b2a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head><body class="home">
+<!-- The old list of separate pages, kept for testing. The app itself starts at index.html. -->
+<header class="top"><a class="sq up" href="./" aria-label="Back" data-i="back"></a><h1 class="name">Every page</h1></header>
+<main>
+<p class="lead">Each page on its own, for testing. The app starts at the <a href="./" style="color:var(--soft)">home</a>.</p>
+<nav class="rows" aria-label="Every page">
+  <a href="view.html"><span><b>Cards</b><small>Viewer. No camera.</small></span><i data-i="next"></i></a>
+  <a href="section.html"><span><b>Cut it open</b><small>Viewer. No camera.</small></span><i data-i="next"></i></a>
+  <a href="ar.html"><span><b>In your room</b><small>AR. Back camera.</small></span><i data-i="next"></i></a>
+  <a href="section.html?from=ar"><span><b>Cut it open in your room</b><small>AR. Back camera.</small></span><i data-i="next"></i></a>
+  <a href="xray.html"><span><b>X-Ray</b><small>AR. Selfie camera first; Flip for the back camera.</small></span><i data-i="next"></i></a>
+  <a href="both.html"><span><b>Grab it in your room</b><small>AR + hands. Back camera.</small></span><i data-i="next"></i></a>
+  <a href="hands.html"><span><b>Hold it in your hand</b><small>AR + hands. Selfie camera.</small></span><i data-i="next"></i></a>
+  <a href="air.html"><span><b>Air slice</b><small>AR + hands. Selfie camera.</small></span><i data-i="next"></i></a>
+  <a href="looks.html"><span><b>Three looks</b><small>The design comparison. Look A was chosen.</small></span><i data-i="next"></i></a>
+</nav>
+</main>
+<script type="module">
+import { icon } from './js/shell.js';
+for (const n of document.querySelectorAll('[data-i]')) n.outerHTML.startsWith('<i') ? n.outerHTML = icon(n.dataset.i) : n.innerHTML = icon(n.dataset.i);
+</script>
+</body></html>

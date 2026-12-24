@@ -1,4 +1,4 @@
-// The Viewer page: the model on a dark studio background, no camera. Drag to turn, pinch to zoom, two fingers to slide, tap a part.
+// The Viewer page: the model on the film-blue page, no camera. Drag to turn, pinch to zoom, two fingers to slide, tap a part.
 // orbit.js decides what the fingers mean (and is tested on its own in node). This file connects it to the page:
 // the pointer events, the lens on the camera, the buttons, the keyboard and the three hints.
 import * as THREE from 'three';

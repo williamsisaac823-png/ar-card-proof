@@ -1,19 +1,19 @@
-// The small building blocks of the Sections page: icons, sliders, switches, the sheet, the short message with Undo, press-and-hold.
+// The small building blocks of the cutting page: icons, sliders, switches, the sheet, the short message with Undo, press-and-hold.
+import { icon as shared } from './shell.js';
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 export const el = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+// Icons. One drawing per action in the whole app: whatever js/shell.js has (back, close, settings, help, names, reset, find...) comes from there.
+// Only what this page alone needs is drawn here.
 const P = {
-  back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', down: 'M6 9.5l6 6 6-6', close: 'M6 6l12 12M18 6L6 18', check: 'M5 12.5l4.5 4.5L19 7.5', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14',
   look: 'M4 8h7M17 8h3M4 16h3M13 16h7M14 5.4a2.6 2.6 0 100 5.2 2.6 2.6 0 000-5.2zM10 13.4a2.6 2.6 0 100 5.2 2.6 2.6 0 000-5.2z',
-  slice: 'M4 17.5L16.5 5c1.7 1.8 1.7 4.2 0 6L10 17.5zM4 20.500h16', lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3', unlock: 'M6 11h12v9H6zM8.5 11V7.500a3.5 3.5 0 016.7-1.4',
-  ruler: 'M3.5 15.500l12-12 5 5-12 12zM7 12l2 2M10 9l2.6 2.600M13 6l2 2', solid: 'M5 5h14v14H5zM5 14l9-9M5 19L19 5M10 19l9-9', names: 'M4 5h8l8 8-7 7-9-8zM8 8.800v.1',
-  size: 'M4 10V4h6M20 14v6h-6M4 4l6.5 6.500M20 20l-6.5-6.5', find: 'M10.5 4a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM15.5 15.500L20.5 20.5', room: 'M12 3.500l7 4v8l-7 4-7-4v-8zM5 7.500l7 4 7-4M12 11.500v8',
-  undo: 'M8.5 5L4.5 9l4 4M5 9h9a5 5 0 010 10h-4', redo: 'M15.5 5l4 4-4 4M19 9h-9a5 5 0 000 10h4', bin: 'M5 7h14M9.5 7V4.500h5V7M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5', reset: 'M5 5v5h5M5.5 10A7.5 7.5 0 1112 19.5',
-  sort: 'M7 5v14M4 16l3 3 3-3M13 7h7M13 12h5M13 17h3', add: 'M12 4v11M7.5 10.500L12 15l4.5-4.500M4.5 19.500h15', folder: 'M3.5 6.500h6l2 2.500h9v10h-17z', file: 'M6 3.500h8l4 4v13H6zM14 3.500v4h4',
-  gear: 'M18.4 10.3L20.9 10.5L20.9 13.5L18.4 13.7L17.7 15.3L19.3 17.2L17.2 19.3L15.3 17.7L13.7 18.4L13.5 20.9L10.5 20.9L10.3 18.4L8.7 17.7L6.8 19.3L4.7 17.2L6.3 15.3L5.6 13.7L3.1 13.5L3.1 10.5L5.6 10.3L6.3 8.7L4.7 6.8L6.8 4.7L8.7 6.3L10.3 5.6L10.5 3.1L13.5 3.1L13.7 5.6L15.3 6.3L17.2 4.7L19.3 6.8L17.7 8.7zM12 9.2a2.8 2.8 0 100 5.6 2.8 2.8 0 000-5.6z', help: 'M12 3.500a8.5 8.5 0 100 17 8.5 8.5 0 000-17zM9.7 9.500a2.4 2.4 0 114 1.800c-1 .8-1.7 1.3-1.7 2.400M12 16.800v.1',
-  sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4', speed: 'M4 17a8.5 8.5 0 1116 0M12 15l4-5', info: 'M12 3.500a8.5 8.5 0 100 17 8.5 8.5 0 000-17zM12 11v5.500M12 7.600v.1', flip: 'M8 4L4.5 7.5 8 11M4.5 7.500H15M16 13l3.5 3.500L16 20M19.5 16.500H9', eye: 'M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12zM12 9.300a2.7 2.7 0 100 5.4 2.7 2.7 0 000-5.400z', copy: 'M9 9h11v11H9zM15 9V4H4v11h5', edit: 'M4 20l1-4.500L16.5 4l3.5 3.500L8.5 19z',
+  lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3', unlock: 'M6 11h12v9H6zM8.5 11V7.5a3.5 3.5 0 016.7-1.4', ruler: 'M3.5 15.5l12-12 5 5-12 12zM7 12l2 2M10 9l2.6 2.6M13 6l2 2', solid: 'M5 5h14v14H5zM5 14l9-9M5 19L19 5M10 19l9-9',
+  size: 'M4 10V4h6M20 14v6h-6M4 4l6.5 6.5M20 20l-6.5-6.5', undo: 'M8.5 5L4.5 9l4 4M5 9h9a5 5 0 010 10h-4', redo: 'M15.5 5l4 4-4 4M19 9h-9a5 5 0 000 10h4', bin: 'M5 7h14M9.5 7V4.5h5V7M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5',
+  sort: 'M7 5v14M4 16l3 3 3-3M13 7h7M13 12h5M13 17h3', add: 'M12 4v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15', folder: 'M3.5 6.5h6l2 2.5h9v10h-17z', file: 'M6 3.5h8l4 4v13H6zM14 3.5v4h4',
+  sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4', copy: 'M9 9h11v11H9zM15 9V4H4v11h5', edit: 'M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z',
+  turn: 'M4 12c0-2.2 3.6-4 8-4s8 1.8 8 4-3.6 4-8 4M9.5 13.5L12 16l-2.5 2.5',
 };
-export const icon = (n, cls = '') => n === 'more' ? `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></svg>` : `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+export const icon = (n, cls = '') => P[n] ? `<svg class="i ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>` : shared(n, cls ? 'ic ' + cls : 'ic');
 
 // Press and hold (also a right click, and the menu key). A hold swallows the click that follows it.
 export function hold(node, fn) {
@@ -41,7 +41,7 @@ export function slider({ label, min, max, step = 1, value, format = v => v, onIn
   paint(); return n;
 }
 export function toggle(label, sub, on, change) {
-  const b = el(`<button class="sw" role="switch" aria-checked="${!!on}"><span><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><i></i></button>`);
+  const b = el(`<button class="sw" role="switch" aria-checked="${!!on}"><span><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><i class="set-sw"></i></button>`); // the switch itself is drawn by css/app.css, the same as in the Settings sheet
   b.addEventListener('click', () => { const v = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', v); change(v); }); b.set = v => b.setAttribute('aria-checked', !!v); return b;
 }
 // A row that opens something.
@@ -70,7 +70,7 @@ export function createSheet(root, { onChange, words }) {
 // A small menu above a button.
 export function menu(root, anchor, items, { label, onClose } = {}) {
   root.querySelector('.mn')?.close(); const n = el(`<div class="mn" role="menu" aria-label="${esc(label || '')}"></div>`);
-  for (const it of items) { if (it === '-') { n.append(el('<hr>')); continue; } if (it.head) { n.append(el(`<p>${esc(it.head)}</p>`)); continue; } const b = el(`<button role="${it.on === undefined ? 'menuitem' : 'menuitemradio'}"${it.on === undefined ? '' : ` aria-checked="${it.on}"`}${it.off ? ' disabled' : ''} class="${it.danger ? 'danger' : ''}">${it.ic ? icon(it.ic) : it.on === undefined ? '' : it.on ? icon('check') : '<svg class="ic"></svg>'}<span>${esc(it.text)}</span>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</button>`); b.addEventListener('click', () => { n.close(); it.do(); }); n.append(b); }
+  for (const it of items) { if (it === '-') { n.append(el('<hr>')); continue; } if (it.head) { n.append(el(`<p>${esc(it.head)}</p>`)); continue; } const b = el(`<button role="${it.on === undefined ? 'menuitem' : 'menuitemradio'}"${it.on === undefined ? '' : ` aria-checked="${it.on}"`}${it.off ? ' disabled' : ''} class="${it.danger ? 'danger' : ''}">${it.ic ? icon(it.ic) : it.on === undefined ? '' : it.on ? icon('check') : '<svg class="i ic"></svg>'}<span>${esc(it.text)}</span>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</button>`); b.addEventListener('click', () => { n.close(); it.do(); }); n.append(b); }
   const away = e => { // a tap beside the menu only closes it: it does not also press what lies there
     if (n.contains(e.target)) return; n.close(); if (e.target.id === 'view') { e.preventDefault(); e.stopPropagation(); return; } if (!anchor.contains(e.target)) return; e.preventDefault(); e.stopPropagation();
     const eat = x => { stop(); x.stopPropagation(); x.preventDefault(); }, stop = () => { removeEventListener('click', eat, true); removeEventListener('pointerdown', stop, true); }; addEventListener('click', eat, true); setTimeout(() => addEventListener('pointerdown', stop, true)); setTimeout(stop, 700); // the click may never come, if the finger slides off

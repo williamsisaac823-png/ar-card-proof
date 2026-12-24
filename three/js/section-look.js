@@ -1,4 +1,5 @@
-// The Appearance panel and what hangs under it: looks, colours by density, the light, the quality, and the colour editor.
+// The Appearance panel and what hangs under it: looks, colours by density, the light, and the colour editor.
+// (Quality is in the Settings sheet that every page shares, js/shell.js.)
 import { el, esc, icon, hold, menu, row, toggle, slider, segments, clamp } from './section-ui.js';
 import { t, number } from './section-words.js';
 import { PRESETS, table, bars, histogram, createEditor, forChannel, alphaAt, colourAt, RANGE, toByte, toHU } from './tf.js';
@@ -24,14 +25,12 @@ export function createLook(app) {
     }
     const pc = v => round(v * 100) + '%'; put(group(slider({ label: t('opacity'), min: 0.05, max: 1, step: 0.01, value: L().opacity, format: pc, onInput: v => app.setLook({ opacity: v }), onDone: save }), slider({ label: t('bright'), min: 0.2, max: 2, step: 0.02, value: L().brightness, format: pc, onInput: v => app.setLook({ brightness: v }), onDone: save })));
     put(group(toggle(t('xray'), t('xraySub'), L().xray, v => { app.setLook({ xray: v }); save(); }), toggle(t('shadows'), t('shadowsSub'), L().shadows, v => { app.setLook({ shadows: v }); app.store.set('shadows', v); save(); }), row({ ic: 'sun', title: t('light'), sub: t('lightSub'), onClick: light }), toggle(t('ghost'), t('ghostSub'), L().ghost > 0, v => { app.setLook({ ghost: v ? 0.6 : 0 }); save(); })));
-    put(group(row({ ic: 'speed', title: t('quality'), sub: t('q' + app.store.settings.quality), onClick: quality })));
     app.sheet.show({ id: 'look', title: t('look'), body, scroll: app.sheet.id === 'look' ? app.sheet.body.scrollTop : 0 });
   }
   const back = { text: t('look'), back: true, do: () => main() };
-  function quality() { const b = el('<div></div>'); b.append(segments([[0, t('q0')], [1, t('q1')], [2, t('q2')]], app.store.settings.quality, v => { app.store.set('quality', v); app.setLook({ quality: v }); }, t('quality')), el(`<p class="quiet">${esc(t('qualitySub'))}</p>`)); app.sheet.show({ id: 'quality', title: t('quality'), left: { ...back, text: t('back') }, body: b }); }
   function light() {
     const n = el(`<div><canvas class="pad" width="${SVG * 3}" height="${SVG * 3}" tabindex="0" role="application" aria-label="${esc(t('light'))}"></canvas><p class="quiet" style="text-align:center">${esc(t('lightHelp'))}</p></div>`), c = n.querySelector('canvas'), g = c.getContext('2d'), v = L().light.clone().normalize(); let x = v.x, y = -v.y, drag = false;
-    const draw = () => { g.setTransform(3, 0, 0, 3, 100 * 3, 100 * 3); g.clearRect(-100, -100, 200, 200); const f = g.createRadialGradient(x * 70, y * 70, 4, 0, 0, 86); f.addColorStop(0, '#e9d9b8'); f.addColorStop(0.5, '#6d7f90'); f.addColorStop(1, '#1a3046'); g.fillStyle = f; g.beginPath(); g.arc(0, 0, 80, 0, 7); g.fill(); g.strokeStyle = '#ffffff26'; g.lineWidth = 1; for (const r of [27, 54]) { g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(-80, 0); g.lineTo(80, 0); g.moveTo(0, -80); g.lineTo(0, 80); g.stroke(); g.fillStyle = '#ffc65c'; g.beginPath(); g.arc(x * 80, y * 80, 13, 0, 7); g.fill(); g.lineWidth = 3; g.strokeStyle = '#0f1f30'; g.stroke(); };
+    const draw = () => { g.setTransform(3, 0, 0, 3, 100 * 3, 100 * 3); g.clearRect(-100, -100, 200, 200); const f = g.createRadialGradient(x * 70, y * 70, 4, 0, 0, 86); f.addColorStop(0, '#e9d9b8'); f.addColorStop(0.5, '#6d7f90'); f.addColorStop(1, '#22394f'); g.fillStyle = f; g.beginPath(); g.arc(0, 0, 80, 0, 7); g.fill(); g.strokeStyle = '#ffffff26'; g.lineWidth = 1; for (const r of [27, 54]) { g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(-80, 0); g.lineTo(80, 0); g.moveTo(0, -80); g.lineTo(0, 80); g.stroke(); g.fillStyle = '#ffc65c'; g.beginPath(); g.arc(x * 80, y * 80, 13, 0, 7); g.fill(); g.lineWidth = 3; g.strokeStyle = '#0d1b2a'; g.stroke(); };
     const put = (a, b) => { const r = Math.hypot(a, b), k = r > 0.97 ? 0.97 / r : 1; x = a * k; y = b * k; app.setLook({ light: v.clone().set(x, -y, Math.sqrt(Math.max(0.02, 1 - x * x - y * y))) }); draw(); };
     const at = e => { const r = c.getBoundingClientRect(); put((e.clientX - r.x - r.width / 2) / 80, (e.clientY - r.y - r.height / 2) / 80); };
     c.addEventListener('pointerdown', e => { drag = true; c.setPointerCapture(e.pointerId); at(e); }); c.addEventListener('pointermove', e => drag && at(e)); for (const k of ['pointerup', 'pointercancel']) c.addEventListener(k, () => { if (drag) save(); drag = false; });
