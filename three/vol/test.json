@@ -1,0 +1,68 @@
+{
+ "scans": [
+  {
+   "id": "test",
+   "title": "Test ball",
+   "about": "A made-up ball inside a ball, only for testing.",
+   "kind": "model",
+   "dims": [64, 64, 64],
+   "voxel": 0.3,
+   "origin": [-9.6, -9.6, -9.6],
+   "file": "test.bin.gz",
+   "bytes": 43758,
+   "style": "glow",
+   "labels": [
+    {
+     "i": 1,
+     "id": "skin",
+     "name": "Skin",
+     "latin": "Cutis",
+     "does": "The outer wrapping of the test ball",
+     "group": "skin",
+     "color": "#e2a88c",
+     "at": [0.15, 8.55, 0.15]
+    },
+    {
+     "i": 2,
+     "id": "fat",
+     "name": "Fat",
+     "latin": "Tela subcutanea",
+     "does": "A soft layer just under the skin",
+     "group": "fat",
+     "color": "#f0d070",
+     "at": [0.15, 7.65, 0.15]
+    },
+    {
+     "i": 3,
+     "id": "skull",
+     "name": "Bone shell",
+     "latin": "Cranium",
+     "does": "A hard hollow shell round the brain",
+     "group": "bone",
+     "color": "#eadfc8",
+     "at": [0.15, 6.75, 0.15]
+    },
+    {
+     "i": 4,
+     "id": "brain",
+     "name": "Brain ball",
+     "latin": "Encephalon",
+     "does": "A soft ball inside the bone shell",
+     "group": "brain",
+     "color": "#d98c9a",
+     "at": [-1.95, 0.15, 0.15]
+    },
+    {
+     "i": 5,
+     "id": "rod",
+     "name": "Rod",
+     "latin": "Virga",
+     "does": "A straight rod to the left side",
+     "group": "vessel",
+     "color": "#d8433b",
+     "at": [3.15, 1.95, 0.15]
+    }
+   ]
+  }
+ ]
+}
