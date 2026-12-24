@@ -97,7 +97,8 @@ go.addEventListener('click', async () => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && running) { video.play().catch(() => {}); last = performance.now(); } });
 
 // ---------- fitting
-function rescan(same = false) { if (!same) { girth.reset(); build?.reset(); } if (!draw) return; scan = fit.createScan(draw.info.marks); stranger = 0; }
+let asked = 0, settled = 0; // when the person was first asked to look at the phone
+function rescan(same = false) { stats.tip = 'Hold still'; if (!same) { asked = 0; girth.reset(); build?.reset(); } if (!draw) return; scan = fit.createScan(draw.info.marks); stranger = 0; }
 function finish() { const s = scan.shape(); warp = fit.makeWarp(draw.info.marks, s); warp.seen = s; scan = null; fact = warp.facts; if (S.use === 'yours') draw.bend(warp.data); say('Fitted to your face', 1800); stats.range = warp.range; if (S.pop === 'fit') panel(); }
 let lastSeen = null, headK = 1; // how much further off the body tracker puts this person than the face tracker does (they each guess the size of a head)
 const own = () => (warp || plain).marks; // where this person's face points are on the bent head
@@ -107,8 +108,8 @@ const still = document.createElement('canvas'), stillX = still.getContext('2d', 
 function look(now) {
   const w = video.videoWidth, h = video.videoHeight, f = fit.focal(w, h); size = [w, h, f]; frame++;
   // close up the face matters most, further away the body does: the one that matters runs on every picture, the other on every second
-  const near = pose && -pose.t[2] < 75, doBody = bodyTrack && draw.body && (!near || frame % (scan ? 5 : 2) === 1);
-  if (doBody) bodyStep(now, w, h, f); // while a face is being fitted, the face goes first
+  const near = pose && -pose.t[2] < 75, doBody = bodyTrack && draw.body && (!near || frame % (scan && !stats.tip ? 5 : 2) === 1);
+  if (doBody) bodyStep(now, w, h, f); // while a face is really being measured, the face goes first; someone who is not looking at the phone must not hold the body back
   // A tracker that has nothing to follow searches the whole picture, which is its slowest job, so it only looks now and then. Face and hands never land on the same picture: even pictures are the face's, odd ones the hands'.
   const doFace = near || !!scan && !bodyNow || (pose || lost < 7 ? frame % 2 === 0 : frame % (bodyNow ? 8 : 2) === 0); if (doFace) faceStep(now, w, h, f);
   // the tracker that sat this picture out is moved along with the one that did not
@@ -116,7 +117,7 @@ function look(now) {
   if (doBody) faceAtBody = pose && [...pose.t];
   // a face left behind by a jump must not leave a skull hanging in the air
   if (pose && E && Math.min(steady.see[7], steady.see[8]) > 0.5 && Math.hypot(pose.t[0] / pose.t[2] - E[0] / E[2], pose.t[1] / pose.t[2] - E[1] / E[2]) * -E[2] > 9 * (build.size || 1)) { pose = null; lost = Math.max(lost, 7); }
-  if ((hands() || S.area === 'lens') && scan && near && frame % 3) return; // from more than about a metre the fingers are too small to read well, and a hand read late hangs beside the arm: the body's own hand bones stay on
+  if ((hands() || S.area === 'lens') && scan && !stats.tip && near && frame % 3) return; // from more than about a metre the fingers are too small to read well, and a hand read late hangs beside the arm: the body's own hand bones stay on
   const far = bodyNow && S.area !== 'lens' && Math.min(-bodyPts[15][2], -bodyPts[16][2]) > 110; if ((hands() || S.area === 'lens') && !far) { if (frame % 2 === (near ? 0 : 1) && (draw.hands.some(x => x.want) || !bodyNow && !pose || frame % 6 < 2)) handStep(now, w, h, f); } else for (const x of draw.hands) { x.want = 0; if (far) x.on = 0; }
 }
 function bodyStep(now, w, h, f) {
@@ -136,7 +137,7 @@ function faceStep(now, w, h, f) {
     // steady when still, quick when moving
     const raw = P; if (pose) { const m = Math.hypot(P.t[0] - pose.t[0], P.t[1] - pose.t[1], (P.t[2] - pose.t[2]) * 0.4), r = Math.hypot(...P.R.map((v, i) => v - pose.R[i])), a = clamp(0.3 + m * 2.2 + r * 5, 0, 1), R = pose.R.map((v, i) => v + (P.R[i] - v) * a), t = pose.t.map((v, i) => v + (P.t[i] - v) * a); pose = { R: square(R), t, raw }; } else pose = { R: P.R, t: P.t, raw };
     const j = Math.max(0, fit.jawAngle(lm, P, draw.info.marks, own(), draw.info.hinge, w, h, f) - 0.035) * (fit.mouthGap(lm, w, h) > 0.012 ? 1 : 0); jaw += (j - jaw) * 0.55;
-    if (scan) { const Q = fit.solvePose(lm, draw.info.marks, w, h, f, null), tip = Q ? scan.add(lm, Q, w, h, f) : 'Hold still'; stats.tip = tip; if (scan.done) finish(); else if (!coachUntil || coachUntil < now) coachText = tip || 'Fitting to your face\u2026'; }
+    if (scan) { const Q = fit.solvePose(lm, draw.info.marks, w, h, f, null), tip = Q ? scan.add(lm, Q, w, h, f) : 'Hold still'; stats.tip = tip; if (scan.done) finish(); else { if (tip) asked ||= now; if (!coachUntil || coachUntil < now) coachText = !tip ? 'Fitting to your face\u2026' : now - asked < 6000 ? tip : ''; } } // asked once, for six seconds; the fitting still happens by itself whenever they do look
     else if (warp && now - tick > 110) { tick = now; const a = fit.angles(P), Q = Math.abs(a.yaw) < 0.2 && Math.abs(a.pitch) < 0.25 && jaw < 0.03 && fit.solvePose(lm, draw.info.marks, w, h, f, null); if (Q) { const d = fit.faceGap(fit.readShape(lm, Q, draw.info.marks, w, h, f), warp.seen); stats.gap = d; stranger = d > 0.18 ? stranger + 1 : Math.max(0, stranger - 1); if (stranger > 9) rescan(); } } // Somebody else sat down: fit again. Measured: one person moving about reads 0.02 to 0.10, two different people 0.16 to 0.75.
   } else { lost++; if (lost > 6) { pose = null; if (!coachUntil || coachUntil < now) coachText = bodyNow || (hand && draw.hands.some(x => x.on > 0.5)) ? '' : 'Show your face, your body or a hand'; } }
 }
@@ -158,7 +159,7 @@ const toScreen = c => { const k = size[2] * scale, x = innerWidth / 2 + (S.mirro
 function shownAt(p, x, y, head = true) { if (head && p[1] < -12.8) return false; const c = S.cut[S.area]; return S.area === 'left' ? p[0] > c : S.area === 'right' ? p[0] < c : S.area === 'top' ? p[1] > c : S.area === 'lower' ? p[1] < c : S.area === 'lens' ? !!lens && Math.hypot(x - lens[0], y - lens[1]) < lens[2] : true; }
 let awake = 0, drawn = 0, shownLast = 0, slow = 0; const wake = () => { awake = performance.now() + 900; }; for (const n of ['pointerdown', 'pointermove', 'pointerup', 'input', 'click', 'resize']) addEventListener(n, wake, { capture: true, passive: true });
 // Pictures a second, and a phone that cannot keep up gets a slightly softer drawing instead of a choppy one.
-function pace(now) { const gap = now - shownLast; shownLast = now; if (gap > 1000) return; stats.gap = (stats.gap || gap) + (gap - (stats.gap || gap)) * 0.05; if (!bodyNow && !pose) return; slow = stats.gap > 48 ? slow + 1 : 0; if (slow > 30 && draw.softer()) slow = 0; }
+function pace(now) { const gap = now - shownLast; shownLast = now; if (gap > 1000) return; stats.gap = (stats.gap || gap) + (gap - (stats.gap || gap)) * 0.05; if (!hand && !stats.handTrouble) settled = now + 4000; if (now < settled || !bodyNow && !pose) return; slow = stats.gap > 48 ? slow + 1 : 0; if (slow > 30 && draw.softer()) slow = 0; }
 function loop(now) {
   requestAnimationFrame(loop); last = now; if (!running || document.hidden || video.readyState < 2 || !video.videoWidth) return;
   const W = innerWidth, H = innerHeight; draw.size(W, H);
