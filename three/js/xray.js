@@ -46,7 +46,7 @@ function panel() {
   if (p === 'area') pop.innerHTML = `<div class="seg">${AREAS.map(([i, n]) => `<button data-area="${i}" aria-pressed="${S.area === i}">${n}</button>`).join('')}</div>`;
   if (p === 'parts') pop.innerHTML = `<div class="seg four"><button class="wide" data-place="all" aria-pressed="${!S.only && whole()}">Whole body</button><button class="wide" data-do="pick" aria-pressed="${!!S.only}">${S.only ? `Single parts (${S.only.size})` : 'Pick single parts'}</button>${REGIONS.map(r => `<button data-place="${r}" aria-pressed="${!S.only && !whole() && S.at.has(r)}">${PLACES[r]}</button>`).join('')}</div>${bodyState === 'ready' ? '' : `<p class="fine">${bodyState === 'loading' ? 'The body is still loading; the head already works.' : 'The body did not load. Reload the page to try again.'}</p>`}`;
   if (p === 'pick') { pop.innerHTML = `<div class="find"><input type="search" placeholder="Search: heart, femur, biceps" aria-label="Search the parts" value="${esc(S.find)}"><button data-do="allparts">${S.only ? 'Show all' : 'Done'}</button></div><div class="list">${rowsOf()}</div>`; }
-  if (p === 'look') pop.innerHTML = `<div class="seg two"><button data-solid="0" aria-pressed="${!S.solid}">X-ray</button><button data-solid="1" aria-pressed="${S.solid}">Solid</button></div><label>Glow<input type="range" data-set="glow" min="0.3" max="2" step="0.05" value="${S.glow}"></label><label>Darken me<input type="range" data-set="dark" min="0" max="1" step="0.02" value="${S.dark}"></label>`;
+  if (p === 'look') pop.innerHTML = `<div class="seg two"><button data-solid="0" aria-pressed="${!S.solid}">X-ray</button><button data-solid="1" aria-pressed="${S.solid}">Solid</button></div><label>Glow<input type="range" data-set="glow" min="0.3" max="2" step="0.05" value="${S.glow}"></label><label>Darken me<input type="range" data-set="dark" min="0" max="1" step="0.02" value="${S.dark}"></label>${stats.gap ? `<p class="speed">Speed: ${Math.round(1000 / stats.gap)} pictures a second (body ${Math.round(stats.bodyMs || 0)}, face ${Math.round(stats.faceMs)}, hands ${Math.round(stats.handMs)} ms, sharpness ${draw.gl.getPixelRatio().toFixed(1)})</p>` : ''}`;
   if (p === 'fit') { const f = fact, sign = v => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v) + '%'; pop.innerHTML = `<p>${f ? 'How wide yours are, next to a typical face:' : 'Not fitted yet. Look straight at the phone with your mouth closed.'}</p>${f ? `<div class="facts">${Object.entries({ Forehead: f.forehead, Cheekbones: f.cheekbones, Jaw: f.jaw, Eyes: f.eyes, Nose: f.nose }).map(([n, v]) => `<div><b>${sign(v)}</b><span>${n}</span></div>`).join('')}</div>` : ''}<div class="seg"><button data-use="yours" aria-pressed="${S.use === 'yours'}">Fitted to me</button><button data-use="plain" aria-pressed="${S.use === 'plain'}">Unfitted</button><button data-do="rescan">Scan again</button></div>`; }
   if (p === 'card') { const s = part(S.sel), lone = S.only?.size === 1 && S.only.has(s.key); pop.innerHTML = `<div class="card"><h2>${esc(s.name)}</h2><button class="x" data-do="close" aria-label="Close">&#215;</button><button class="say" data-do="say">Hear it <i>${esc(s.say)}</i></button><p>${esc(s.what)}</p><button class="lone" data-do="lone">${lone ? 'Show everything again' : 'Show only this'}</button></div>`; }
   paint();
@@ -109,14 +109,15 @@ function look(now) {
   // close up the face matters most, further away the body does: the one that matters runs on every picture, the other on every second
   const near = pose && -pose.t[2] < 75, doBody = bodyTrack && draw.body && (!near || frame % (scan ? 5 : 2) === 1);
   if (doBody) bodyStep(now, w, h, f); // while a face is being fitted, the face goes first
-  const doFace = near || !bodyNow || frame % 2 === 0; if (doFace) faceStep(now, w, h, f);
+  // A tracker that has nothing to follow searches the whole picture, which is its slowest job, so it only looks now and then. Face and hands never land on the same picture: even pictures are the face's, odd ones the hands'.
+  const doFace = near || !!scan && !bodyNow || (pose || lost < 7 ? frame % 2 === 0 : frame % (bodyNow ? 8 : 2) === 0); if (doFace) faceStep(now, w, h, f);
   // the tracker that sat this picture out is moved along with the one that did not
   const E = earMid(); if (doFace) { if (!doBody && bodyNow && faceAtBody && pose) { const d = pose.t.map((v, i) => (v - faceAtBody[i]) * headK); if (Math.hypot(...d) < 12) { bodyNow = { ...bodyNow, limbs: bodyNow.limbs.map(l => ({ m: l.m, t: l.t.map((v, i) => v + d[i]) })) }; faceAtBody = [...pose.t]; } } earsAtFace = E; } else if (doBody && pose && E && earsAtFace) { pose = { ...pose, t: pose.t.map((v, i) => v + (E[i] - earsAtFace[i]) / headK) }; earsAtFace = E; }
   if (doBody) faceAtBody = pose && [...pose.t];
   // a face left behind by a jump must not leave a skull hanging in the air
   if (pose && E && Math.min(steady.see[7], steady.see[8]) > 0.5 && Math.hypot(pose.t[0] / pose.t[2] - E[0] / E[2], pose.t[1] / pose.t[2] - E[1] / E[2]) * -E[2] > 9 * (build.size || 1)) { pose = null; lost = Math.max(lost, 7); }
   if ((hands() || S.area === 'lens') && scan && near && frame % 3) return; // from more than about a metre the fingers are too small to read well, and a hand read late hangs beside the arm: the body's own hand bones stay on
-  const far = bodyNow && S.area !== 'lens' && Math.min(-bodyPts[15][2], -bodyPts[16][2]) > 110; if ((hands() || S.area === 'lens') && !far) handStep(now, w, h, f); else for (const x of draw.hands) { x.want = 0; if (far) x.on = 0; }
+  const far = bodyNow && S.area !== 'lens' && Math.min(-bodyPts[15][2], -bodyPts[16][2]) > 110; if ((hands() || S.area === 'lens') && !far) { if (frame % 2 === (near ? 0 : 1) && (draw.hands.some(x => x.want) || !bodyNow && !pose || frame % 6 < 2)) handStep(now, w, h, f); } else for (const x of draw.hands) { x.want = 0; if (far) x.on = 0; }
 }
 function bodyStep(now, w, h, f) {
   const t0 = performance.now(), r = bodyTrack.detectForVideo(still, stamp(now)), lm = r.landmarks[0], wl = r.worldLandmarks[0], J = lm && bodyfit.bodyJoints(lm, wl, w, h, f);
@@ -140,9 +141,9 @@ function faceStep(now, w, h, f) {
   } else { lost++; if (lost > 6) { pose = null; if (!coachUntil || coachUntil < now) coachText = bodyNow || (hand && draw.hands.some(x => x.on > 0.5)) ? '' : 'Show your face, your body or a hand'; } }
 }
 function handStep(now, w, h, f) {
-  if (hand) { const t1 = performance.now(); if (tick2++ % 2 === 0) { const r = hand.detectForVideo(still, stamp(now)); stats.handMs += (performance.now() - t1 - stats.handMs) * 0.1; readHands(r, w, h, f); } }
+  if (hand) { const t1 = performance.now(); const r = hand.detectForVideo(still, stamp(now)); stats.handMs += (performance.now() - t1 - stats.handMs) * 0.1; readHands(r, w, h, f); }
 }
-let tick2 = 0, stampLast = 0; const stamp = now => (stampLast = Math.max(stampLast + 1, Math.round(now)));
+let stampLast = 0; const stamp = now => (stampLast = Math.max(stampLast + 1, Math.round(now)));
 const square = R => { const x = [R[0], R[3], R[6]], y = [R[1], R[4], R[7]], n = a => { const l = Math.hypot(...a); return a.map(v => v / l); }, X = n(x), d = X.reduce((s, v, i) => s + v * y[i], 0), Y = n(y.map((v, i) => v - d * X[i])), Z = [X[1] * Y[2] - X[2] * Y[1], X[2] * Y[0] - X[0] * Y[2], X[0] * Y[1] - X[1] * Y[0]]; return [X[0], Y[0], Z[0], X[1], Y[1], Z[1], X[2], Y[2], Z[2]]; };
 function readHands(r, w, h, f) {
   const found = (r.landmarks || []).map((lm, i) => ({ lm, J: handJoints(lm, w, h, f), right: (r.handednesses?.[i] || r.handedness?.[i])?.[0]?.categoryName === 'Left' })); // the tracker names hands as if the picture were a mirror; ours is not
@@ -155,10 +156,15 @@ function readHands(r, w, h, f) {
 let headNow = null; const near2 = (a, b) => Math.hypot(a[0] / a[2] - b[0] / b[2], a[1] / a[2] - b[1] / b[2]) * -b[2] < 9; // the same wrist, seen by two trackers
 const toScreen = c => { const k = size[2] * scale, x = innerWidth / 2 + (S.mirror ? -1 : 1) * (-k * c[0] / c[2]), y = innerHeight / 2 + k * c[1] / c[2]; return [x, y]; };
 function shownAt(p, x, y, head = true) { if (head && p[1] < -12.8) return false; const c = S.cut[S.area]; return S.area === 'left' ? p[0] > c : S.area === 'right' ? p[0] < c : S.area === 'top' ? p[1] > c : S.area === 'lower' ? p[1] < c : S.area === 'lens' ? !!lens && Math.hypot(x - lens[0], y - lens[1]) < lens[2] : true; }
+let awake = 0, drawn = 0, shownLast = 0, slow = 0; const wake = () => { awake = performance.now() + 900; }; for (const n of ['pointerdown', 'pointermove', 'pointerup', 'input', 'click', 'resize']) addEventListener(n, wake, { capture: true, passive: true });
+// Pictures a second, and a phone that cannot keep up gets a slightly softer drawing instead of a choppy one.
+function pace(now) { const gap = now - shownLast; shownLast = now; if (gap > 1000) return; stats.gap = (stats.gap || gap) + (gap - (stats.gap || gap)) * 0.05; if (!bodyNow && !pose) return; slow = stats.gap > 48 ? slow + 1 : 0; if (slow > 30 && draw.softer()) slow = 0; }
 function loop(now) {
-  requestAnimationFrame(loop); const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!running || document.hidden || video.readyState < 2 || !video.videoWidth) return;
+  requestAnimationFrame(loop); last = now; if (!running || document.hidden || video.readyState < 2 || !video.videoWidth) return;
   const W = innerWidth, H = innerHeight; draw.size(W, H);
-  if (video.currentTime !== seen) { seen = video.currentTime; const w = video.videoWidth, h = video.videoHeight; if (still.width !== w || still.height !== h) { still.width = w; still.height = h; } stillX.drawImage(video, 0, 0, w, h); scale = draw.picture(still, w, h); try { look(now); } catch (e) { stats.trouble = String(e?.stack || e); } } draw.view(size[2], scale);
+  // Between two camera pictures there is nothing new to draw, unless something was touched or is still fading: the trackers get that time instead.
+  const fresh = video.currentTime !== seen; if (!fresh && now > awake && !draw.moving) return; const dt = Math.min(0.1, (now - drawn) / 1000); drawn = now;
+  if (fresh) { pace(now); seen = video.currentTime; const w = video.videoWidth, h = video.videoHeight; if (still.width !== w || still.height !== h) { still.width = w; still.height = h; } stillX.drawImage(video, 0, 0, w, h); scale = draw.picture(still, w, h); try { look(now); } catch (e) { stats.trouble = String(e?.stack || e); } } draw.view(size[2], scale);
   const ears = bodyPts && (bodyPts[7][2] + bodyPts[8][2]) / 2; headK = pose && ears ? headK + (clamp(ears / pose.t[2], 0.5, 2) - headK) * 0.2 : 1;
   const H0 = pose ? { m: [0, 1, 2].map(c => [0, 1, 2].map(r => pose.R[r * 3 + c] * headK)), t: pose.t.map(v => v * headK) } : farHead; headNow = H0; draw.head.visible = !!H0; draw.shared.uHeadOn.value = H0 ? 1 : 0;
   draw.pose(bodyNow, H0, [0, 1].map(i => hands() && draw.hands.some(h => h.want && h.J && bodyPts && near2(h.J[0], bodyPts[15 + i]))));
