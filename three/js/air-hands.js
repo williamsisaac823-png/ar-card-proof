@@ -5,7 +5,7 @@
 // This file adds what a pinch alone cannot tell: which hand is which when the tracker swaps them, and four more signs.
 //
 //   pinch on a button, the slider, a wall, the skull or the jaw   does what the page says is there (ctx.target)
-//   two pinches at once in empty space                            draw the frame (a close face leaves little empty space, so one of them may be at the jaw, as long as it has not pulled)
+//   two pinches at once in empty space                            draw the frame: a square on your own face, a slice through the skull (a close face leaves little empty space, so one of them may be at the jaw, as long as it has not pulled)
 //   a hand open and flat, while the other holds the skull         is the knife
 //   thumb and finger as an L, held for 0.4 seconds                asks for the glass box
 //
@@ -112,7 +112,7 @@ export function createAirHands(options = {}) {
     // The frame: two hands pinching nothing, both for a moment. Only on the head.
     const loose = t => t.role === 'air' || (t.role === 'jaw' && !t.pulled), pair = tracks.some(t => t.role === 'air') ? tracks.filter(loose) : [], open = !ctx.off && pair.length === 2;
     if (open && pair.every(t => now - t.airOn >= R.frameMs)) { for (const t of pair) t.role = 'air'; const [a, b] = pair.map(t => ({ x: t.m.tx, y: t.m.ty })); frame ||= { log: [] }; frame.a = a; frame.b = b; frame.log.push({ t: now, a, b }); while (frame.log.length > 1 && now - frame.log[1].t > 200) frame.log.shift(); out.frame = { a, b }; }
-    else if (frame) { const p = frame.log.filter(e => now - e.t >= 80).at(-1) || frame.log[0]; frame = null; if (!ctx.off && Math.abs(p.a.x - p.b.x) >= R.frameMin && Math.abs(p.a.y - p.b.y) >= R.frameMin) out.frameDone = { a: p.a, b: p.b }; else out.frameLost = true; }
+    else if (frame) { const p = frame.log.filter(e => now - e.t >= 80).at(-1) || frame.log[0]; frame = null; if (!ctx.off && Math.abs(p.a.x - p.b.x) >= R.frameMin && Math.abs(p.a.y - p.b.y) >= R.frameMin) out.frameDone = { a: p.a, b: p.b }; else out.frameLost = { a: p.a, b: p.b }; } // too flat for the skull; the square on a face may still take it
 
     // The L: a free hand, still, for 0.4 s. Then it must go away before it counts again.
     const L = ctx.off && tracks.find(t => t.present && !t.role && !t.flat && t.m.ell && t.speed < R.ellSpeed);

@@ -2,82 +2,83 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anatomy</title>
-<meta name="description" content="Study anatomy on your phone three ways: a viewer, AR in your room, and AR with your hands.">
+<meta name="description" content="Study anatomy on your phone three ways: a viewer, AR around you, and AR with your hands.">
 <link rel="icon" href="data:,"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d1b2a">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
 <link rel="stylesheet" href="css/app.css">
 </head><body class="home">
-<!-- The home. Three choices; each opens a short second screen with its two or three things. The screens are #viewer, #ar and #hands. -->
-<header class="top"><span data-up></span><h1 class="name">Anatomy</h1><span data-gear></span></header>
+<!-- The home. Three choices, and inside each one its things as buttons: everything the app does is one tap away.
+     #viewer, #ar and #hands (every page's back button) lead to that choice, #credits to the open credits.
+     Something new behind a button: data-new on its link. The script puts <i class="new">New</i> after its name until that page has been opened, from here or from all.html
+     (a link with an aria-label has to say it there as well). -->
+<header class="top"><h1 class="name">Anatomy</h1><span class="sq" data-gear></span></header>
 <main>
-<section data-screen="">
-  <h2 class="ask">How do you want to study?</h2>
-  <div class="rail"></div>
-  <nav class="films big" aria-label="Three ways to study">
-    <a class="film" href="#viewer"><span><b>Viewer</b><small>Turn a model with your fingers, or cut a body open.</small><i class="cam" data-i="nocam">No camera</i></span><i class="pic" style="--c:0;--w:0"></i></a>
-    <a class="film" href="#ar"><span><b>AR</b><small>Stand a model in your room, or see inside a person.</small><i class="cam" data-i="cam">Back camera</i></span><i class="pic" style="--c:2;--w:0"></i></a>
-    <a class="film" href="#hands"><span><b>AR + hands</b><small>Pick the model up and cut it with your hands in the air.</small><i class="cam" data-i="hand">Camera and your hands</i></span><i class="pic" style="--c:4;--w:0"></i></a>
-  </nav>
-</section>
-<section data-screen="viewer" data-name="Viewer" hidden>
-  <p class="lead">On the screen, with your fingers. Works anywhere.</p>
-  <div class="rail"></div>
-  <nav class="films" aria-label="Viewer">
-    <a class="film" href="view.html"><span><b>Cards</b><small>Ten models, from skull to brain. Turn, zoom, tap a part for its note, then quiz yourself.</small><i class="cam" data-i="nocam">No camera</i></span><i class="pic" style="--c:0;--w:0"></i></a>
-    <a class="film" href="section.html"><span><b>Cut it open</b><small>Slice a head, chest, belly, knee, hand or whole body at any angle. Find any part. Open your own scans.</small><i class="cam" data-i="nocam">No camera</i></span><i class="pic shot" data-shot="welcome"></i></a>
-  </nav>
-</section>
-<section data-screen="ar" data-name="AR" hidden>
-  <p class="lead">In your room, through the back camera.</p>
-  <div class="rail"></div>
-  <nav class="films" aria-label="AR">
-    <a class="film" href="ar.html"><span><b>In your room</b><small>Set a card’s model on your table or bed and walk around it.</small><i class="cam" data-i="cam">Back camera</i></span><i class="pic" style="--c:2;--w:0"></i></a>
-    <a class="film" href="section.html?from=ar"><span><b>Cut it open in your room</b><small>Stand a body in the room. Your phone is the knife.</small><i class="cam" data-i="cam">Back camera</i></span><i class="pic shot" data-shot="body"></i></a>
-    <a class="film" href="xray.html?camera=back"><span><b>X-Ray</b><small>See bones, muscles and organs drawn on a person.</small><i class="cam" data-i="cam">Back camera, or flip it to yourself</i></span><i class="pic" style="--c:3;--w:1"></i></a>
-  </nav>
-</section>
-<section data-screen="hands" data-name="AR + hands" hidden>
-  <p class="lead">The camera watches your hands. Pinch to grab.</p>
-  <div class="rail"></div>
-  <nav class="films" aria-label="AR + hands">
-    <a class="film" href="both.html"><span><b>Grab it in your room</b><small>Set the model down, then reach out, pinch it and pick it up.</small><i class="cam" data-i="cam">Back camera</i></span><i class="pic" style="--c:3;--w:0"></i></a>
-    <a class="film" href="hands.html"><span><b>Hold it in your hand</b><small>Prop the phone up and move the model with your hand in the air.</small><i class="cam" data-i="selfie">Selfie camera</i></span><i class="pic" style="--c:4;--w:0"></i></a>
-    <a class="film" href="air.html"><span><b>Air slice</b><small>A glowing skull on your own head. Pull it off and cut it with your hand.</small><i class="cam" data-i="selfie">Selfie camera</i></span><i class="pic shot" data-shot="head"></i></a>
-  </nav>
-</section>
-<div class="foot" data-foot>
+<h2 class="ask">How do you want to study?</h2>
+<div class="rail"></div>
+<nav class="ways" aria-label="Ways to study">
+  <section class="way" id="viewer" aria-labelledby="way-1">
+    <div class="what"><i class="pic" style="--c:0;--w:0"></i><h3 id="way-1">Viewer</h3><p data-i="nocam">On the screen. No camera.</p></div>
+    <ul class="keys">
+      <li><a class="key" href="view.html" data-i="cards"><b>Cards</b></a></li>
+      <li><a class="key" href="section.html" data-i="slice"><b>Cut it open</b></a></li>
+    </ul>
+  </section>
+  <section class="way" id="ar" aria-labelledby="way-2">
+    <div class="what"><i class="pic" style="--c:2;--w:0"></i><h3 id="way-2">AR</h3><p data-i="cam">Around you. Back camera.</p></div>
+    <ul class="keys">
+      <li><a class="key" href="ar.html" data-i="room"><b>In your room</b></a></li>
+      <li><a class="key" href="section.html?from=ar" data-i="slice" aria-label="Cut it open in your room"><b>Cut it open</b></a></li>
+      <li><a class="key" href="xray.html?camera=back" data-i="ribs" data-new><b>X-Ray</b></a></li>
+    </ul>
+  </section>
+  <section class="way" id="hands" aria-labelledby="way-3">
+    <div class="what"><i class="pic turned" style="--c:4;--w:0"></i><h3 id="way-3">AR + hands</h3><p data-i="hand">The camera sees your hands.</p></div>
+    <ul class="keys">
+      <li><a class="key" href="air.html" data-i="square" data-new><b>Square slice</b></a></li>
+      <li><a class="key" href="xray.html" data-i="skull"><b>X-Ray me</b></a></li>
+      <li><a class="key" href="both.html" data-i="grab"><b>Grab it</b></a></li>
+      <li><a class="key" href="hands.html" data-i="hold"><b>Hold it</b></a></li>
+    </ul>
+  </section>
+</nav>
+<div class="foot">
+<p class="build"><a href="all.html">What each one does</a><span>Build 12 &middot; 25 December 2026</span></p>
 <details id="credits"><summary>Credits and privacy</summary>
 <p>Camera pictures and scans you open are read on your phone and never sent anywhere. Quiz results stay on your phone.</p>
 <ul>
 <li>3D models: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. Simplified and regrouped for this tool. The colours and the fine surface detail were generated for it; they are not scans.</li>
 <li>X-Ray anatomy: <a href="https://www.z-anatomy.com/">Z-Anatomy</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC Attribution-ShareAlike 4.0</a>, itself built on BodyParts3D. Simplified, regrouped and recoloured here, and bent on your phone to fit the person in view; the outlines of head and body come from BodyParts3D. The changed model files (<a href="xray/head.bin">head.bin</a>, <a href="xray/head.json">head.json</a>, <a href="xray/body.bin">body.bin</a>, <a href="xray/body.json">body.json</a>) are shared under the same CC BY-SA 4.0 licence.</li>
-<li>Cut it open and Air slice: the bodies you cut are made from <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), with outlines from BodyParts3D (CC BY 4.0), turned into solid blocks. The densities, the grain and the filling between parts are generated; they are not scans of a person. The files (<a href="vol/index.json">list</a>) are shared under the same CC BY-SA 4.0 licence. For studying, not for diagnosis.</li>
+<li>Cut it open and Square slice: the bodies you cut are made from <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), with outlines from BodyParts3D (CC BY 4.0), turned into solid blocks. The densities, the grain and the filling between parts are generated; they are not scans of a person. The files (<a href="vol/index.json">list</a>) are shared under the same CC BY-SA 4.0 licence. For studying, not for diagnosis.</li>
 <li>Notes: written for this tool; facts checked against <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a>. If your teacher's handout says something different, go with the handout.</li>
 <li>Room tracking: XR Engine by Niantic Spatial, Inc. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. Used under the <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, including its disclaimer of warranties.</li>
 <li>Hand and face tracking: MediaPipe (Apache 2.0). 3D drawing: three.js (MIT).</li>
 </ul></details>
-<p class="build"><span>Build 11 &middot; 24 December 2026</span><a href="all.html">Every page, as a list</a></p>
 </div>
 </main>
 <noscript><p style="padding:0 14px">This app needs JavaScript.</p></noscript>
 <script type="module">
-import { icon, upLink, gearButton, page } from './js/shell.js';
-const $ = (s, r = document) => r.querySelector(s), screens = [...document.querySelectorAll('[data-screen]')], credits = $('#credits');
+import { icon, PATHS, gearButton, page } from './js/shell.js';
+// the home's own drawings, next to the ones every page shares
+Object.assign(PATHS, {
+  cards: 'M8.2 4.2l9.3 1.7a1 1 0 01.8 1.2l-2.2 12a1 1 0 01-1.2.8l-9.3-1.7a1 1 0 01-.8-1.2l2.2-12a1 1 0 011.2-.8zM19.5 8.5l1.2.5a1 1 0 01.5 1.3l-3.4 8.2',
+  ribs: 'M12 4v14M12 6C8 4.5 4.5 6.5 4.5 11c0 4 2 7 4 8.5M12 6c4-1.5 7.5.5 7.5 5 0 4-2 7-4 8.5M12 10c-2.2-.9-4-.7-5.5.6M12 10c2.2-.9 4-.7 5.5.6M12 14c-1.8-.8-3.3-.6-4.6.5M12 14c1.8-.8 3.3-.6 4.6.5',
+  square: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 7c-2.4 0-3.9 1.8-3.9 4.3 0 3 1.7 5.7 3.9 5.7s3.9-2.7 3.9-5.7C15.9 8.8 14.4 7 12 7zM3.5 12h17',
+  skull: 'M12 3.5c-4.4 0-7.5 3-7.5 7.2 0 2.6 1.2 4.5 3 5.6V20h9v-3.7c1.8-1.1 3-3 3-5.6 0-4.2-3.1-7.2-7.5-7.2zM9 9.7a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4zM15 9.7a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4zM10.5 20v-2.2M13.5 20v-2.2',
+  grab: 'M7 11.5v-2a1.4 1.4 0 012.8 0V11M9.8 10.5V8a1.4 1.4 0 012.8 0v3M12.6 10.5V8a1.4 1.4 0 012.8 0v3M15.4 11V9.5a1.4 1.4 0 012.8 0V14c0 3.6-2.3 6.5-5.9 6.5S6 18.3 5.5 15.5v-2.7A1.5 1.5 0 017 11.3',
+  hold: 'M12 2.8l3.8 2.1v4.2L12 11.2 8.2 9.1V4.9zM8.2 4.9L12 7l3.8-2.1M12 7v4.2M3.5 15.2h3L9 13.9h4.3a1.6 1.6 0 010 3.2h-2.8M14.5 16.5l3.9-2.3a1.5 1.5 0 011.7 2.5l-5.6 3.7H8l-1.5-.8h-3',
+});
 for (const n of document.querySelectorAll('[data-i]')) n.insertAdjacentHTML('afterbegin', icon(n.dataset.i));
-$('[data-gear]').outerHTML = gearButton(); page({});
-let shots = null;   // the small pictures of the cut bodies are big, so they are fetched only when a screen shows one
-async function fill(scr) { const want = [...scr.querySelectorAll('[data-shot]')]; if (!want.length) return; try { shots ||= (await import('./js/section-previews.js')).default; } catch { return; } for (const n of want) if (shots[n.dataset.shot]) n.style.backgroundImage = `url(${shots[n.dataset.shot]})`; }
-function show(move) {
-  let at = location.hash.slice(1); const want = at === 'credits'; if (!screens.some(s => s.dataset.screen === at)) at = '';
-  const scr = screens.find(s => s.dataset.screen === at); for (const s of screens) s.hidden = s !== scr;
-  $('.top .name').textContent = scr.dataset.name || 'Anatomy'; document.title = scr.dataset.name ? scr.dataset.name + ' · Anatomy' : 'Anatomy';
-  const up = $('.top [data-up], .top .up'); up.outerHTML = at ? upLink('./') : '<span data-up hidden></span>';
-  $('[data-foot]').hidden = !!at; if (want) { credits.open = true; credits.scrollIntoView(); } else if (move) scrollTo(0, 0);
-  fill(scr); if (move) $('.top .name').focus?.();
-}
-// the back button of a second screen goes up to the home without loading the page again
-document.addEventListener('click', e => { const a = e.target.closest('a.up'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); history.pushState(null, '', location.pathname + location.search); show(true); });
-addEventListener('hashchange', () => show(true)); addEventListener('popstate', () => show(true)); show(false);
+document.querySelector('[data-gear]').outerHTML = gearButton(); page({});
+// New, until it has been opened once: remembered on this phone, one key for each page (all.html writes the same ones). Looked at again when Safari brings the home back as it was left.
+const seen = a => 'anatomy.opened.' + a.pathname.split('/').pop(), opened = a => { try { return localStorage.getItem(seen(a)); } catch {} };
+const news = () => { for (const a of document.querySelectorAll('[data-new]')) { a.querySelector('.new')?.remove(); if (!opened(a)) a.insertAdjacentHTML('beforeend', '<i class="new">New</i>'); } };
+news(); addEventListener('pageshow', news);
+addEventListener('click', e => { const a = e.target.closest?.('.key'); if (a) try { localStorage.setItem(seen(a), 1); } catch {} });
+// the credits open below the edge of the screen, so they are brought into view, also for a link to #credits
+const credits = document.querySelector('#credits'), calm = matchMedia('(prefers-reduced-motion: reduce)'), asked = () => { if (location.hash === '#credits') credits.open = true; };
+credits.addEventListener('toggle', () => { if (credits.open) credits.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); });
+addEventListener('hashchange', asked); asked();
+addEventListener('touchstart', () => {}, { passive: true }); // an iPhone shows a button as pressed only when the page listens for touches
 </script>
 </body></html>

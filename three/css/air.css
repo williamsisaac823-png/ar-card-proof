@@ -1,11 +1,15 @@
 /* Air slice: only what this page alone needs. The look (film navy, dry bone, one blue), the top bar and the shapes of the buttons are in app.css.
-   The camera picture, the skull and the thin bone lines drawn over them keep their own look. */
+   The camera picture, the skull and the thin bone lines drawn over them keep their own look.
+   html.on: the page is running.  html.face: your own face, so nothing lies over the picture but what is needed. */
 html.airy{--rule:#f3ecdd8c;--faint:#f3ecdd3d}
 #film{object-fit:cover;pointer-events:none}#film.mirror,#view.mirror{transform:scaleX(-1)}#front{pointer-events:none}
-#dim{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#05070b9c,#05070b38 24%,#05070b38 66%,#05070bc4)}#film[hidden]+#dim{display:none}/* no camera picture: the plain film background */
+#dim{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#05070b9c,#05070b38 24%,#05070b38 66%,#05070bc4);transition:opacity .4s}.face #dim{opacity:0}#film[hidden]+#dim{display:none}/* no camera picture: the plain film background */
 #tags{position:fixed;inset:0;pointer-events:none}
 /* the top bar lies above the start screen (app.css); only the how-to and the word in the name's place lie above it. A touch between its buttons goes through to the skull */
 .airy .top{pointer-events:none}.airy .top>*{pointer-events:auto}.airy .top .name{pointer-events:none;text-shadow:0 1px 6px #000}
+/* while the page runs, the switch between the two views stands where the name was; the name is still there for screen readers */
+.on .top .name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.views{margin:0 auto;display:flex;border-radius:var(--r);background:var(--glass)}.views button{padding:0 clamp(6px,3.4vw,15px);border-radius:var(--r);background:none;font-weight:700;white-space:nowrap}.views [aria-pressed=true]{background:var(--bone);color:var(--ink)}
 .airy svg:not(.i){fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 
 /* true readings, top left */
@@ -27,9 +31,9 @@ html.airy{--rule:#f3ecdd8c;--faint:#f3ecdd3d}
 .hint{width:fit-content;max-width:min(100%,350px);margin-bottom:10px!important;padding:7px 13px;font-size:16px;font-weight:700;line-height:1.3;text-align:center;text-wrap:balance;border-radius:var(--r);background:var(--bone);color:var(--ink);pointer-events:none!important}
 .tools{display:flex;gap:6px}.tools button{flex:1 1 0;min-width:0;min-height:58px;padding:5px 2px 6px;border-radius:var(--r);background:var(--glass);font-size:13.5px;font-weight:700;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tools svg{width:22px;height:22px}
-.tools [aria-pressed=true]{background:var(--bone);color:var(--ink)}.near{outline:2px solid var(--bone);outline-offset:3px}.tools button:active,.side .sq:active{filter:brightness(1.3)}
-/* a word for a moment, in the place of the page's name */
-#ui>.toast{z-index:12}.toast{position:fixed;left:calc(env(safe-area-inset-left) + 54px);top:calc(env(safe-area-inset-top) + 8px);font:700 22px/44px var(--display);letter-spacing:-.01em;padding:0 14px 0 8px;border-radius:var(--r);background:var(--film);pointer-events:none;white-space:nowrap;min-width:126px}
+.tools [aria-pressed=true]{background:var(--bone);color:var(--ink)}.face .tools [data-do=slice]{order:-1}.face .tools [data-do=slice][aria-pressed=false]{background:var(--blue);color:#fff}.near{outline:2px solid var(--bone);outline-offset:3px}.tools button:active,.side .sq:active{filter:brightness(1.3)}
+/* a word for a moment, under the top bar */
+#ui>.toast{z-index:12}.toast{position:fixed;left:calc(env(safe-area-inset-left) + 10px);top:calc(env(safe-area-inset-top) + 60px);font:700 22px/44px var(--display);letter-spacing:-.01em;padding:0 14px 0 8px;border-radius:var(--r);background:var(--film);pointer-events:none;white-space:nowrap;min-width:126px}.toast.long{font-size:18px;line-height:1.25;padding:10px 14px;white-space:normal;max-width:min(300px,calc(100vw - 90px))}
 
 /* name tags: plain name, small Latin, one short line */
 .note{position:absolute;left:0;top:0;width:var(--w,118px);font-size:13px;line-height:1.22;color:var(--bone);text-shadow:0 0 3px #000,0 0 6px #000,0 0 10px #000,0 1px 2px #000;opacity:0;transition:opacity .25s;overflow-wrap:break-word}
@@ -38,9 +42,10 @@ html.airy{--rule:#f3ecdd8c;--faint:#f3ecdd3d}
 /* how to, with drawings: the first time, and from Help */
 .how{position:fixed;inset:0;z-index:13!important;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);background:#050b12b3}
 .how>div{max-width:470px;width:100%;max-height:100%;overflow:auto;background:var(--sheet);border-radius:var(--r-big);padding:16px 16px 14px}.how h2{font-size:25px;margin-bottom:4px}.how p{margin:0 0 10px;color:var(--lit)}
-.how ul{list-style:none;margin:0 0 12px;padding:0}.how li{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.how li svg{width:92px;height:68px}.how li b{display:block}.how li span{font-size:14.5px;line-height:1.3;color:var(--lit)}
+.how ul{list-style:none;margin:0 0 12px;padding:0}.how li{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.how li svg{width:92px;height:68px}.how li b{display:block}.how li span{display:block;font-size:14.5px;line-height:1.35;color:var(--lit)}
+.how i{font-style:normal}.how .rest{margin:0 0 12px;font-size:14.5px}.how.first .more,.how:not(.first) .rest{display:none}/* the first time only what is needed for the square; Help shows all of it */
 .how .core{stroke:var(--sheet)}/* the dark inside of the drawn hands is the panel's own colour */
-.how .ok{width:100%;min-height:52px;position:sticky;bottom:0;box-shadow:0 0 0 14px var(--sheet)}
+.how .ok{width:100%;min-height:52px;position:sticky;bottom:0;box-shadow:0 0 0 14px var(--sheet)}.how .ok:before{content:"";position:absolute;left:-14px;right:-14px;bottom:calc(100% + 14px);height:44px;background:linear-gradient(#10243a00,var(--sheet));pointer-events:none;opacity:0;transition:opacity .2s}.how.below .ok:before{opacity:1}/* while there is more further down, it fades out above the button */
 .airy .start .lead{font-size:18px}
 @media (max-width:350px){.tools button{font-size:13px}.how li{grid-template-columns:70px 1fr}.how li svg{width:70px}}
 @media (min-width:760px){.note{--w:176px;font-size:14px}.note b{font-size:17px}.side{right:20px}.reads{font-size:14px;left:20px}}
@@ -49,9 +54,9 @@ html.airy{--rule:#f3ecdd8c;--faint:#f3ecdd3d}
 .note{background:rgba(13,27,42,.5);box-shadow:0 0 0 4px rgba(13,27,42,.5);border-radius:1px} /* so the words can be read over bright bone and brain */
 
 /* on a phone: only the name, and what the tapped one is in a bar above the buttons. Coral is the part that is open */
-.note.plain{min-height:44px;width:auto;max-width:118px;padding:4px 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--pane);box-shadow:none;text-align:center;display:grid;place-items:center;touch-action:none;overflow-wrap:normal}.note.plain:not(.on){transition:none}.note.plain b{font-size:15px;color:var(--bone)}.note.plain.on{pointer-events:auto}.note.plain[aria-expanded=true]{background:var(--coral);border-color:var(--coral);text-shadow:none}.note.plain[aria-expanded=true] b{color:#1d0a05}
+.note.plain{min-height:44px;width:auto;min-width:min-content;max-width:118px;padding:4px 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--pane);box-shadow:none;text-align:center;display:grid;place-items:center;touch-action:none;overflow-wrap:normal}.note.plain:not(.on){transition:none}.note.plain b{font-size:15px;color:var(--bone)}.note.plain.on{pointer-events:auto}.note.plain[aria-expanded=true]{background:var(--coral);border-color:var(--coral);text-shadow:none}.note.plain[aria-expanded=true] b{color:#1d0a05}
 .about,.stopped{display:flex;align-items:center;gap:8px;margin-bottom:10px!important;padding:6px 6px 6px 14px;background:var(--pane);box-shadow:inset 0 0 0 1px var(--line);border-radius:var(--r-big);font-size:16px;line-height:1.3}.about p{margin:0;flex:1}.about b{font-size:17px}.about em{color:var(--lit)}.about .sq{background:var(--key)}
 .stopped span{flex:1;font-weight:700}.stopped .go{flex:none}
 @media (min-width:420px){.note.plain{max-width:180px}}@media (max-width:399px){.note.plain{max-width:112px}}@media (max-width:374px){.note.plain{max-width:108px}.note.plain b{font-size:14px}}
-/* the phone on its side: the hint moves up into the top bar, between the name and Help */
-@media (max-height:500px){.slider{height:calc(100dvh - env(safe-area-inset-top) - 192px)}.side{top:calc(env(safe-area-inset-top) + 58px);gap:8px}.side [data-do=style]{display:none}.dock .hint{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:calc(env(safe-area-inset-left) + 176px);right:calc(env(safe-area-inset-right) + 116px);margin:0 auto!important;max-width:590px}.about{max-width:560px}.tools button{min-height:50px;padding:3px 2px}}
+/* the phone on its side: the hint moves up into the top bar, between the switch and Help */
+@media (max-height:500px){.views{margin-left:0}.slider{height:calc(100dvh - env(safe-area-inset-top) - 192px)}.side{top:calc(env(safe-area-inset-top) + 58px);gap:8px}.side [data-do=style]{display:none}.dock .hint{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:calc(env(safe-area-inset-left) + 250px);right:calc(env(safe-area-inset-right) + 116px);margin:0 auto!important;max-width:590px}.about{max-width:560px}.tools button{min-height:50px;padding:3px 2px}}

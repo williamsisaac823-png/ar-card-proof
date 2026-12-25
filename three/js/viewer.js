@@ -23,8 +23,8 @@ export function createViewer({ ui, study, specimen, stage, hitAt, point }) {
   const travel = new Map(), put = { zoom: 0, x: 0, y: 0, w: 0, h: 0 }, home = [0, 0];
   let homing = true;                          // the lens shows the whole model, and refits itself when a note opens or closes
   let lensFlying = false, turnFlying = false; // the page (not a finger) has set a new lens or turn, and the picture is on its way there
-  let awakeUntil = 0, holdUntil = 0, quietUntil = 0, ensureAt = 0, tidyAt = 0, freeWas = '', tapping = false, current = null, lastTap = null, framed = null, noClickUntil = 0, low = 84;
-  let known = 0, skipped = 0, hint = { id: 0, since: 0 };
+  let awakeUntil = 0, holdUntil = 0, quietUntil = 0, ensureAt = 0, tidyAt = 0, freeWas = '', tapping = false, current = null, lastTap = null, framed = null, noClickUntil = 0, given = false, low = 84;
+  let known = 0, skipped = 0, hint = { id: 0, since: 0 }, said = '', waits = false;
   try { known = +localStorage.getItem(KEY) || 0; } catch {}
   const learn = bit => { if (known & bit) return; known |= bit; try { localStorage.setItem(KEY, known); } catch {} };
   const wake = (ms = 1500) => { awakeUntil = Math.max(awakeUntil, performance.now() + ms); };
@@ -55,6 +55,44 @@ export function createViewer({ ui, study, specimen, stage, hitAt, point }) {
     ray.set(O.applyMatrix4(r.matrixWorld), D.transformDirection(r.matrixWorld)); const h = specimen.pick(ray); return h ? r.worldToLocal(h.point) : null;
   };
 
+  // Where the model is drawn, for the name tags: they stand beside it, not on it.
+  study.outline = () => {
+    const P = view.points, n = Math.ceil(view.h / 12) + 1, l = Array(n).fill(Infinity), r = Array(n).fill(Infinity), as = { ...shown, q: specimen.root.quaternion };
+    for (let i = 0; P && i < P.length; i += 3) { shownAt(view, as, D.set(P[i], P[i + 1], P[i + 2]), S); const b = Math.floor(S.y / 12); if (S.x < l[b]) l[b] = S.x; if (view.w - S.x < r[b]) r[b] = view.w - S.x; }
+    return { '-1': l, '1': r };
+  };
+
+  // A name points at its part's label spot. From some sides another part lies in front of that spot, and the line would end on the wrong thing. So once the picture is at rest, with the names on,
+  // the model is drawn once more, small and out of sight, each part in a flat colour of its own. That tells what is in sight: a covered dot moves to the roomiest piece of its part you can see.
+  const dots = new Map(), paints = []; let flat = null, raw = null, looked = ''; // dots: part id -> { p: its dot now, to: where it is going, back: that is the label spot again }, on the model like partAt
+  const paint = n => paints[n] ||= new THREE.ShaderMaterial({ uniforms: { n: { value: n / 255 } }, vertexShader: 'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 ); }', fragmentShader: 'uniform float n; void main() { gl_FragColor = vec4( n, 0.0, 0.0, 1.0 ); }' });
+  study.dot = id => { const a = point(id), d = dots.get(id); if (a && d) { shownAt(view, { ...shown, q: specimen.root.quaternion }, d.p, S); a.x = S.x; a.y = S.y; } return a; };
+  function sight() { // which part (1 for the card's first) is drawn at every second pixel of the free screen, and the roomiest spot of each: the one furthest from anything else
+    const { renderer: g, scene, camera } = stage(), w = Math.ceil(view.w / 2), h = Math.ceil(view.h / 2), kx = w / view.w, ky = h / view.h, ids = specimen.card.parts.map(p => p.id), was = [], colour = new THREE.Color(), alpha = g.getClearAlpha(), lone = specimen.inside.includes(current) ? current : null; // (a part from deep inside is chosen: the rest is glass)
+    if (flat?.width !== w || flat.height !== h) { flat?.dispose(); flat = new THREE.WebGLRenderTarget(w, h); raw = new Uint8Array(4 * w * h); }
+    specimen.root.traverse(o => { if (!o.isMesh) return; was.push([o, o.material, o.visible]); if (o.material.isMeshBasicMaterial || (lone && o.userData.part !== lone)) o.visible = false; else o.material = paint(ids.indexOf(o.userData.part) + 1); }); // (the marker on the chosen part is not a part)
+    g.getClearColor(colour); g.setClearColor(0, 0); g.setRenderTarget(flat); g.render(scene, camera); g.readRenderTargetPixels(flat, 0, 0, w, h, raw); g.setRenderTarget(null); g.setClearColor(colour, alpha); for (const [o, m, v] of was) { o.material = m; o.visible = v; }
+    const map = new Uint8Array(w * h), room = new Uint16Array(w * h), best = [], from = (i, j) => map[i] === map[j] ? room[j] + 1 : 1;
+    for (let y = Math.max(1, Math.ceil(view.y0 * ky)); y < Math.min(h - 1, view.y1 * ky); y++) for (let x = Math.max(1, Math.ceil(view.x0 * kx)); x < Math.min(w - 1, view.x1 * kx); x++) map[y * w + x] = raw[4 * ((h - 1 - y) * w + x)];
+    for (let i = 0; i < map.length; i++) if (map[i]) room[i] = Math.min(from(i, i - 1), from(i, i - w));
+    for (let i = map.length - 1; i > 0; i--) if (map[i]) { room[i] = Math.min(room[i], from(i, i + 1), from(i, i + w)); if (room[i] > (best[map[i]]?.r || 0)) best[map[i]] = { r: room[i], x: (i % w + 0.5) / kx, y: (Math.floor(i / w) + 0.5) / ky }; }
+    return { best, sees: (n, x, y, by = 1) => { const i = Math.floor(y * ky) * w + Math.floor(x * kx); return x > 0 && x < view.w && map[i] === n && room[i] >= by; } };
+  }
+  function settle(atOnce) {
+    const { best, sees } = sight(), r = specimen.root, as = { ...shown, q: r.quaternion };
+    specimen.card.parts.forEach((p, i) => {
+      if (p.landmark || !specimen.local(p.id, D)) return; const e = dots.get(p.id); let to = null; // (a landmark is a spot, with no shape to see)
+      shownAt(view, as, D, S); O.copy(D).applyMatrix4(r.matrixWorld); const near = N.fromArray(specimen.anchorNormal(p.id)).applyQuaternion(r.quaternion).dot(O.set(-O.x, -O.y, view.dist - O.z).normalize()) > -0.32; // (as in study.js: from the far side it has no name)
+      if (near && Math.abs(S.x / view.w - 0.5) < 0.75 && !sees(i + 1, S.x, S.y, e && !e.back ? 3 : 1)) { // (one that has moved comes back only when its label spot is well in sight, or it would hop to and fro at an edge)
+        if (e && !e.back) { shownAt(view, as, e.to, S); if (sees(i + 1, S.x, S.y)) return; } // where it went before will still do
+        const b = best[i + 1], h = b && hitAt(b.x, b.y); if (h?.part === p.id) to = r.worldToLocal(h.point);
+      }
+      if (!to && !e) return; const d = e || { p: specimen.local(p.id, new THREE.Vector3()) }; d.back = !to; d.to = to || specimen.local(p.id, new THREE.Vector3()); if (atOnce) d.p.copy(d.to); dots.set(p.id, d); wake(300);
+    });
+  }
+
+  const onName = c => study.tagsOn && [...study.el.tags.querySelectorAll('.show>span')].some(e => { const b = e.getBoundingClientRect(); return b.left < c.right && b.right > c.left && b.top < c.bottom && b.bottom > c.top; });
+
   function goHome(andTurn) { homing = true; holdUntil = 0; framed = null; lensFlying = true; if (andTurn) { pose.q.copy(homeQ); turnFlying = true; } wake(); }
   // Bring a part that was chosen from a list round to the front, as the other pages do. A part tapped on the model stays where it is.
   function face(id) {
@@ -70,13 +108,16 @@ export function createViewer({ ui, study, specimen, stage, hitAt, point }) {
   function act(move) { const z = pose.zoom, x = pose.x, y = pose.y; measure(); move(); if (pose.zoom !== z || pose.x !== x || pose.y !== y) { homing = false; lensFlying = true; } wake(); }
   const zoom = k => act(() => { orbit.zoomBy(k, view, pose); learn(2); });
 
+  // A second tap may be coming: until that is clear, a note that just opened under the finger lets the tap through.
+  const letThrough = now => { quietUntil = now + 340; study.el.sheet.style.pointerEvents = 'none'; };
   function tap(x, y, now) {
-    if (study.deckOpen || !specimen.card) return; const h = hitAt(x, y); let best = h?.part || null;
-    for (const p of specimen.card.parts) if (p.landmark) { const a = point(p.id); if (a && a.facing > 0 && Math.hypot(a.x - x, a.y - y) < 20) best = p.id; }
+    if (study.deckOpen || !specimen.card) return; study.hold(); const h = hitAt(x, y), off = id => { const a = study.dot(id); return a && a.facing > 0 ? Math.hypot(a.x - x, a.y - y) : Infinity; };
+    let best = h?.part || null, near = best ? Math.min(20, off(best)) : 20; // a landmark is a spot, with no shape to hit: within 20 px of it the landmark is meant, unless the dot of the part under the finger is nearer still
+    for (const p of specimen.card.parts) if (p.landmark && off(p.id) < near) { best = p.id; near = off(best); }
     for (const r of best ? [] : [12, 22]) for (let i = 0; i < 8 && !best; i++) best = hitAt(x + r * Math.cos(i * Math.PI / 4), y + r * Math.sin(i * Math.PI / 4))?.part || null; // a fingertip hides a small part: look round the tap
     lastTap = { part: best, onModel: !!h, t: now }; if (study.quizzing) return;
-    if (best) { // a second tap may be coming: until that is clear the picture holds still, and the note that just opened under the finger lets the tap through
-      holdUntil = quietUntil = now + 340; tapping = true; study.note(best); tapping = false; study.el.sheet.style.pointerEvents = 'none';
+    if (best) { // (the picture holds still for that long too)
+      holdUntil = now + 340; letThrough(now); tapping = true; study.note(best); tapping = false;
     } else if (!h && study.selected) study.close();
   }
   // Twice on a part: show that part, filling the free screen. Twice on it again, or beside the model: the whole model again.
@@ -85,11 +126,11 @@ export function createViewer({ ui, study, specimen, stage, hitAt, point }) {
     const t = lastTap && now - lastTap.t < 800 ? lastTap : null, part = study.quizzing ? null : t?.part;
     if (part) {
       if (framed?.id === part && Math.abs(Math.log(pose.zoom / framed.zoom)) < 0.05 && Math.hypot(pose.x - framed.x, pose.y - framed.y) < 24) return goHome(false);
-      const e = specimen.extent(part); if (!e) return; orbit.focus(view, pose, { point: e.centre, half: e.half, radius: e.radius });
+      const e = specimen.extent(part); if (!e) return; orbit.focus(view, pose, { point: e.centre, half: e.half, radius: e.radius }); learn(2);
       framed = { id: part, zoom: pose.zoom, x: pose.x, y: pose.y }; homing = false; lensFlying = true; ensureAt = 0; return;
     }
     if ((t && !t.onModel) || pose.zoom > view.max * 0.85) return goHome(false);
-    orbit.zoomBy(2, view, pose, x, y); homing = false; lensFlying = true;
+    orbit.zoomBy(2, view, pose, x, y); learn(2); homing = false; lensFlying = true;
   }
 
   // ---------- fingers, mouse, keys ----------
@@ -106,8 +147,16 @@ export function createViewer({ ui, study, specimen, stage, hitAt, point }) {
   const letGo = () => { orbit.stop(); travel.clear(); wake(); };
   addEventListener('blur', letGo); addEventListener('pagehide', letGo); document.addEventListener('visibilitychange', letGo); addEventListener('resize', () => wake());
   addEventListener('pageshow', e => { if (e.persisted) location.reload(); }); // back from another page: the 3D picture may be gone, so start clean (the card is in the address)
-  study.el.tags.addEventListener('pointerdown', e => { if (e.target.closest('.tag')) down(e, true); });
-  ui.addEventListener('click', e => { wake(); if (performance.now() < noClickUntil) { e.stopPropagation(); e.preventDefault(); } }, true); // the end of a drag is not a press on what it ended over
+  // A name tag is drawn 36 high and takes a finger on 44. On the edge that is not drawn the model comes first: a finger on a part means that part, not the name next to it.
+  // And two quick taps never land on quite the same spot: the second one belongs to the part the first one was on, even if it slips onto a name.
+  study.el.tags.addEventListener('pointerdown', e => {
+    const t = e.target.closest('.tag'), x = e.clientX, y = e.clientY; if (!t) return;
+    given = (!!lastTap?.part && orbit.second(x, y, stamp(e))) || (e.target === t && !!hitAt(x, y)?.part); down(e, !given); // given: this press goes to the model
+  });
+  study.el.tags.addEventListener('click', () => letThrough(performance.now()));
+  ui.addEventListener('click', e => { // the end of a drag is not a press on what it ended over, and a tap that went to the model is not one on the name
+    wake(); if (performance.now() < noClickUntil || (given && e.detail && e.target.closest('.tag'))) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
   ui.addEventListener('click', e => {
     const b = e.target.closest('[data-v]'); if (!b || b.disabled) return; const v = b.dataset.v;
     if (v === 'in') zoom(1.5); else if (v === 'out') zoom(1 / 1.5); else if (v === 'reset') { goHome(true); showViews(false); }
@@ -139,7 +188,7 @@ export function createViewer({ ui, study, specimen, stage, hitAt, point }) {
     cardChanged() {
       const sv = specimen.startView, c = specimen.card; homeQ.setFromAxisAngle(X, sv ? sv.pitch * RAD : 0).multiply(Q.setFromAxisAngle(Y, sv ? -sv.yaw * RAD : HOME_SPIN));
       orbit.stop(); travel.clear(); view.points = specimen.points(); measure(); homeLens(); pose.q.copy(homeQ); [home[0], home[1]] = [turn.spin, turn.tilt] = angles(homeQ); pose.zoom = shown.zoom = hl.zoom; pose.x = shown.x = hl.x; pose.y = shown.y = hl.y;
-      homing = true; lensFlying = turnFlying = false; framed = lastTap = current = view.part = null; ensureAt = holdUntil = tidyAt = 0; put.w = 0;
+      homing = true; lensFlying = turnFlying = false; framed = lastTap = current = view.part = null; ensureAt = holdUntil = tidyAt = 0; put.w = 0; dots.clear(); looked = '';
       stage()?.canvas.setAttribute('aria-label', c ? `3D model: ${c.title}. Drag to turn it, pinch to zoom in. The buttons at the bottom of the page do the same.` : '3D model');
       wake(3000);
     },
@@ -151,7 +200,7 @@ export function createViewer({ ui, study, specimen, stage, hitAt, point }) {
     },
     // Once a picture, before anything is measured or drawn. True while something is still moving.
     step(dt, now) {
-      const cam = stage().camera, r = specimen.root; if (now < awakeUntil || orbit.touching) measure();
+      const cam = stage().camera, r = specimen.root; if (waits) { waits = false; study.el.coach.classList.remove('wait'); } if (now < awakeUntil || orbit.touching) measure();
       if (quietUntil && now >= quietUntil) { quietUntil = 0; study.el.sheet.style.pointerEvents = ''; }
       // a finger that starts to move the model takes over from whatever the page was doing, from what is on screen now
       const m = orbit.mode;
@@ -176,17 +225,24 @@ export function createViewer({ ui, study, specimen, stage, hitAt, point }) {
         Object.assign(put, shown, { w: view.w, h: view.h }); cam.zoom = shown.zoom;
         if (shown.x || shown.y) cam.setViewOffset(view.w, view.h, -shown.x, -shown.y, view.w, view.h); else if (cam.view?.enabled) cam.clearViewOffset(); else cam.updateProjectionMatrix();
       }
-      specimen.pinSize(1 / Math.max(1, shown.zoom)); r.updateMatrixWorld(true);
+      r.updateMatrixWorld(true);
       const atHome = homing && Math.abs(wrap(spin - home[0])) + Math.abs(tilt - home[1]) < 0.01; if (resetBtn.disabled !== atHome) resetBtn.disabled = atHome;
-      const moving = out.active || !turnThere || !lensThere; if (moving) wake(400); return moving;
+      const moving = out.active || !turnThere || !lensThere; if (moving) wake(400);
+      if (!study.tagsOn || !specimen.card) { looked = ''; dots.clear(); } else if (!moving && !orbit.touching && now < awakeUntil) { const is = [shown.zoom, shown.x, shown.y, spin, tilt, view.w, view.h, view.x1, view.y0, view.y1, current].join(); if (is !== looked) { settle(!looked); looked = is; } }
+      for (const [id, d] of dots) { d.p.lerp(d.to, view.still ? 1 : 1 - Math.exp(-dt / 0.07)); if (d.p.distanceToSquared(d.to) > 1e-6) wake(200); else { d.p.copy(d.to); if (d.back) dots.delete(id); } }
+      specimen.pinSize(dots.has(current) ? 0 : 1 / Math.max(1, shown.zoom)); // a chosen part whose dot has moved is marked by that dot: the marker on its covered label spot would point at something else
+      return moving;
     },
     // The one line of help at the top: one move at a time, each only until it has been done once (remembered on this phone).
+    // The names make room for it (study.js). Until they have, or where they cannot, it stays unseen: it never lies on a name.
     advice(now) {
       if (!specimen.card || study.selected || study.quizzing || study.deckOpen) { hint.since = now; return ''; }
       if (orbit.did.turn > 60) learn(1); if (orbit.did.zoom > 0.25) learn(2);
       const todo = ~(known | skipped), id = todo & 1 ? 1 : todo & 2 ? 2 : todo & 4 ? 4 : 0; if (id !== hint.id) hint = { id, since: now };
-      if (!id || now - hint.since < 900) return ''; if (now - hint.since > 10000) { skipped |= id; return ''; }
-      return HINT[id];
+      if (now - hint.since > 10000) skipped |= id; const text = !id || skipped & id || now - hint.since < 900 ? '' : HINT[id], c = study.el.coach;
+      if (text !== said) { said = text; wake(600); }
+      if (text && (c.hidden || c.textContent !== text || onName(c.getBoundingClientRect()))) { waits = true; c.classList.add('wait'); }
+      return text;
     },
   };
 }

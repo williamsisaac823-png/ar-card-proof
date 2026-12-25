@@ -12,11 +12,11 @@
 
 /* ---------- Names: the switch for the name tags. It floats over the model on the camera pages ---------- */
 .parts{position:fixed;left:0;top:0;box-shadow:0 0 0 1px var(--line),0 3px 14px #0007;z-index:3!important}
-/* a name tag: ink with a thin outline; the chosen one is coral. The button is 44 high, the tag drawn inside it 36 */
+/* a name tag: ink with a thin outline; the chosen one is coral. The button is 44 high, the tag drawn inside it 36; on the rest the model comes first (viewer.js) */
 .tag{position:absolute;left:0;top:0;min-height:44px;max-width:46vw;padding:0;background:none;color:var(--bone);font-size:14px;font-weight:700;line-height:1.1;text-align:left;display:none;align-items:center;pointer-events:none}
 .tags.on .tag.show{display:flex;pointer-events:auto}
 .tag span{display:flex;align-items:center;gap:7px;min-height:36px;padding:2px 11px 2px 9px;border-radius:7px;background:var(--pane);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dim) 55%,var(--ink))}
-.tag i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px var(--bone)}
+.tag b{font:inherit}.tag i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px var(--bone)}
 .tag.sel span{background:var(--coral);color:#1d0a05;box-shadow:none}
 
 /* ---------- the note and the quiz: a strip of film on a lit box ---------- */
@@ -64,6 +64,7 @@ html.viewer #view:focus-visible{outline-offset:-4px}
 html.viewer .top,html.viewer .top *,html.viewer .bar,html.viewer .bar *,html.viewer .views,html.viewer .views *,html.viewer .tag,html.viewer .coach{touch-action:none}
 html.viewer .sheet,html.viewer .deck,html.viewer .sheet *,html.viewer .deck *{touch-action:pan-y}
 @supports (font:-apple-system-body){html.viewer .sheet dl,html.viewer .sheet p{font:-apple-system-body;font-family:var(--body)}} /* the notes follow the text size set on the iPhone */
+.coach.wait{opacity:0}/* a hint that would lie on a name: it has its place, so the names make room, but it is not seen yet (viewer.js) */
 /* the bar: Names, View, smaller, bigger, Reset; and the row of sides to look from */
 .bar,.views{position:fixed;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:var(--r-big);background:var(--pane);box-shadow:0 0 0 1px var(--line),0 6px 24px #0009;z-index:3!important}
 .bar{bottom:calc(env(safe-area-inset-bottom) + 8px)}.views{bottom:calc(env(safe-area-inset-bottom) + 72px)}

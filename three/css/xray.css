@@ -1,16 +1,19 @@
 /* X-Ray: the camera picture fills the screen; every control sits at the bottom, in reach of a thumb.
    The top bar, the buttons' shapes, the first screen and the colours come from app.css; this file is only what X-Ray adds. */
 #view{touch-action:none}#tags{position:fixed;inset:0;pointer-events:none;z-index:1}
-/* name tags: the page places them itself, 26px high on a fixed pitch, so their size stays exactly this */
-.tip{position:absolute;left:0;top:0;min-height:0;height:26px;max-width:33vw;padding:0 4px;background:none;color:#fff;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000;pointer-events:auto;touch-action:manipulation}
-.tip.r{text-align:right}.tip.sel{color:var(--coral)}
-@media (min-width:900px){.tip{font-size:14px}}
+/* name tags: the page places them itself on a fixed pitch. The button is 44 high; the dark plate drawn inside it is the one the cards' names have (cards.css .tag), so a name reads in front of a white wall too */
+.tip{position:absolute;left:0;top:0;height:44px;min-width:44px;padding:0;display:flex;align-items:center;background:none;color:var(--bone);font-size:14px;font-weight:700;line-height:1.1;text-align:left;white-space:nowrap;pointer-events:auto;touch-action:manipulation}
+.tip span{padding:5px 9px;border-radius:7px;background:var(--pane);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dim) 55%,var(--ink))}
+.tip.r{justify-content:flex-end}.tip.sel span{background:var(--coral);color:#1d0a05;box-shadow:none}
 
 #ui>.top{z-index:11}                 /* above the first screen: app.css gives everything in #ui the same level, which outranks its .top.over */
-.top .name{text-shadow:0 1px 6px #0d1b2a}
+#tags::before{content:"";position:absolute;inset:0 0 auto;height:calc(env(safe-area-inset-top) + 78px);background:linear-gradient(#0d1b2ad9 60%,#0d1b2a00)} /* the same soft dark behind it as behind the buttons at the bottom, so it reads in front of a white wall; under the names and the hint */
 .dock{position:fixed;left:0;right:0;bottom:0;padding:26px 0 calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(#0d1b2a00,#0d1b2ad9 34%)}
 .dock>*{max-width:640px;margin:0 auto}
-.bare .dock{display:none}
+.bare .dock:not(.note){display:none}
+/* an open note takes the place of the buttons, so the part it is about stays in the picture; where it would lie on that part it goes under the top bar (xray.js), and a hint goes to the bottom */
+.dock.note .tools,.dock.note .layers{display:none}.dock.note .pop{margin-bottom:0}
+.dock.high{top:calc(env(safe-area-inset-top) + 58px);bottom:auto;padding:0;background:none}#ui:has(>.high) .coach{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px)}
 /* tools and layers: the same key, and the same lit bone when on or open */
 .tools{display:flex;gap:6px;padding:0 10px 8px}
 .tools button{flex:1;min-width:0;padding:0 3px;border-radius:var(--r);background:var(--key);font-weight:700;font-size:15px;white-space:nowrap}
@@ -22,14 +25,16 @@
 .tools [aria-pressed=true],.tools [aria-expanded=true],.layers [aria-pressed=true],.seg [aria-pressed=true],.picks [aria-pressed=true]{background:var(--bone);color:var(--ink)}
 .layers [aria-pressed=true] i{box-shadow:0 0 0 1px var(--ink)}
 
-/* the one panel above the tools */
+/* the one panel above the tools; on a phone on its side it takes the place of the layers, so it stays below the top bar */
+@media (max-height:500px){.dock:has(.pop:not([hidden])) .layers{display:none}}
 .pop{margin:0 auto 8px;padding:12px 14px;width:calc(100% - 20px);border-radius:var(--r-big);background:var(--pane)}.pop p{margin:0 0 8px}.pop .fine{font-size:14px}.pop .speed{margin:4px 0 0;font-size:14px;color:var(--dim)}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.seg.four{grid-template-columns:repeat(4,1fr)}.seg .wide{grid-column:span 2}.seg.two{grid-template-columns:1fr 1fr}
 .seg button{border-radius:var(--r);background:var(--key);font-weight:700;font-size:16px;line-height:1.15;padding:0 4px}
 .pop label{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:10px;min-height:44px;font-weight:700}.pop input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue);touch-action:none}
 .facts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 10px;text-align:center}.facts b{display:block;font:700 19px var(--display)}.facts span{color:var(--dim);font-size:13px}
-.card{position:relative;padding-right:52px}.card h2{font-size:22px;min-height:44px;display:flex;align-items:center}.card .x{position:absolute;right:0;top:0;background:var(--key)}.card p{margin:6px 0 0}.card .say{text-align:left}
-.card .lone{margin-top:10px;padding:0 16px;border-radius:var(--r);background:var(--key);font-weight:700}
+.card{position:relative}.card h2{font-size:22px;min-height:44px;padding-right:52px;display:flex;align-items:center}.card .x{position:absolute;right:0;top:0;background:var(--key)}.card p{margin:2px 0 8px;text-wrap:pretty}
+.card .do{display:flex;align-items:center;gap:10px}.card .say{flex:1;min-width:0;padding:0;text-align:left;line-height:1.2}.card .say i{display:block;margin:0;font-size:15px}
+.card .lone{padding:0 14px;border-radius:var(--r);background:var(--key);font-weight:700}
 .find{display:flex;gap:8px;margin-bottom:8px}
 .find input{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--film);color:var(--bone);font:inherit;font-size:16px}.find input::placeholder{color:var(--dim)}
 .find button{padding:0 16px;border-radius:var(--r);background:var(--key);font-weight:700}

@@ -117,9 +117,12 @@ export function createOrbit(options = {}) {
     vx = (trail[n - 2] - trail[i + 1]) / dt; vy = (trail[n - 1] - trail[i + 2]) / dt; glideAt = t;
     const v = Math.hypot(vx, vy); if (v < 60) vx = vy = 0; else if (v > 2500) { vx *= 2500 / v; vy *= 2500 / v; }
   }
+  // Is a press that begins at (x, y) now the second half of a double tap?
+  const second = (x, y, t) => !!lastTap && t - lastTap.t <= T.doubleMs && Math.hypot(x - lastTap.x, y - lastTap.y) <= T.doublePx;
   function forget() { pts.clear(); pair = []; mode = 'none'; ax = ay = 0; }
 
   return {
+    second,
     did, // how much the student has turned (px), zoomed (log) and slid (px) so far: the page uses it to teach the next move
     get active() { return mode !== 'none' || !!(vx || vy); },
     get touching() { return pts.size > 0; },
@@ -155,7 +158,7 @@ export function createOrbit(options = {}) {
       if (!pts.size) {
         if (kind === 'up' && mode === 'turn') fling(t);
         else if (kind === 'up' && mode === 'press' && !p.quiet && t - p.t0 <= T.tapMs && Math.hypot(x - p.x0, y - p.y0) <= T.tapMove) {
-          if (lastTap && p.t0 - lastTap.t <= T.doubleMs && Math.hypot(x - lastTap.x, y - lastTap.y) <= T.doublePx) { pend.double = { x, y }; lastTap = null; }
+          if (second(x, y, p.t0)) { pend.double = { x, y }; lastTap = null; }
           else { pend.tap = { x, y }; lastTap = { t, x, y }; }
         }
         mode = 'none'; pair = [];

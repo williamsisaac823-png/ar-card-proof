@@ -14,11 +14,13 @@ const hand = (parts, move = '') => `<g transform="${move}" stroke-linecap="round
 const PINCH = [['M34 58 33 46', 15], ['M38 41 41 27 36 19', 8], ['M34 40 34 24 28 15', 8], ['M29 40 26 24 17 17', 8], ['M31 48 20 38 14 24', 8.5], ['M34 46 33 42', 17]];
 const FLAT = [['M30 60 30 46', 14], ['M22 40 18 18', 7.5], ['M28 38 27 11', 7.5], ['M34 38 36 12', 7.5], ['M39 41 44 19', 7], ['M26 50 14 42 9 33', 7.5], ['M27 43 34 44', 20]];
 const ELL = [['M36 60 36 48', 14], ['M41 44 34 40', 8], ['M42 49 34 47', 8], ['M28 42 27 10', 8], ['M31 50 16 46 6 43', 8], ['M34 46 34 48', 19]];
+const person = '<path d="M5.500 10.500C5.500 5.500 8 2.500 12 2.500s6.500 3 6.500 8c0 5.500-2.800 10-6.500 10s-6.500-4.500-6.500-10Z"/><path d="M5.700 8.600C8 8.200 9.800 7 10.600 5.200c1.600 2 4.300 3.200 7.700 3.400M9 11.500v.5M15 11.500v.5M12 11.500l-.6 2.700h1.200M9.900 17c1.300.8 2.900.8 4.200 0"/>', someone = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})" stroke-width="${(1.65 / k).toFixed(2)}">${person}</g>`;
 const head = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${skull}</g>`;
 export const HOW = {
+  square: svg('92 68', `${someone(11, -2, 2.900)}<path class="core" style="fill:var(--sheet)" d="M33 13h26v26H33Z"/><path d="M33 13h26v26H33Z"/><path d="M37 25c-1-4 2-7 5-6 1-3 6-3 7 0 4-1 7 2 6 6 1 4-2 6-5 5-2 3-6 3-7 0-4 1-7-1-6-5ZM46 18v14M41 24c2 0 3 1 3 3M51 24c-2 0-3 1-3 3" stroke-width="1.200"/>${hand(PINCH, 'translate(40 30) scale(-.52 .52)')}${hand(PINCH, 'translate(51.500 2.600) scale(.52)')}`),
+  views: svg('92 68', `${someone(-1, 9, 2)}${head(47, 10, 1.900)}<path d="M46 12v44" stroke-dasharray="3 3"/>`),
   pull: svg('92 68', `${head(2, 1, 1.650)}${hand(PINCH, 'translate(40 14) scale(.8)')}<path d="M62 14h20M76 8l6 6-6 6"/>`),
   knife: svg('92 68', `${head(0, 12, 1.750)}${hand(FLAT, 'translate(46 6) scale(.86)')}<path d="M33 6 57 14v44L33 62Z" stroke-dasharray="3 3"/>`),
-  ell: svg('92 68', `${hand(ELL, 'translate(0 4)')}<path d="M56 24 72 17l16 7v22l-16 8-16-8Z"/><path d="M56 24l16 8 16-8M72 32v22"/>`),
-  frame: svg('92 68', `${hand(PINCH, 'translate(-6 26) scale(.62)')}${hand(PINCH, 'translate(98 -6) scale(-.62 .62)')}<path d="M6 8h78v30H6Z" stroke-dasharray="3 3"/><path d="M3 5h6v6H3ZM81 35h6v6h-6Z"/>`),
-  touch: svg('92 68', `${head(8, 4, 1.9)}<circle cx="64" cy="26" r="6"/><circle cx="64" cy="26" r="11" stroke-dasharray="2 3"/><path d="M64 44v16M59 55l5 5 5-5M64 8V2"/>`),
+  ell: svg('92 68', `${hand(ELL)}<path d="M56 24 72 17l16 7v22l-16 8-16-8Z"/><path d="M56 24l16 8 16-8M72 32v22"/>`),
+  touch: svg('92 68', '<path d="M43 45H16V6h42v24"/><circle cx="58" cy="45" r="6"/><circle cx="58" cy="45" r="11" stroke-dasharray="2 3"/><path d="M68 55l9 9M77 57v7h-7"/>'),
 };
