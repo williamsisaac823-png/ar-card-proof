@@ -69,6 +69,7 @@ body.app{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-se
 .set-pick{display:block;width:calc(100% - 46px);margin:0 0 12px 46px;min-height:48px;padding:0 12px;border:0;border-radius:var(--r);background:var(--key);color:var(--bone);font:700 17px var(--body)}
 .set-note{margin:0;padding:12px 4px 0;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
 @media (min-width:700px){.set{margin:auto;border-radius:var(--r-big);padding-bottom:18px}}
+@media (max-width:330px){.set-seg{display:flex;flex-wrap:wrap;gap:4px;padding-left:0}.set-seg button{flex:1 1 auto;min-width:44px;padding:0 4px}.set-dot{margin-right:5px}.set-pick{width:100%;margin-left:0}} /* Safari with its words at 125 or 150 % */
 
 /* ---------- the home: three choices, and inside each one its things as buttons ---------- */
 .home{min-height:100dvh;background:var(--page) fixed;display:flex;flex-direction:column}

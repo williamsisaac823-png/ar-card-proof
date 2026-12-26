@@ -171,11 +171,11 @@ function loop(ms) {
   if (camera && !frozen && !look.drag && T - look.free > 0.7) look.q = slerp(look.q, ONE, 1 - Math.exp(-dt / 0.18));
   const arm = locked && begun ? wristTurn(draw.rig, cur.q, locked) : { q: ONE }; cur.wrist = slerp(cur.wrist, arm.q, 1 - Math.exp(-dt / 0.06)); const P = unflat(cur.v, cur.wrist), W = draw.setPose(P), q = draw.st.q = qmul(look.q, cur.q);
   if (!camera && begun) { want.shown = P; work.see(P, T, Math.max(...cur.v.map((x, i) => Math.abs(x - want.v[i]))) < 0.12 ? want.pinched : [0, 0, 0, 0]); }
+  // stay quick: softer when the pictures come too slowly for a while. Before the drawing: a new size empties the canvas, and it would be shown empty
+  if (begun && pace.frame(rawDt, T, camera ? 0.6 * track.stats.ms : 0)) fit();
   place(W, q, dt); draw.work(quiz ? (quiz.stage === 'told' && quiz.q.light ? quiz.q.light.map(i => [i, 1]) : []) : begun && work.now ? work.now.does : []);
   draw.poll(); draw.render(dt, ms); talk(T); if (T - bendT > 0.15) { bendT = T; bends(); }
   const b = aim, side = b.side; if (begun && nameOn && !quiz && (here || !idle)) { const wide = b.wide, m = $('#small'), low = wide && camera ? innerHeight - 190 : b.b; names.pick(ms, wide ? 4 : 2); names.layout({ l: { x: side ? space.l : wide ? 24 : 10, t: b.t, b: low }, r: { x: side ? innerWidth - space.r : wide ? 222 : 10, t: b.t, b: b.b } }, dt); } else if (names.live.size) names.clear();
-  // stay quick: softer when the pictures come too slowly for a while
-  if (begun && pace.frame(rawDt, T, camera ? 0.6 * track.stats.ms : 0)) fit();
 }
 let armLen = 7.6; // a forearm that comes in from the side may run off the edge of the picture
 // size and place: the whole hand always inside the free space

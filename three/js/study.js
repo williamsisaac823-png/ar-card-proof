@@ -29,7 +29,7 @@ function rows(L, top, bottom, gap, clear, model, solid = 1) { // solid: how much
     const was = sum, from = []; sum = []; let low = was ? Infinity : 0, at = 0;
     for (let k = 0; k < n; k++) {
       const y = top + g / 2 + k * step; if (was && was[k - 11] < low) low = was[at = k - 11];
-      let c = low + Math.abs(y - t.a.y) + (t.y == null ? 0 : Math.abs(y - t.y) * 0.8);
+      let c = low + Math.abs(y - t.a.y) + (t.y == null ? 0 : Math.abs(y - (t.for || t).y) * 0.8);
       for (const d of clear) if (d[0] < t.reach && Math.abs(d[1] - y) < 22) c += d[2];
       if (model) for (let b = Math.floor((y - 18) / 12); b <= (y + 18) / 12; b++) c += solid * Math.max(0, t.reach - (model[b] ?? Infinity));
       sum.push(c); from.push(at);
@@ -43,6 +43,24 @@ function rows(L, top, bottom, gap, clear, model, solid = 1) { // solid: how much
 // isOpen(): is the heart open? When that changes the page calls changed().
 // sizeOf(id): how big a part is (any unit); only a card with very many parts asks: its big parts are named first.  over(): how much it matters that a name lies on the model (1: as on the bones).
 // names: are the name tags on at the start.  onNames(on): the student pressed the Names button.  namesIcon: false where the button sits in a row of words.
+// The line of a name, for a card with very many parts: from the tag to the dot. x: where the tag begins, y: its middle, s: -1 left, 1 right.
+// Where the dot is above or below the name the line leaves it there. Else it goes straight for 10 px and turns; further where a wider name stands between the two and the line can go round it (L: the names of that side, at: where each stands).
+const HALF = 18; // a tag is 36 high
+function way(t, x, y, s, L, at) {
+  const ex = s < 0 ? x + t.w : x, up = Math.sign(t.a.y - y); if ((ex - t.a.x) * s < 14) return [[Math.min(x + t.w - 8, Math.max(x + 8, t.a.x)), y + up * HALF], [t.a.x, t.a.y]];
+  const line = out => [[ex, y], [ex - s * out, y], [t.a.x, t.a.y]]; let out = 10; for (const o of L) if (o !== t && o.w + 5 - t.w > out && o.w + 11 - t.w < (ex - t.a.x) * s && crosses(line(out), o, s, at(o))) out = o.w + 5 - t.w; return line(out);
+}
+// Does that line run behind the name o?
+function crosses(line, o, s, y) {
+  const [p, q] = line.slice(-2), x0 = s < 0 ? 8 : innerWidth - 8 - o.w, lo = [x0, y - HALF], hi = [x0 + o.w, y + HALF]; let a = 0, b = 1;
+  for (const i of [0, 1]) { const d = q[i] - p[i]; if (Math.abs(d) < 1e-6) { if (p[i] <= lo[i] || p[i] >= hi[i]) return false; continue; } const u = (lo[i] - p[i]) / d, v = (hi[i] - p[i]) / d; a = Math.max(a, Math.min(u, v)); b = Math.min(b, Math.max(u, v)); } return b - a > 0.02;
+}
+// The names of one side stand in the order of their dots. Where the line of one would run behind its neighbour, as if it came out of that, the two change places, if that helps.
+function untie(L, s) {
+  const at = o => o.want, tangled = () => { let n = 0; for (const t of L) { const l = way(t, s < 0 ? 8 : innerWidth - 8 - t.w, t.want, s, L, at); for (const o of L) if (o !== t && crosses(l, o, s, o.want)) n++; } return n; }, swap = (a, b) => { [a.want, b.want] = [b.want, a.want]; };
+  for (const t of L) t.for = null; let n = tangled(); for (let i = 0; n && i + 1 < L.length; i++) { const a = L[i], b = L[i + 1]; swap(a, b); const m = tangled(); if (m < n) { n = m; a.for = b; b.for = a; i++; } else swap(a, b); }
+}
+
 export function createStudy({ root, cards, onCard, onPick, onTags, onQuizPart, onNames, shows = () => true, isOpen = () => false, sizeOf = () => 1, over = () => 1, names = false, namesIcon = true }) {
   // progress stays on this phone: { cardId: { partId: 1 knew | 0 missed } }
   let saved = {}; try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') saved = s; } catch {}
@@ -61,7 +79,7 @@ export function createStudy({ root, cards, onCard, onPick, onTags, onQuizPart, o
   root.append(el.lines, el.tags, el.parts, el.coach, el.top, el.sheet, el.deck);
   const lx = el.lines.getContext('2d');
   document.fonts?.ready.then(() => { for (const t of tags) t.w = 0; if (tagsOn) onTags(true); }); // a tag's width is measured once: measure again when the real letters have arrived, and ask for one new picture
-  const quizBtn = el.top.querySelector('[data-act=quiz]');
+  const quizBtn = el.top.querySelector('[data-act=quiz]'), nameBtn = el.top.querySelector('.card-name');
   let card = null, sel = null, quiz = null, tags = [], many = false;
   let wanted = !!names, tagsOn = wanted; // wanted: what the student chose. tagsOn: what shows now (a quiz hides the names for as long as it runs)
   let still = 0; const hold = () => { still = performance.now() + 340; }; // after a tap the tags stand still until a second one can no longer come: none may slide under the finger between the two
@@ -96,17 +114,17 @@ export function createStudy({ root, cards, onCard, onPick, onTags, onQuizPart, o
   }
 
   function startQuiz(only) {
-    const s = saved[card.id] || {}, rank = p => s[p.id] === 0 ? 0 : s[p.id] === 1 ? 2 : 1; // missed ones first, then new ones
+    if (!card || quizBtn.disabled) return; const s = saved[card.id] || {}, rank = p => s[p.id] === 0 ? 0 : s[p.id] === 1 ? 2 : 1; // missed ones first, then new ones
     const order = shuffle((only || card.parts).filter(p => shows(p.id))).sort((a, b) => rank(a) - rank(b));
     if (!order.length) return close(); // (missed ones that cannot be seen any more)
     if (tagsOn) setTags(false); // hidden for the quiz only: the student's choice is not changed
-    quiz = { order, i: 0, missed: [], shown: false, only: !!only }; quizBtn.textContent = 'End quiz'; quizBtn.classList.add('quiet'); ask();
+    quiz = { order, i: 0, missed: [], shown: false }; quizBtn.textContent = 'End quiz'; quizBtn.classList.add('quiet'); ask();
   }
   function ask() {
     const q = quiz, p = q.order[q.i];
     if (!p) {
       const n = q.order.length, k = n - q.missed.length;
-      sheet(`<h2>You knew ${k} of ${n}</h2><p>${q.missed.length ? 'Look again at: ' + q.missed.map(m => esc(m.name)).join(', ') + '.' : q.only || !card.open ? 'Every part on this card. Try the next one.' : isOpen() ? 'Everything you can see in the open heart.' : 'Everything you can see from outside. Open the heart: there is more inside.'}</p>
+      sheet(`<h2>You knew ${k} of ${n}</h2><p>${q.missed.length ? 'Look again at: ' + q.missed.map(m => esc(m.name)).join(', ') + '.' : !card.open ? 'Every part on this card. Try the next one.' : isOpen() ? 'Everything you can see in the open heart.' : 'Everything you can see from outside. Open the heart: there is more inside.'}</p>
         <div class="row two">${q.missed.length ? '<button data-act="again">Redo the missed</button>' : '<button data-act="deck">Pick a card</button>'}<button class="go" data-act="close">Done</button></div>`);
       onPick(null); return;
     }
@@ -125,7 +143,7 @@ export function createStudy({ root, cards, onCard, onPick, onTags, onQuizPart, o
   }
 
   function deck(open) {
-    el.deck.hidden = !open; el.top.querySelector('.card-name').setAttribute('aria-expanded', !!open); if (!open) return;
+    el.deck.hidden = !open; nameBtn.setAttribute('aria-expanded', !!open); if (!open) return;
     // films hanging from the light rail: the new ones in a row of their own, then the ten; the small pictures of the ten are one sheet, in the order of the cards
     const film = (c, pic, isNew) => `<button class="film${c === card ? ' on' : ''}" data-card="${esc(c.id)}"${c === card ? ' aria-current="true"' : ''}><span><b>${esc(c.title)}</b><small>${score(c)} of ${c.parts.length} known</small></span>${pic}${isNew ? '<i class="new">New</i>' : ''}</button>`;
     const fresh = cards.filter(c => NEW.includes(c.id)), ten = cards.filter(c => !NEW.includes(c.id));
@@ -142,6 +160,8 @@ export function createStudy({ root, cards, onCard, onPick, onTags, onQuizPart, o
     more: page, prev: () => step(-1), next: () => step(1), show: () => { if (quiz) { quiz.shown = true; quiz.at = performance.now(); ask(); } },
     knew: () => answer(true), missed: () => answer(false), again: () => startQuiz(quiz.missed),
   };
+  // What the top bar says of a card. Its number is its place in the list the student picks from.
+  const bar = c => { const n = cards.indexOf(c) + 1; nameBtn.innerHTML = c ? `<b>${esc(c.title)}</b><small>${n}/${cards.length}</small>` : '<b>Pick a card</b>'; nameBtn.setAttribute('aria-label', c ? `${c.title}, card ${n} of ${cards.length}. Pick a card` : 'Pick a card'); };
   const step = d => { const n = card.parts.length, i = card.parts.findIndex(p => p.id === sel); for (let k = 1; k <= n; k++) { const p = card.parts[(((i + d * k) % n) + n) % n]; if (shows(p.id)) return note(p.id); } };
   root.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !root.contains(b)) return;
@@ -153,11 +173,14 @@ export function createStudy({ root, cards, onCard, onPick, onTags, onQuizPart, o
     showParts() { el.parts.hidden = false; },
     blank(on) { if (el.tags.hidden !== on) el.tags.hidden = el.lines.hidden = on; }, // no model on the screen just now: no names either
     coach(t) { if (el.coach.textContent !== (t || '')) el.coach.textContent = t || ''; el.coach.hidden = !t; },
+    // No card is on the screen: c is on its way, or (null) none is, because it did not load. The bar names it, and there is nothing to ask yet.
+    coming(c) { if (!el.sheet.hidden) close(); bar(c); quizBtn.disabled = true; },
     setCard(c) {
-      card = c; many = c.parts.length > MANY; if (NEW.includes(c.id)) markOpened(c.id); close(); still = 0; const name = el.top.querySelector('.card-name'); name.innerHTML = `<b>${esc(c.title)}</b><small>${c.number}/${cards.length}</small>`; name.setAttribute('aria-label', `${c.title}, card ${c.number} of ${cards.length}. Pick a card`);
+      card = c; many = c.parts.length > MANY; if (NEW.includes(c.id)) markOpened(c.id); close(); still = 0; bar(c); quizBtn.disabled = false;
       el.tags.replaceChildren(); tags = c.parts.map((p, i) => { const b = $(`<button class="tag" data-tag="${esc(p.id)}"><span>${many ? '' : `<i style="background:${PLATE[i % PLATE.length]}"></i>`}<b>${p.plain ? esc(short(p.name)) : fold(many ? short(p.name) : p.name)}</b>${p.plain ? `<small>${esc(p.plain)}</small>` : ''}</span></button>`); if (many) b.setAttribute('aria-label', p.plain ? `${p.name}: ${p.plain}` : p.name); el.tags.append(b); return { id: p.id, el: b, side: 0, y: null, show: false, w: 0 }; });
       setTags(tagsOn);
     },
+    get lines() { return tagsOn && many ? tags.filter(t => t.show && t.line).map(t => ({ id: t.id, line: t.line, w: t.w, y: t.y, side: t.side })) : []; }, // where they run now (for the checks)
     // covered = how many pixels at the bottom a note is using
     covered: () => el.sheet.hidden ? 0 : innerHeight - el.sheet.getBoundingClientRect().top,
     // A page that knows where the model is drawn puts a function here, and the tags keep off it: { '-1': [], '1': [] }, how far the model stays from the left and from the right edge of the screen, for every 12 px of height.
@@ -179,7 +202,7 @@ export function createStudy({ root, cards, onCard, onPick, onTags, onQuizPart, o
         if (many && t.show) t.show = a.x > 4 && a.x < W - 4 && a.y > top - 12 && a.y < bottom + 12 && (a.facing > 0.1 || t.id === sel) && (t.id === sel || Math.min(a.x, W - a.x) > 8 + 0.7 * (t.w ||= t.el.offsetWidth)); // so many parts: only those really in the picture, and not so near the edge that the name would lie on its own dot
       }
       if (many && !held) { const got = calm(tags.filter(t => t.show).map(t => ({ id: t.id, x: t.a.x, y: t.a.y, size: sizeOf(t.id), side: t.side, must: t.id === sel })), { mid, gap, most: Math.min(6, Math.floor((bottom - top) / gap)) }); for (const t of tags) { const s = got.get(t.id) || 0; t.show = !!s; if (s !== t.side) { t.side = s; t.y = null; } } }
-      for (const t of tags) { t.el.classList.toggle('show', t.show); if (!t.show) { t.y = null; t.side = 0; } }
+      for (const t of tags) { t.el.classList.toggle('show', t.show); if (!t.show) { t.y = null; t.side = 0; t.for = null; } }
       // Split them evenly: the leftmost half goes left. Points far out on one side stay there while it has room.
       // The side a tag has counts, so it needs a clear reason to change; and it is settled here and now, or a tag that has just come would hop over in the next picture.
       const shown = tags.filter(t => t.show), half = Math.ceil(shown.length / 2), room = Math.max(half, Math.floor((bottom - top) / gap));
@@ -194,12 +217,12 @@ export function createStudy({ root, cards, onCard, onPick, onTags, onQuizPart, o
       const lids = [el.coach, el.parts].filter(e => e.style.visibility !== 'hidden').map(e => e.getBoundingClientRect());
       for (const s of [-1, 1]) {
         const L = side[s].sort((a, b) => a.a.y - b.a.y), from = x => s < 0 ? x : W - x;
-        if (L.length && !held) rows(L, top, bottom, gap, [...shown.map(t => [from(t.a.x), t.a.y, 160]), ...lids.flatMap(r => [r.top, r.bottom].map(y => [from(s < 0 ? r.left : r.right), y, 500]))], model?.[s], over()); // (a person fills the screen from edge to edge as soon as you come closer: a name on her arm is better than one far from its dot)
+        if (L.length && !held) rows(L, top, bottom, gap, [...shown.map(t => [from(t.a.x), t.a.y, 160]), ...lids.flatMap(r => [r.top, r.bottom].map(y => [from(s < 0 ? r.left : r.right), y, 500]))], model?.[s], over()); if (many && L.length && !held) untie(L, s); // (a person fills the screen from edge to edge as soon as you come closer: a name on her arm is better than one far from its dot)
         for (const t of L) {
           t.y = t.y == null ? t.want : t.y + (t.want - t.y) * f; if (!held && Math.abs(t.want - t.y) > 0.5) onTheWay = true; const x = s < 0 ? 8 : W - 8 - t.w;
           t.el.style.transform = `translate(${x}px,${t.y - 22}px)`; // the button is 44 high; the tag drawn inside it is 36
-          const ex = s < 0 ? x + t.w : x, hot = t.id === sel, over = many && (ex - t.a.x) * s < 14; lx.strokeStyle = hot ? '#ff5a3c' : '#d9e8f2'; lx.lineWidth = hot ? 2.5 : 1.4; lx.beginPath();
-          if (over) lx.moveTo(Math.min(x + t.w - 8, Math.max(x + 8, t.a.x)), t.y + Math.sign(t.a.y - t.y) * 18); else { lx.moveTo(ex, t.y); lx.lineTo(ex - s * 10, t.y); } // (over: the dot is above or below the name, so the line leaves it there)
+          const ex = s < 0 ? x + t.w : x, hot = t.id === sel; lx.strokeStyle = hot ? '#ff5a3c' : '#d9e8f2'; lx.lineWidth = hot ? 2.5 : 1.4; lx.beginPath();
+          if (many) { t.line = way(t, x, t.y, s, L, o => o.y ?? o.want); t.line.slice(0, -1).forEach((p, i) => i ? lx.lineTo(...p) : lx.moveTo(...p)); } else { lx.moveTo(ex, t.y); lx.lineTo(ex - s * 10, t.y); }
           lx.lineTo(t.a.x, t.a.y); lx.stroke();
           lx.fillStyle = hot ? '#ff5a3c' : '#d9e8f2'; lx.beginPath(); lx.arc(t.a.x, t.a.y, hot ? 4.5 : 3, 0, 7); lx.fill();
         }

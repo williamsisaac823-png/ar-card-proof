@@ -30,6 +30,7 @@ const specimen = createSpecimen('./models/', { tone: () => use.tone(), quality: 
 const goal = { p: v(), q: quat(), s: 0.8 };       // where the model should be; the picture eases toward it
 let stage = null, live = false, placing = false, placed = false, onSurface = false, floor = 0, hand = null, tracker = null, trackerState = '', startedAt = 0, taught = 0, busy = false, lastDetect = 0, farSide = null;
 let held = null, notice = '', lastSeen = 0, stats = { fps: 0, hands: 0, ms: 0 };
+let robbed = 0; // the phone has taken the graphics memory: a timer runs until it gives it back
 let seenWhole = false, wanted = '', loading = null, lastGood = null, size = mode === 'both' ? 'small' : 'true'; // size: how a person stands in the room. With your hands you hold her, so there she begins small
 let viewer = null; // only on the Viewer page: it moves the picture there, instead of the easing in frame()
 
@@ -74,12 +75,14 @@ function look() {
 }
 
 async function openCard(card) {
-  const before = specimen.card, was = isPerson(lastGood?.id), dressed = isDressed(wanted = card.id), name = `the ${card.title.toLowerCase()}`, mine = loading = {}; notice = '';
-  const slow = dressed ? 0 : setTimeout(() => { notice = `Loading ${card.title}…`; }, 250), say = v => { if (loading !== mine) return; viewer?.wake(400); notice = v < 0.8 ? `Loading ${name}: ${5 * Math.round(v / 0.8 * 20)}%` : `Getting ${name} ready…`; }; // (only the newest load may say something)
-  const failed = () => { notice = 'That model did not load. Check your signal and pick the card again.'; setTimeout(() => { if (loading === mine) notice = ''; }, 6000); };
+  if (loading?.on === card) return; // it is on its way already: chosen once more it goes on where it is, not back to 0 %
+  const before = specimen.card, was = isPerson(lastGood?.id), dressed = isDressed(wanted = card.id), name = `the ${card.title.toLowerCase()}`, mine = loading = { on: card }; notice = '';
+  const bare = () => { if (!specimen.card) study.coming(card); }; bare(); // nothing on the screen (the first card, or the one before has made room): the bar names the one that is coming
+  const slow = dressed ? 0 : setTimeout(() => { notice = `Loading ${card.title}…`; }, 250), say = v => { if (loading !== mine) return; viewer?.wake(400); notice = v < 0.8 ? `Loading ${name}: ${5 * Math.round(v / 0.8 * 20)}%` : `Getting ${name} ready…`; if (v >= 0.8) bare(); }; // (only the newest load may say something)
+  const failed = () => { notice = 'That model did not load. Check your signal and pick the card again.'; if (!specimen.card) study.coming(null); setTimeout(() => { if (loading === mine && specimen.card) notice = ''; }, 6000); }; // (with nothing on the screen the words stay)
   try { if (dressed && before !== card) say(0); if (!await specimen.load(card, { progress: say })) return; notice = ''; study.setCard(card); farSide = null; lastGood = card; openWord(); } // the names change only when the model has
-  catch (e) { console.error(e); if (!specimen.card && lastGood && lastGood !== card) await openCard(lastGood); /* the card before had already made room: it comes back */ loading = mine; failed(); return; }
-  finally { clearTimeout(slow); }
+  catch (e) { console.error(e); if (!specimen.card && lastGood && lastGood !== card) await openCard(lastGood); /* the card before had already made room: it comes back */ if (loading?.on && loading !== mine) return; /* (another one was picked meanwhile) */ loading = mine; failed(); return; }
+  finally { clearTimeout(slow); mine.on = null; }
   if (viewer) { viewer.cardChanged(); const u = new URL(location.href); u.searchParams.set('card', card.id); history.replaceState(null, '', u); } // a reload comes back to this card
   else if (stage?.kind === 'room') await inRoom(was); else home();
 }
@@ -253,6 +256,7 @@ function advice(m, now) {
 
 // The Viewer's picture. The fingers move a lens (viewer.js); nothing here eases. A picture is drawn only when something changed.
 function viewFrame(dt, now) {
+  if (robbed) { study.blank(true); study.coach(notice); return false; }
   const cam = stage.camera; viewer.step(dt, now); specimen.update(dt); study.blank(!specimen.card); study.coach(notice || viewer.advice(now));
   if (!viewer.awake(now)) return false;
   cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
@@ -262,7 +266,7 @@ function viewFrame(dt, now) {
 function frame(dt, now) {
   if (!stage?.camera) return; stats.fps += ((dt ? 1 / dt : 0) - stats.fps) * 0.05;
   if (viewer) return viewFrame(dt, now);
-  study.blank(!specimen.card); if (live && !specimen.card) { study.coach(notice); study.el.parts.style.visibility = 'hidden'; } // one card has made room, the next is being unpacked: only the line of help has something to say
+  study.blank(!specimen.card || !!robbed); if (live && !specimen.card) { study.coach(notice); study.el.parts.style.visibility = 'hidden'; } // one card has made room, the next is being unpacked: only the line of help has something to say
   const cam = stage.camera, r = specimen.root; cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
   if (!live) goal.q.premultiply(Q.setFromAxisAngle(UP, dt * 0.35));
   if (live && placing) { aimAtSurface(); placeBtn.disabled = stage.tracking !== 'NORMAL' && now - startedAt < 6000; }
@@ -287,12 +291,16 @@ const dbg = q.has('debug') ? ui.appendChild(Object.assign(document.createElement
 // ---------- starting ----------
 const freshCanvas = () => { const old = document.getElementById('view'), c = document.createElement('canvas'); c.id = 'view'; old.replaceWith(c); if (viewer) viewer.wire(c); else wireTouch(c); return c; };
 function moveIn(s) { stage = s; s.scene.add(specimen.root); specimen.stand(s); if (s.kind === 'room') s.scene.add(shadow); }
-function moveOut() { if (!stage) return; specimen.stand(null); stage.stop(); stage = null; }
+function moveOut() { if (!stage) return; clearTimeout(robbed); robbed = 0; specimen.stand(null); stage.stop(); stage = null; }
 async function enterRoom(metres) {
   moveOut(); backdrop.hidden = true; held = null; placed = false; startedAt = performance.now(); moveIn(await roomStage({ canvas: freshCanvas(), onFrame: frame, onStatus: () => {}, quality: use.quality(), metres }));
+  stage.onLost = () => { notice = 'The phone took back its graphics memory. Reload the page to go on.'; };
   choosing(true); placeBtn.hidden = false; moveBtn.hidden = true;
 }
-async function desk(withCamera) { moveOut(); moveIn(await flatStage({ canvas: freshCanvas(), backdrop, withCamera, onFrame: frame, lens: !!viewer, quality: use.quality() })); stage.onRestore = () => { specimen.relight(); viewer?.wake(3000); }; if (!viewer) home(); }
+// The phone takes the graphics memory when it is short of it, and nearly always gives it back within a moment.
+function memoryGone() { notice = 'The phone took back its graphics memory. Drawing again…'; clearTimeout(robbed); robbed = setTimeout(() => { notice = 'The phone is short of graphics memory. Close other tabs, then reload the page.'; }, 8000); }
+function memoryBack() { if (robbed) notice = ''; clearTimeout(robbed); robbed = 0; specimen.relight(); viewer?.wake(3000); }
+async function desk(withCamera) { moveOut(); moveIn(await flatStage({ canvas: freshCanvas(), backdrop, withCamera, onFrame: frame, lens: !!viewer, quality: use.quality() })); stage.onRestore = memoryBack; stage.onLost = memoryGone; if (!viewer) home(); }
 
 // The first screen of a camera page. The top bar stays above it, with the one back button. The Viewer has none: there is nothing to ask for.
 // "Look at it without the camera" is the Viewer again, so it only appears, with the reason, when the camera has failed.

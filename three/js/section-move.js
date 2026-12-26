@@ -18,6 +18,7 @@ const inBox = (points, o, s) => { const out = []; for (let i = 0; i < points.len
 
 // page, what the page lends: S, still (reduced motion), entry(id), fetch(entry, { signal, progress }) -> scan, use(scan, ready), adopt(scan): the page takes the new scan over in the same place, draw(): one full picture now,
 //   busy(on): says that it works, for the room, where nothing else does, fit(), margin(), painted(), wake(ms), mark(): where we are has changed, arrived(id), failed(entry, error, again)
+// go(id, then): then is what the student wants to see there. It runs on arrival, also when it took a second try
 export function createMove(page) {
   const { S, still } = page; let going = null, fly = null, late = [], veil = null;
   const setView = (at, k) => { S.mid = at; S.pan.x = S.pan.y = S.shown.x = S.shown.y = 0; S.shown.k = k; S.cutter.scale.set(k / S.cutter.scale.device * 100); };
@@ -30,7 +31,7 @@ export function createMove(page) {
   }
   function flyTo(e, pause = 0) { // -> true when the view is there, false when another flight took over
     fly?.done(false); const { at, k } = rest(e), from = settle(), far = at.distanceTo(from), W = Math.min(S.free.x1 - S.free.x0, S.free.y1 - S.free.y0), way = flight({ x: 0, y: 0, w: W / S.shown.k }, { x: far, y: 0, w: W / k }); if (going) going.k = k;
-    if (still.matches || way.long < 0.02) { setView(at, k); page.wake(300); return Promise.resolve(true); }
+    if (still.matches || way.long < 0.02) { setView(at, k); page.mark(); page.wake(300); return Promise.resolve(true); }
     return new Promise(r => { fly = { t0: performance.now() + pause, ms: Math.min(1250, Math.max(500, way.long * 460)), way, from, at, k, W, far, done(ok) { fly = null; r(ok); } }; page.wake(300); });
   }
 
@@ -43,9 +44,9 @@ export function createMove(page) {
   }
   const alone = on => { if (S.vol.real && isArea(S.scan) && S.vol.crop() !== on) { S.vol.crop(on); return true; } return false; }; // the area alone, or the whole person around it
 
-  async function go(id) {
-    const e = page.entry(id); if (!e || !S.scan || id === (going?.id || S.scan.id)) return; if (S.room) return inRoom(e); if (going?.hold) { going.next = id; return; } // the one long step is running: afterwards
-    going?.stop.abort(); const mine = going = { id, stop: new AbortController(), hold: false, share: 0, t0: performance.now(), k: 0 }, check = () => { if (going !== mine || !S.scan) throw stopped(); }; page.mark();
+  async function go(id, then) {
+    const e = page.entry(id); if (!e || !S.scan) return; if (id === (going?.id || S.scan.id)) { if (then) { if (going) going.then = then; else then(); } return; } if (S.room) return inRoom(e, then); if (going?.hold) { going.next = [id, then]; return; } // the one long step is running: afterwards
+    going?.stop.abort(); const mine = going = { id, then, stop: new AbortController(), hold: false, share: 0, t0: performance.now(), k: 0 }, check = () => { if (going !== mine || !S.scan) throw stopped(); }; page.mark();
     try {
       while (S.swap) { await wait(60); check(); }
       const back = id === S.scan.id, area = isArea(S.scan), cut = S.cutter.on && S.cutter.through(), now = back || !area || S.vol.real && (!cut || isArea(e)); // now: may the view go at once, on the scan that is there?
@@ -59,20 +60,20 @@ export function createMove(page) {
         if (there) { S.mid = null; if (!kept) page.fit(); } else if (isArea(scan)) { S.mid = null; page.fit(); S.shown.k *= 0.9; } // (an older look: the new area comes up a little closer)
         page.draw(); uncover(); if (!there && !isArea(scan)) { await wait(still.matches ? 0 : 160); check(); await flyTo(scan); check(); }
       }
-      S.mid = null; if (id === S.scan.id && (back || !isArea(S.scan) && !there)) page.fit(); const next = mine.next; end(); page.arrived(id); if (next) go(next);
+      S.mid = null; if (id === S.scan.id && (back || !isArea(S.scan) && !there)) page.fit(); const next = mine.next; end(); page.arrived(id); if (next) go(...next); else mine.then?.();
     } catch (x) {
       if (going !== mine || !S.scan) return; // called off by another move, or the body is closed
       if (x?.name !== 'AbortError') console.warn('area', x); mine.hold = false; mine.t0 = -1e9; if (S.vol.scan !== S.scan) S.vol.set(S.scan); S.closed = false; page.adopt(S.scan); lift(); mine.id = S.scan.id; page.mark(); await flyTo(S.scan); if (going !== mine || !S.scan) return;
-      alone(true); S.mid = null; page.fit(); end(); page.failed(e, x, () => go(id));
+      alone(true); S.mid = null; page.fit(); end(); page.failed(e, x, () => go(id, mine.then));
     }
   }
-  async function inRoom(e) {
-    if (going?.hold) return; const id = e.id, back = id === S.scan.id; going?.stop.abort(); if (back) { end(); return; } const mine = going = { id, stop: new AbortController(), hold: false, share: 0, t0: performance.now(), k: 0 }, room = S.room, check = () => { if (going !== mine || S.room !== room) throw stopped(); }; page.mark();
+  async function inRoom(e, then) {
+    if (going?.hold) return; const id = e.id, back = id === S.scan.id; going?.stop.abort(); if (back) { end(); return; } const mine = going = { id, then, stop: new AbortController(), hold: false, share: 0, t0: performance.now(), k: 0 }, room = S.room, check = () => { if (going !== mine || S.room !== room) throw stopped(); }; page.mark();
     try {
       while (S.swap) { await wait(60); check(); } const scan = await page.fetch(e, { signal: mine.stop.signal, progress(v) { mine.share = v; page.mark(); } }); check();
-      await page.use(scan, async () => { check(); page.busy(true); mine.hold = true; await page.painted(); }); check(); page.adopt(scan); room.changed(); end(); page.arrived(id);
+      await page.use(scan, async () => { check(); page.busy(true); mine.hold = true; await page.painted(); }); check(); page.adopt(scan); room.changed(); end(); page.arrived(id); mine.then?.();
     } catch (x) {
-      if (going !== mine || S.room !== room) return; if (x?.name !== 'AbortError') console.warn('area', x); if (S.vol.scan !== S.scan) { S.vol.set(S.scan); page.adopt(S.scan); } end(); page.failed(e, x, () => go(id)); return;
+      if (going !== mine || S.room !== room) return; if (x?.name !== 'AbortError') console.warn('area', x); if (S.vol.scan !== S.scan) { S.vol.set(S.scan); page.adopt(S.scan); } end(); page.failed(e, x, () => go(id, mine.then)); return;
     } finally { page.busy(false); }
   }
   function end() { going = null; S.closed = false; page.mark(); const l = late; late = []; for (const f of l) f(); page.wake(300); }

@@ -31,7 +31,8 @@ export async function flatStage({ canvas, backdrop, withCamera, onFrame, lens = 
   const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 60);
   const bg = backdrop.getContext('2d');
   const stage = { kind: 'flat', scene, camera, renderer, canvas, video: cam?.video || null, mirrored: !!cam, room: !!cam, covered: 0, lens };
-  // A phone may take the graphics memory away and give it back. The reflections live only there, so they are made again.
+  // A phone may take the graphics memory away: the picture is gone, and the page says so (onLost). When it gives it back, the picture comes again. The reflections live only there, so they are made again.
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!gone) stage.onLost?.(); });
   canvas.addEventListener('webglcontextrestored', () => { if (gone) return; look.dispose(); look = applyLook(renderer, scene, { room: !!cam }); stage.onRestore?.(); });
   let shift = 0; // and shrinks to fit what is left
   const fit = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.set(0, 0, 3.2); camera.updateProjectionMatrix(); const r = Math.min(devicePixelRatio, 1.5); backdrop.width = w * r; backdrop.height = h * r; };
@@ -113,6 +114,7 @@ export async function roomStage({ canvas, onFrame, onStatus, quality = 1, metres
   };
   stage.pause = () => { if (!XR8.isPaused?.()) XR8.pause(); }; stage.resume = async () => { if (XR8.isPaused?.()) XR8.resume(); await stage.video?.play?.(); };
   stage.recenter = () => XR8.XrController.recenter();
-  stage.stop = () => { removeEventListener('resize', fit); look?.dispose(); XR8.stop(); XR8.clearCameraPipelineModules(); };
+  let gone = false; canvas.addEventListener('webglcontextlost', () => { if (!gone) stage.onLost?.(); }); // (here the engine draws the camera picture as well: it does not come back by itself)
+  stage.stop = () => { gone = true; removeEventListener('resize', fit); look?.dispose(); XR8.stop(); XR8.clearCameraPipelineModules(); };
   return stage;
 }

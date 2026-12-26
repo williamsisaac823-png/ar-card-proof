@@ -56,7 +56,7 @@ void main(){
   if (cap > .5) { float g = noise(vRest * 1.3); col = mix(col * (.55 + .5 * g), col * vec3(.82, .55, .4), K.y); rough = .4; h = g * .02; }
   // the bumps turn the surface a little (Mikkelsen's way, from the change across the screen)
   if (uFine > .5) { vec3 dx = dFdx(vWorld), dy = dFdy(vWorld), r1 = cross(dy, n), r2 = cross(n, dx); float det = dot(dx, r1); vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2); vec3 b = abs(det) * n - g * 1.6; float l = length(b); if (l > 1e-12) n = mix(n, b / l, .85); n = normalize(n); }
-  rough = clamp(rough, .14, .9); float nl = dot(n, KEY), sh = lit(n), nv = max(dot(n, v), 0.), fr = pow(1. - nv, 5.), soft = K.z; ao = mix(1., ao, .95); float ao2 = ao * ao * .55 + ao * .45;
+  rough = clamp(rough, .14, .9); float nl = dot(n, KEY), sh = lit(n), nv = clamp(dot(n, v), 0., 1.), fr = pow(1. - nv, 5.), soft = K.z; ao = mix(1., ao, .95); float ao2 = ao * ao * .55 + ao * .45;
   vec3 wrap = mix(vec3(max(nl, 0.)), max((vec3(nl) + vec3(.55, .28, .18)) / vec3(1.55, 1.28, 1.18), 0.), max(soft, K.y * .25 + K.x * .15)); vec3 shc = mix(vec3(sh), pow(vec3(sh), vec3(.45, .85, 1.)), soft * .8);
   vec3 key = vec3(1.95, 1.86, 1.70) * wrap * shc, sky = mix(vec3(.10, .13, .19), vec3(.48, .53, .60), n.y * .5 + .5) + vec3(.30) * max(n.z, 0.);
   vec3 c = col * (key + sky * ao2 + vec3(.30, .50, .85) * max(dot(n, RIM), 0.) * 1.5 * ao + vec3(.20, .30, .55) * max(dot(n, RIM2), 0.) * ao);

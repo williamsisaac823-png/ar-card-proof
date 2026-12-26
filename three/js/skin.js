@@ -621,12 +621,13 @@ export function dressPerson(root, { tone = 'medium', quality = 1, who = null, ba
   const me = stand(root, uniforms, all.filter(o => o.castShadow), floor, quality);
 
   // ---------- skin tone ----------
-  const own = new Map(); for (const o of kinds.skin) own.set(o, o.material.map); let turnNo = 0, fetched = [], ready = Promise.resolve();
+  const own = new Map(); for (const o of kinds.skin) own.set(o, o.material.map); let turnNo = 0, fetched = [], ready = Promise.resolve(); const parts = kinds.skin.some(o => /head/.test(o.material.name)) ? ['body', 'head'] : ['body'], plain = () => { for (const [o, m] of own) o.material.map = m; fetched.forEach(x => x.dispose()); fetched = []; me.version++; };
   const height = me.local.getSize(V3()).y, name = who || root.userData.who || (height > 1.705 ? 'man' : 'woman');
   function setTone(t) {
-    const mine = ++turnNo, dark = t === 'dark'; uniforms.uToneMul.value.set(1, 1, 1); uniforms.uHairMul.value.set(...(dark ? [0.24, 0.27, 0.34] : [0.82, 0.75, 0.68])); uniforms.uDarkEye.value = dark ? 1 : 0; uniforms.uSkin.value.y = dark ? 0.95 : 1.15; if (t === 'medium' || !TONE[t]) { for (const [o, m] of own) o.material.map = m; fetched.forEach(x => x.dispose()); fetched = []; me.version++; return ready = Promise.resolve(); }
+    const mine = ++turnNo, dark = t === 'dark'; uniforms.uToneMul.value.set(1, 1, 1); uniforms.uHairMul.value.set(...(dark ? [0.24, 0.27, 0.34] : [0.82, 0.75, 0.68])); uniforms.uDarkEye.value = dark ? 1 : 0; uniforms.uSkin.value.y = dark ? 0.95 : 1.15; if (t === 'medium' || !TONE[t]) { plain(); return ready = Promise.resolve(); }
     uniforms.uToneMul.value.set(...TONE[t]); const get = part => new THREE.TextureLoader().loadAsync(`${base}${name}-${t}-${part}.webp`).then(x => { const m = [...own.values()][0]; x.colorSpace = THREE.SRGBColorSpace; x.flipY = false; x.wrapS = m?.wrapS ?? x.wrapS; x.wrapT = m?.wrapT ?? x.wrapT; x.anisotropy = 4; return x; });
-    return ready = Promise.all([get('body'), get('head').catch(() => null)]).then(([b, h]) => { if (mine !== turnNo) { b.dispose(); h?.dispose(); return; } for (const o of kinds.skin) o.material.map = /head/.test(o.material.name) && h ? h : b; fetched.forEach(x => x.dispose()); fetched = [b, h].filter(Boolean); uniforms.uToneMul.value.set(1, 1, 1); me.version++; }).catch(() => {}); // no pictures for this tone: the simple stand-in above stays
+    return ready = Promise.allSettled(parts.map(get)).then(all => { const got = all.map(x => x.value); if (mine !== turnNo || got.includes(undefined)) { got.forEach(x => x?.dispose()); if (mine === turnNo) plain(); return; } // one picture of a tone alone is of no use: a head must not wear the picture of the body. Then the simple stand-in above stays, over the model's own pictures
+      const [b, h] = got; for (const o of kinds.skin) o.material.map = /head/.test(o.material.name) ? h : b; fetched.forEach(x => x.dispose()); fetched = got; uniforms.uToneMul.value.set(1, 1, 1); me.version++; });
   }
   setTone(tone);
 

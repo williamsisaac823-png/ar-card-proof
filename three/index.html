@@ -46,7 +46,7 @@
   </section>
 </nav>
 <div class="foot">
-<p class="build"><a href="all.html">What each one does</a><span>Build 13 &middot; 26 December 2026</span></p>
+<p class="build"><a href="all.html">What each one does</a><span>Build 13.1 &middot; 26 December 2026</span></p>
 <details id="credits"><summary>Credits and privacy</summary>
 <p>Camera pictures and scans you open are read on your phone and never sent anywhere. Quiz results stay on your phone.</p>
 <ul>
@@ -60,7 +60,8 @@
 <li>Live hand: bones, muscles, tendons, ligaments, nerves, vessels and nails are made from <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), cut to one hand and forearm, simplified and given joints; two of the three palmar interossei are fitted copies of the third. The skin and the fat are shaped from BodyParts3D, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), and bent to fit; the fat is that skin set inward, not a scan. The model files (<a href="hand/hand.json">hand.json</a> and the .bin files it names) are shared under CC BY-SA 4.0. The joint angles are a rough guide, not for diagnosis.</li>
 <li>Notes: written for this tool; facts checked against <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a>, those of the heart, the man and the woman against other open sources. Read more in that book: <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy">the heart</a>, and <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology">the words for the parts of the body</a>. If your teacher's handout says something different, go with the handout.</li>
 <li>Room tracking: XR Engine by Niantic Spatial, Inc. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. Used under the <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, including its disclaimer of warranties.</li>
-<li>Hand and face tracking: MediaPipe (Apache 2.0). 3D drawing: three.js (MIT).</li>
+<li>Tracking of hands, face and body: MediaPipe (Apache 2.0). 3D drawing: three.js (MIT). The models are unpacked by the decoder of meshoptimizer (MIT), which comes with three.js.</li>
+<li>Typefaces: Atkinson Hyperlegible and Bricolage Grotesque, from Google Fonts.</li>
 </ul></details>
 </div>
 </main>
@@ -78,7 +79,7 @@ Object.assign(PATHS, {
   hold: 'M12 2.8l3.8 2.1v4.2L12 11.2 8.2 9.1V4.9zM8.2 4.9L12 7l3.8-2.1M12 7v4.2M3.5 15.2h3L9 13.9h4.3a1.6 1.6 0 010 3.2h-2.8M14.5 16.5l3.9-2.3a1.5 1.5 0 011.7 2.5l-5.6 3.7H8l-1.5-.8h-3',
 });
 for (const n of document.querySelectorAll('[data-i]')) n.insertAdjacentHTML('afterbegin', icon(n.dataset.i));
-document.querySelector('[data-gear]').outerHTML = gearButton(); page({});
+document.querySelector('[data-gear]').outerHTML = gearButton(); page({ tone: { set() {} } }); // the skin tone too: all.html sends people to Settings for it, and this is the first one they find
 // looked at again when Safari brings the home back as it was left
 const news = () => { for (const a of document.querySelectorAll('[data-new]')) { a.querySelector('.new')?.remove(); if (isNew(a.href, a.dataset.new)) a.insertAdjacentHTML('beforeend', '<i class="new">New</i>'); } };
 news(); addEventListener('pageshow', news);

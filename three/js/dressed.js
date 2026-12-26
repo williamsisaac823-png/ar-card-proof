@@ -73,6 +73,13 @@ export function dress(scene, { id, entry = {}, tone = 'medium', quality = 1, gro
   const inUse = () => { const s = new Set(); scene.traverse(o => { if (o.isMesh) pictures(o.material).forEach(t => s.add(t)); }); return s; };
   const visible = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
 
+  // The pictures of a tone are two, one of the body and one of the head. If only one comes, skin.js puts the pictures of the file back. That counts as not loaded, and so does one picture on both: the pictures of the file come back at once, the tone is asked for once more, and if that is no better the tone before stays.
+  const skins = [...plain.keys()].filter(m => /^skin/.test(m.material.name)), face = skins.find(m => /head/.test(m.material.name)), body = skins.find(m => !/head/.test(m.material.name)), two = !!face && !!body && face.material.map !== body.material.map; let kept = 'medium', turnNo = 0;
+  const wholeTone = async (t, mine, again) => {
+    await p.ready; if (dead || mine !== turnNo) return; if (!two || face.material.map !== body.material.map && (t === 'medium' || !file.pics.has(face.material.map))) { kept = t; return; } p.tone('medium');
+    if (again) { p.tone(t); return wholeTone(t, mine, false); } const before = kept; kept = 'medium'; if (before !== 'medium') { p.tone(before); return wholeTone(before, mine, false); }
+  };
+
   const d = {
     root, entry, parts, size: entry.size ? new THREE.Vector3(...entry.size) : size, atlas: entry.atlas ? new THREE.Vector3(...entry.atlas) : null, ready: null,
     partOf(o) { for (; o && o !== root; o = o.parent) { if (o.userData.extra) return null; if (owner.has(o)) return owner.get(o); } return null; },
@@ -83,7 +90,7 @@ export function dress(scene, { id, entry = {}, tone = 'medium', quality = 1, gro
       for (const [part, { anchor } = {}] of Object.entries(entry.parts || {})) if (anchor && parts.has(part) && a.fromArray(anchor).distanceTo(at) < near) { near = a.distanceTo(at); best = part; } return best ? { part: best, point: first.point, mesh: parts.get(best)[0] } : found || null;
     },
     // Pictures of another tone that are not on show give back their place on the graphics chip (their files stay in memory).
-    tone(t) { if (!p.tone || dead) return Promise.resolve(); p.tone(t); return d.ready = p.ready.then(() => { if (dead) return; const now = inUse(); for (const x of file.pics) if (!now.has(x)) x.dispose(); }); },
+    tone(t) { if (!p.tone || dead) return Promise.resolve(); p.tone(t); return d.ready = wholeTone(t, ++turnNo, true).then(() => { if (dead) return; const now = inUse(); for (const x of file.pics) if (!now.has(x)) x.dispose(); }); },
     quality(q) { p.quality(q); },
     mark(part, colour = GLOW, amount = 1) {
       if (part == null) { for (const x of [...marked]) d.mark(x, colour, 0); return; } const list = parts.get(part); if (!list || dead) return; if (amount > 0) marked.add(part); else marked.delete(part);
@@ -102,7 +109,7 @@ export function dress(scene, { id, entry = {}, tone = 'medium', quality = 1, gro
       p.dispose(); root.removeFromParent(); root.clear(); file.free(); tiles.forEach(t => t.dispose()); renderer = null; parts.clear(); owner.clear(); plain.clear(); marked.clear(); lids.length = 0;
     },
   };
-  d.ready = p.ready || Promise.resolve(); return d;
+  d.ready = p.tone ? wholeTone(tone, turnNo, true) : Promise.resolve(); return d;
 }
 
 export function studio(renderer, scene, { room = false, strength = 1 } = {}) {

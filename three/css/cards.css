@@ -35,9 +35,9 @@
 .whole .say{padding-block:11px;margin:-8px 0 -6px}                         /* 44 high for a finger, a line high for the eye */
 .sheet.whole dl{display:block;margin:0 0 2px;line-height:1.28}.whole dt,.whole dd{display:inline}.whole dt{margin-right:7px}.whole dd::after{content:"";display:block;height:6px}
 .read{color:var(--soft);position:relative;z-index:1}.read::after{content:"";position:absolute;inset:-11px -8px}   /* the same */
-.whole .row.two{padding:6px 0 12px}
+.whole .row.two{padding:6px 0 12px}.whole dl+.row.two{margin-top:8px;padding-top:0} /* a finger on the lower edge of the link means the link: only the buttons themselves lie above it */
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.row.two{position:sticky;bottom:0;padding:8px 0 14px;background:var(--film)}
+.row.two{position:sticky;bottom:0;z-index:2;padding:8px 0 14px;background:var(--film)} /* above the link that scrolls under it (.read) */
 .row.two::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:16px;background:linear-gradient(transparent,var(--film));pointer-events:none} /* words that run on under the buttons fade out */
 .row.two>*{flex:1;min-width:0;padding:0 8px;border-radius:var(--r);background:var(--key);color:var(--bone);font-weight:700}
 .row.two .go{background:var(--blue);color:#fff}
@@ -99,3 +99,6 @@ html.viewer .sheet,html.viewer .deck,html.viewer .sheet *,html.viewer .deck *{to
 .bar [aria-expanded=true],.bar .parts[aria-pressed=true]{background:var(--bone);color:var(--ink)}
 @media (max-width:359px){.bar button,.views button{padding:0 9px;min-width:44px}.bar [data-v=in],.bar [data-v=out]{width:44px}}
 @media (max-width:379px){.top .card-name small{display:none}.grid .film .pic{width:44px}.grid.three .pic.own{width:72px}.bar button,.views button{padding:0 10px}.bar .parts{padding:0 11px}}
+/* Safari with its words at 125 or 150 %: the page is 322 or 268 wide, and the five buttons still stand in one row */
+@media (max-width:330px){.bar,.views{gap:3px;padding:4px}.bar button,.views button,.bar .parts{padding:0 6px}}
+@media (max-width:299px){.top{gap:4px;padding-left:6px;padding-right:6px}.top .card-name{padding:0 6px 0 8px}.top .card-name b{font-size:15px}.top .go{padding:0 9px}.bar,.views{gap:2px;padding:3px}.bar button,.views button,.bar .parts{padding:0 3px;font-size:14px}}

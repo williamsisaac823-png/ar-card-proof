@@ -41,7 +41,7 @@ export function createViewer({ ui, study, openBtn, specimen, stage, hitAt, point
     const fit = specimen.fit; view.w = W; view.h = H; view.F = fit.lens * H / 2 / Math.tan(18 * RAD); view.max = fit.max; // (a card with a longer lens is magnified by it from the start, and zoom counts from there)
     view.s = Math.min(fit.w * wide / specimen.width(), fit.h * tall / specimen.height(), 1.3 * fit.lens) / fit.lens;
     const sh = study.el.sheet.hidden ? null : study.el.sheet.getBoundingClientRect(), beside = !!sh && sh.left > W * 0.35; // on a wide screen the note sits beside the model, not under it
-    low = H - (openBtn.hidden ? bar : openBtn).getBoundingClientRect().top; // (the button that opens the heart stands above the bar)
+    low = H - (specimen.person && !views.hidden ? views : openBtn.hidden ? bar : openBtn).getBoundingClientRect().top; // (the button that opens the heart stands above the bar. A person reaches down to it: while the row of sides is there she stands above that, or it would lie on her feet)
     view.x0 = 0; view.x1 = beside ? sh.left - 8 : W; view.y0 = study.el.top.getBoundingClientRect().bottom + 6;
     view.y1 = Math.max(view.y0 + 120, Math.min(H - low, sh && !beside ? sh.top : H));
     const is = [W, H, view.x1, view.y0, view.y1].join(); if (is !== freeWas) { freeWas = is; tidyAt = performance.now() + 380; } // a note opened or closed, or the phone was turned

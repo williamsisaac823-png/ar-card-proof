@@ -40,7 +40,7 @@ body.starting #tags,body.starting #leads,body.starting .dock,body.starting .slot
   #ui>.slot{left:calc(env(safe-area-inset-left) + 10px);right:auto;margin:0;width:218px;text-align:left}.slot p{text-wrap:wrap}.slot .big{font-size:18px}.slot.full{max-height:calc(100dvh - 150px);overflow:auto}
   #ui>.dock{left:calc(env(safe-area-inset-left) + 0px);right:auto;margin:0;width:238px}.dock .row{flex-wrap:wrap}.dock .row #small{height:64px}
   .tools{position:fixed;right:calc(env(safe-area-inset-right) + 10px);top:58px;bottom:8px;flex-direction:column;width:70px}.tools button{height:auto;min-height:44px;justify-content:center;gap:3px}.tools .i{width:21px;height:21px}
-  #ui>.lists{left:calc(env(safe-area-inset-left) + 10px);right:auto;margin:0;bottom:8px;top:8px;width:360px;overflow:auto;padding:8px 12px}.lists button{min-height:44px}
+  #ui>.lists{left:calc(env(safe-area-inset-left) + 10px);right:auto;margin:0;bottom:8px;top:calc(env(safe-area-inset-top) + 58px);width:360px;overflow:auto;padding:8px 12px}.lists button{min-height:44px}
   .bends div{grid-template-columns:1fr 74px}.bends i{display:none}.bends p{display:none}.shows .all{display:none}.quizzing .opts{position:fixed;right:calc(env(safe-area-inset-right) + 10px);bottom:8px;width:216px}.quizzing #ui>.slot.full{max-height:calc(100dvh - 64px)}
   .start{padding-top:58px}.start h1{font-size:28px}
 }

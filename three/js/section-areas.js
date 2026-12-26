@@ -8,10 +8,20 @@ export const areaOf = s => !s?.person ? null : s.id === s.person ? 'whole' : s.i
 export function areasOf(list, scan) {
   if (!scan?.person) return []; const all = (list || []).filter(s => s.person === scan.person).map(s => ({ id: s.id, area: areaOf(s) })).filter(a => AREAS.includes(a.area)).sort((a, b) => AREAS.indexOf(a.area) - AREAS.indexOf(b.area)); return all.length > 1 ? all : [];
 }
+// Find looks for a part in the whole person, wherever the student is: what is not in the scan on show, with the place that shows it. Parts of the whole body are looked at there; the small ones that only a closer scan has, in the area
+// where they lie furthest from the edge of the picture (the gallbladder: belly, although the chest has a piece of it too). -> [{ id, area, labels }], the whole body first, no part twice
+export function elsewhere(list, scan) {
+  const here = new Set((scan?.labels || []).map(l => l.id)), best = new Map(), of = areasOf(list, scan).filter(a => a.id !== scan.id).map(a => ({ ...a, s: list.find(s => s.id === a.id) })), room = (s, at) => Math.min(...at.map((v, i) => { const long = s.dims[i] * s.voxel, d = v - s.origin[i]; return Math.min(d, long - d); }));
+  for (const { id, area, s } of of) for (const l of s.labels || []) { if (here.has(l.id)) continue; const r = area === 'whole' ? Infinity : room(s, l.at), was = best.get(l.id); if (!was || r > was.r) best.set(l.id, { id, r }); }
+  return of.map(({ id, area, s }) => ({ id, area, labels: (s.labels || []).filter(l => best.get(l.id)?.id === id) })).filter(a => a.labels.length);
+}
 // The name of a body: the man, the woman and the heart are named in the student's language, with the area behind it. Every other title is shown as it stands in the list. t: the word table
 export function titleOf(s, t) { const b = bodyOf(s), a = areaOf(s); return !b ? s.title : t('b_' + b) + (!a || a === 'whole' ? '' : ` · ${AREAS.includes(a) ? t('a_' + a) : s.title}`); }
-// The three bodies then say their name and their line in the language of the page, everywhere, also after a change of language: the lines of the list and the open scan answer title and about anew each time.
-export function speak(s, t) { const b = bodyOf(s); if (!b) return s; s.plain ||= { title: s.title, about: s.about }; const get = (k, f) => Object.defineProperty(s, k, { get: f, enumerable: true, configurable: true }); get('title', () => titleOf({ id: s.id, person: s.person, title: s.plain.title }, t)); get('about', () => t(isArea(s) ? 'ab_area' : 'ab_' + b)); return s; }
+// Every built-in body then says its name and its line in the language of the page, everywhere, also after a change of language: the lines of the list and the open scan answer title and about anew each time.
+const STUDY = ['head', 'chest', 'belly', 'knee', 'hand', 'body']; // the older models: a name and a line of their own, the simple names are those of the areas
+export function speak(s, t) {
+  const b = bodyOf(s), m = !b && s.kind === 'model' && !s.own && STUDY.includes(s.id) ? s.id : null; if (!b && !m) return s; s.plain ||= { title: s.title, about: s.about }; const get = (k, f) => Object.defineProperty(s, k, { get: f, enumerable: true, configurable: true }); get('title', () => m ? t((['belly', 'body'].includes(m) ? 'm_' : 'a_') + m) : titleOf({ id: s.id, person: s.person, title: s.plain.title }, t)); get('about', () => t(m ? 'ab_m_' + m : isArea(s) ? 'ab_area' : 'ab_' + b)); return s;
+}
 // The place of a body in the strip of small pictures for the list (img/section-new.webp, made by tools/section/section-page.mjs --previews=new).
 export const TILES = ['man', 'woman', 'heart'];
 // The parts that go when the heart is shown without its blood: their numbers, or [] when the scan has none.

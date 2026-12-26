@@ -13,9 +13,24 @@ import { createFlesh } from './flesh.js';
 import { loadDressed, studio } from './dressed.js';
 import { bodyOf, isArea, slicePlane, piecesOf, partOfPiece } from './section-figure.js';
 import { labelAt } from './section-regions.js';
+import { apart } from './section-legs.js';
+import { quickPick } from './pick.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), FIRST = V(-0.45, 0.7, 0.75).normalize(); // where the page's own light stands before anyone moves it: the studio as it is
 const SKIN = { light: '#d8a78c', medium: '#b98668', dark: '#7d5642' }; // the thin line of skin at the edge of a cut, one for each skin tone
+const isCloth = m => /clothes/.test(m.name + m.parent.name);
+// The thighs of a person keep clear of the middle, so that a sideways cut there shows no piece of one (section-legs.js, in the scan's centimetres). Done once, before anything of the model has gone to the graphics chip.
+function clearMiddle(d) {
+  const p = V(), M = new THREE.Matrix4(), box = new THREE.Box3(), space = m => { m.updateWorldMatrix(true, false); return M.makeScale(100, 100, 100).multiply(m.matrixWorld); }, skin = d.parts.get('pubic'); if (!skin) return;
+  let crotch = Infinity; for (const m of skin) { const a = m.geometry.attributes.position; space(m); for (let i = 0; i < a.count; i++) crotch = Math.min(crotch, p.fromBufferAttribute(a, i).applyMatrix4(M).y); }
+  const list = []; d.root.traverse(m => {
+    if (!m.isMesh || !m.geometry.index) return; const cloth = isCloth(m), { position: a, normal: b } = m.geometry.attributes; if (!cloth && !d.partOf(m) || !b) return;
+    space(m); m.geometry.boundingBox || m.geometry.computeBoundingBox(); box.copy(m.geometry.boundingBox).applyMatrix4(M); if (box.min.y > crotch || box.max.y < crotch - 20 || box.min.x > 3 || box.max.x < -3) return; // not near the thighs
+    const pos = new Float32Array(a.count * 3), nor = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) { p.fromBufferAttribute(a, i).applyMatrix4(M).toArray(pos, i * 3); p.fromBufferAttribute(b, i).toArray(nor, i * 3); } list.push({ m, cloth, pos, was: pos.slice(), nor, index: m.geometry.index.array });
+  });
+  if (!apart(list, crotch)) return;
+  for (const { m, pos, was, nor } of list) { const { position: a, normal: b } = m.geometry.attributes; space(m); M.invert(); for (let i = 0; i < a.count; i++) if (pos[i * 3] !== was[i * 3]) { p.fromArray(pos, i * 3).applyMatrix4(M); a.setXYZ(i, p.x, p.y, p.z); b.setXYZ(i, nor[i * 3], nor[i * 3 + 1], nor[i * 3 + 2]); } a.needsUpdate = b.needsUpdate = true; quickPick(m); }
+}
 const COPY = `precision highp float; uniform sampler2D uIn; uniform vec4 uView; uniform vec2 uUsed, uFull; out vec4 frag;
 void main(){ vec2 p = (gl_FragCoord.xy - uView.xy) / uView.zw * uUsed; vec4 s = textureLod(uIn, clamp(p, vec2(.5), uUsed - .5) / uFull, 0.); if (s.a < .002) discard; frag = s; }`;
 
@@ -58,11 +73,16 @@ export function createReal(renderer, { room = false } = {}) {
     for (const h of ray.intersectObject(model.d.root, true)) { let on = true; for (let o = h.object; o; o = o.parent) on &&= o.visible; const p = on && kept(h), label = p && partOfPiece(scan, model.d.partOf(h.object)); if (label) return { p, label, value: 0, onCut: false, region: '', mesh: h.object }; } return null;
   }
 
+  // flesh.js answers "Skin" for a finger on the clothes too, and the point it gives lies on the cloth. Nothing is there to be named, so there it is as if the finger had met nothing.
+  function onCloth(h, r) {
+    const k = stand.matrixWorld.getMaxScaleOnAxis(), on = []; ray.set(h.p.clone().applyMatrix4(stand.matrixWorld).addScaledVector(r.direction, -0.1 * k), r.direction); ray.far = 0.2 * k; model.d.root.traverse(m => { if (m.isMesh && isCloth(m)) ray.intersectObject(m, false, on); }); ray.far = Infinity; return !!on.length;
+  }
+
   const api = {
     group, get scan() { return scan; }, get state() { return state; }, get model() { return model; },
     async load(id, { entry, base = 'models/', tone = tint, quality = state.quality, progress, signal } = {}) {
       tint = tone; if (model?.id === id && !next) { progress?.(1); return; } const d = await loadDressed({ id, base, entry, renderer, tone, quality, ground: false, progress, signal }); // no floor: the body turns freely in the air
-      if (dead) { d.dispose(); throw Object.assign(new Error('stopped'), { name: 'AbortError' }); } next?.d.dispose(); next = { id, d }; if (d.atlas) d.root.position.copy(d.atlas); if (tint !== tone) d.tone(tint);
+      if (dead) { d.dispose(); throw Object.assign(new Error('stopped'), { name: 'AbortError' }); } next?.d.dispose(); next = { id, d }; if (d.atlas) d.root.position.copy(d.atlas); clearMiddle(d); if (tint !== tone) d.tone(tint);
     },
     // Before set only the cut faces are known, after it the skin too. The studio has to be told first that somebody stands in it, or it builds programs for a body without shadows.
     async warm(camera) { follow(camera); let done; inStudio(() => { if (scan) { stage.onBeforeRender(renderer, stage, eye); renderer.getCurrentViewport(size); renderer.setRenderTarget(buffer(size.z, size.w)); } done = flesh.warm(eye, scan ? stage : null); }); await done; },
@@ -83,7 +103,7 @@ export function createReal(renderer, { room = false } = {}) {
       inStudio(() => { const t = buffer(w, h); t.viewport.set(0, 0, W, H); t.scissor.copy(t.viewport); renderer.setRenderTarget(t); renderer.autoClear = true; renderer.setClearColor(0, 0); renderer.toneMappingExposure *= state.brightness; rows = H; noVeil(); flesh.render(stage, eye); });
       const u = over.uniforms, auto = renderer.autoClear; u.uIn.value = target.texture; u.uView.value.copy(size); u.uUsed.value.set(W, H); u.uFull.value.set(w, h); renderer.autoClear = false; renderer.render(page, still); renderer.autoClear = auto;
     },
-    pick(r) { if (!scan) return null; follow(); const q = r.clone().applyMatrix4(turn), h = flesh.pick(q); return h && !h.onCut && !scan.person && !seen(h.label) ? behind(q) : h; },
+    pick(r) { if (!scan) return null; follow(); const q = r.clone().applyMatrix4(turn), h = flesh.pick(q); if (!h || h.onCut) return h; return scan.person ? onCloth(h, q) ? null : h : seen(h.label) ? h : behind(q); },
     // points on the outside of the model as x y z after each other, for the knife and for filling the screen: a grid laid over the scan can miss a fingertip or the end of a vein
     edge(within = scan, most = 900) { // within: { origin, size }, a box of the same body, such as an area that is not here yet
       const out = []; if (!scan) return out; group.updateWorldMatrix(true, false); follow(); M.copy(stand.matrixWorld).invert(); const all = []; let n = 0; model.d.root.traverse(o => { if (o.isMesh && o.visible) { all.push(o); n += o.geometry.attributes.position.count; } }); const step = Math.max(1, Math.ceil(n / most)), lo = within.origin, p = V(); let k = 0;
