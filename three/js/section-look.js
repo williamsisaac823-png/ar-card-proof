@@ -2,6 +2,7 @@
 // (Quality is in the Settings sheet that every page shares, js/shell.js.)
 import { el, esc, icon, hold, menu, row, toggle, slider, segments, clamp } from './section-ui.js';
 import { t, number } from './section-words.js';
+import { channelsOf, spreadOf, lookName } from './section-figure.js';
 import { PRESETS, table, bars, histogram, createEditor, forChannel, alphaAt, colourAt, RANGE, toByte, toHU } from './tf.js';
 
 const SVG = 200; export const presetName = p => p.group !== 'Yours' && t('p_' + p.id) !== 'p_' + p.id ? t('p_' + p.id) : p.name;
@@ -11,20 +12,21 @@ const strip = p => { const [a, b] = p.window, n = 14; return `linear-gradient(90
 // app: { sheet, toast, store, look: the state of the scan on show, scan(), setLook(change), usePreset(p, remember), lutNow(p, win) }
 export function createLook(app) {
   const L = () => app.look, scan = () => app.scan(), save = () => app.keepLook(); let hist = null, histOf = '', editing = false;
-  const channels = () => [scan().ct && 'ct', scan().mr && 'mr'].filter(Boolean), histogramOf = c => { const k = scan().id + c; if (histOf !== k) { hist = histogram(scan()[c]); histOf = k; } return hist; };
+  const channels = () => channelsOf(scan()), histogramOf = c => { const k = scan().id + c; if (histOf !== k) { hist = scan()[c] ? histogram(scan()[c]) : spreadOf(scan(), c); histOf = k; } return hist; };
   const preset = () => L().preset, active = () => preset() || forChannel(app.store.get('bone'), L().channel);
 
   function main() {
     editing = false;
     const s = scan(), body = el('<div></div>'), put = (...n) => body.append(...n), group = (...n) => { const b = el('<div class="box"></div>'); b.append(...n); return b; };
-    if (s.label) { const g = segments(['glow', 'map', 'grey', 'tissue'].map(k => [k, t('st_' + k)]), L().style, v => { app.setLook({ style: v }); save(); main(); }, t('style')); put(el(`<h3>${esc(t('style'))}</h3>`), g); }
+    if (s.label) { const g = segments([...(app.canReal() ? ['real'] : []), 'glow', 'map', 'grey', 'tissue'].map(k => [k, t(lookName(k, app.canReal() ? s : null))]), L().style, v => { app.setLook({ style: v }); save(); main(); }, t('style')); put(el(`<h3>${esc(t('style'))}</h3>`), g); }
     const p = preset(), on = !L().style; put(group(row({ art: `<i class="swatch" style="background:${strip(active())}"></i>`, title: t(L().channel === 'mr' && !s.label ? 'presetsMr' : 'presets'), sub: on ? presetName(p) : t('byDensity'), onClick: () => presets() })));
     if (on) {
       const c = p.channel, win = L().window || p.window, [lo, hi] = RANGE[c], w = slider({ label: t('window'), min: lo, max: hi, step: c === 'ct' ? 16 : 1, value: win, names: [t('edLow'), t('edHigh')], format: (v, one) => one ? round(v[0]) + unit(c) : `${round(v[0])} – ${round(v[1])}${unit(c)}`, onInput: v => { app.setLook({ window: v }); rs.disabled = false; }, onDone: save });
       const rs = el(`<button class="tx" ${L().window ? '' : 'disabled'}>${icon('reset')}&nbsp;${esc(t('reset'))}</button>`); rs.addEventListener('click', () => { app.setLook({ window: null }); w.set(p.window); rs.disabled = true; save(); }); const foot = el(`<div style="display:flex;align-items:center;justify-content:space-between"><small>${esc(t('windowSub'))}</small></div>`); foot.append(rs); put(group(w, foot));
     }
-    const pc = v => round(v * 100) + '%'; put(group(slider({ label: t('opacity'), min: 0.05, max: 1, step: 0.01, value: L().opacity, format: pc, onInput: v => app.setLook({ opacity: v }), onDone: save }), slider({ label: t('bright'), min: 0.2, max: 2, step: 0.02, value: L().brightness, format: pc, onInput: v => app.setLook({ brightness: v }), onDone: save })));
-    put(group(toggle(t('xray'), t('xraySub'), L().xray, v => { app.setLook({ xray: v }); save(); }), toggle(t('shadows'), t('shadowsSub'), L().shadows, v => { app.setLook({ shadows: v }); app.store.set('shadows', v); save(); }), row({ ic: 'sun', title: t('light'), sub: t('lightSub'), onClick: light }), toggle(t('ghost'), t('ghostSub'), L().ghost > 0, v => { app.setLook({ ghost: v ? 0.6 : 0 }); save(); })));
+    const pc = v => round(v * 100) + '%', real = L().style === 'real'; if (real) put(group(slider({ label: t('bright'), min: 0.4, max: 1.6, step: 0.02, value: Math.min(1.6, Math.max(0.4, L().brightness)), format: pc, onInput: v => app.setLook({ brightness: v }), onDone: save }), row({ ic: 'sun', title: t('light'), sub: t('lightSub'), onClick: light }))); // skin and cut faces are solid and always have their shadows: nothing to see through, nothing to switch off
+    else put(group(slider({ label: t('opacity'), min: 0.05, max: 1, step: 0.01, value: L().opacity, format: pc, onInput: v => app.setLook({ opacity: v }), onDone: save }), slider({ label: t('bright'), min: 0.2, max: 2, step: 0.02, value: L().brightness, format: pc, onInput: v => app.setLook({ brightness: v }), onDone: save })));
+    if (!real) put(group(toggle(t('xray'), t('xraySub'), L().xray, v => { app.setLook({ xray: v }); save(); }), toggle(t('shadows'), t('shadowsSub'), L().shadows, v => { app.setLook({ shadows: v }); app.store.set('shadows', v); save(); }), row({ ic: 'sun', title: t('light'), sub: t('lightSub'), onClick: light }), toggle(t('ghost'), t('ghostSub'), L().ghost > 0, v => { app.setLook({ ghost: v ? 0.6 : 0 }); save(); })));
     app.sheet.show({ id: 'look', title: t('look'), body, scroll: app.sheet.id === 'look' ? app.sheet.body.scrollTop : 0 });
   }
   const back = { text: t('look'), back: true, do: () => main() };
@@ -35,7 +37,7 @@ export function createLook(app) {
     const at = e => { const r = c.getBoundingClientRect(); put((e.clientX - r.x - r.width / 2) / 80, (e.clientY - r.y - r.height / 2) / 80); };
     c.addEventListener('pointerdown', e => { drag = true; c.setPointerCapture(e.pointerId); at(e); }); c.addEventListener('pointermove', e => drag && at(e)); for (const k of ['pointerup', 'pointercancel']) c.addEventListener(k, () => { if (drag) save(); drag = false; });
     c.addEventListener('keydown', e => { const d = { ArrowLeft: [-0.1, 0], ArrowRight: [0.1, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); put(x + d[0], y + d[1]); save(); } });
-    draw(); if (!L().shadows) n.prepend(group1(toggle(t('shadows'), t('shadowsSub'), false, v => { app.setLook({ shadows: v }); app.store.set('shadows', v); save(); }))); app.sheet.show({ id: 'light', title: t('light'), left: { ...back, text: t('back') }, body: n });
+    draw(); if (!L().shadows && L().style !== 'real') n.prepend(group1(toggle(t('shadows'), t('shadowsSub'), false, v => { app.setLook({ shadows: v }); app.store.set('shadows', v); save(); }))); app.sheet.show({ id: 'light', title: t('light'), left: { ...back, text: t('back') }, body: n });
   }
   const group1 = n => { const b = el('<div class="box"></div>'); b.append(n); return b; };
 

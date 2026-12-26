@@ -1,5 +1,5 @@
 // Two places the model can live. Both answer to the same small interface:
-//   { kind, scene, camera, renderer, canvas, video, mirrored, stop() }  and call onFrame(dt, now) every frame.
+//   { kind, scene, camera, renderer, canvas, video, mirrored, room, stop() }  and call onFrame(dt, now) every frame. room: drawn over a camera picture.
 // flat: our own scene over the selfie camera, or over a plain backdrop when there is no camera.
 // room: the 8th Wall XR engine works out where the phone is, so the model stays put while you walk.
 import * as THREE from 'three';
@@ -30,7 +30,7 @@ export async function flatStage({ canvas, backdrop, withCamera, onFrame, lens = 
   const scene = new THREE.Scene(); let look = applyLook(renderer, scene, { room: !!cam }), gone = false;
   const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 60);
   const bg = backdrop.getContext('2d');
-  const stage = { kind: 'flat', scene, camera, renderer, canvas, video: cam?.video || null, mirrored: !!cam, covered: 0, lens };
+  const stage = { kind: 'flat', scene, camera, renderer, canvas, video: cam?.video || null, mirrored: !!cam, room: !!cam, covered: 0, lens };
   // A phone may take the graphics memory away and give it back. The reflections live only there, so they are made again.
   canvas.addEventListener('webglcontextrestored', () => { if (gone) return; look.dispose(); look = applyLook(renderer, scene, { room: !!cam }); stage.onRestore?.(); });
   let shift = 0; // and shrinks to fit what is left
@@ -72,14 +72,16 @@ const engine = () => window.XR8 ? Promise.resolve(window.XR8) : new Promise((ok,
   addEventListener('xrloaded', () => { clearTimeout(t); ok(window.XR8); }, { once: true });
 });
 
-export async function roomStage({ canvas, onFrame, onStatus, quality = 1 }) {
+// metres: a person who stands on the floor in true size needs real metres. Asked for them, the engine first wants the phone moved a little (it says LIMITED until it knows).
+// Without, it counts in its own units, with the phone 1.6 above the floor at the start: near enough for the cards, which are sized by eye.
+export async function roomStage({ canvas, onFrame, onStatus, quality = 1, metres = false }) {
   const XR8 = await engine();
   window.THREE = { ...THREE }; // the engine builds its scene with the page's three.js
   if (XR8.loadChunk) await XR8.loadChunk('slam');
   const fit = () => { const r = sharp(quality); canvas.width = Math.round(innerWidth * r); canvas.height = Math.round(innerHeight * r); };
   fit(); addEventListener('resize', fit);
-  const stage = { kind: 'room', canvas, video: null, mirrored: false, tracking: 'INITIALIZING', setQuality(q) { if (q === quality) return; quality = q; fit(); } };
-  XR8.XrController.configure({ disableWorldTracking: false, scale: 'responsive' });
+  const stage = { kind: 'room', canvas, video: null, mirrored: false, room: true, metres, tracking: 'INITIALIZING', setQuality(q) { if (q === quality) return; quality = q; fit(); } };
+  XR8.XrController.configure({ disableWorldTracking: false, scale: metres ? 'absolute' : 'responsive' });
   let last = performance.now(), look = null;
   await new Promise((ok, no) => {
     const fail = (kind, e) => no(Object.assign(e instanceof Error ? e : new Error(String(e?.message || e || kind)), { kind }));

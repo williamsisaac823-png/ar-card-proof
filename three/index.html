@@ -10,8 +10,10 @@
 </head><body class="home">
 <!-- The home. Three choices, and inside each one its things as buttons: everything the app does is one tap away.
      #viewer, #ar and #hands (every page's back button) lead to that choice, #credits to the open credits.
-     Something new behind a button: data-new on its link. The script puts <i class="new">New</i> after its name until that page has been opened, from here or from all.html
-     (a link with an aria-label has to say it there as well). -->
+     Something new behind a button: data-new="13" on its link, 13 being the build that brought it. The script puts <i class="new">New</i> after its name until that page has been
+     opened in that build or a later one, from here or from all.html (js/news.js; a link with an aria-label has to say it there as well).
+     Only the first door to a new thing says New. In build 13: the three new models (Cards), the three new bodies (Cut it open), the look Real (Square slice), and Live hand, which came just before. In your room, Grab it,
+     Hold it and Cut it open in AR have them too, but with New on seven buttons nothing would stand out. X-Ray was new in build 12: it says so only to those who never opened it. -->
 <header class="top"><h1 class="name">Anatomy</h1><span class="sq" data-gear></span></header>
 <main>
 <h2 class="ask">How do you want to study?</h2>
@@ -20,8 +22,8 @@
   <section class="way" id="viewer" aria-labelledby="way-1">
     <div class="what"><i class="pic" style="--c:0;--w:0"></i><h3 id="way-1">Viewer</h3><p data-i="nocam">On the screen. No camera.</p></div>
     <ul class="keys">
-      <li><a class="key" href="view.html" data-i="cards"><b>Cards</b></a></li>
-      <li><a class="key" href="section.html" data-i="slice"><b>Cut it open</b></a></li>
+      <li><a class="key" href="view.html" data-i="cards" data-new="13"><b>Cards</b></a></li>
+      <li><a class="key" href="section.html" data-i="slice" data-new="13"><b>Cut it open</b></a></li>
     </ul>
   </section>
   <section class="way" id="ar" aria-labelledby="way-2">
@@ -29,14 +31,14 @@
     <ul class="keys">
       <li><a class="key" href="ar.html" data-i="room"><b>In your room</b></a></li>
       <li><a class="key" href="section.html?from=ar" data-i="slice" aria-label="Cut it open in your room"><b>Cut it open</b></a></li>
-      <li><a class="key" href="xray.html?camera=back" data-i="ribs"><b>X-Ray</b></a></li>
+      <li><a class="key" href="xray.html?camera=back" data-i="ribs" data-new="12"><b>X-Ray</b></a></li>
     </ul>
   </section>
   <section class="way" id="hands" aria-labelledby="way-3">
     <div class="what"><i class="pic turned" style="--c:4;--w:0"></i><h3 id="way-3">AR + hands</h3><p data-i="hand">The camera sees your hands.</p></div>
     <ul class="keys">
-      <li><a class="key" href="air.html" data-i="square" data-new><b>Square slice</b></a></li>
-      <li><a class="key" href="hand.html" data-i="palm" data-new><b>Live hand</b></a></li>
+      <li><a class="key" href="air.html" data-i="square" data-new="13"><b>Square slice</b></a></li>
+      <li><a class="key" href="hand.html" data-i="palm" data-new="13"><b>Live hand</b></a></li>
       <li><a class="key" href="xray.html" data-i="skull"><b>X-Ray me</b></a></li>
       <li><a class="key" href="both.html" data-i="grab"><b>Grab it</b></a></li>
       <li><a class="key" href="hands.html" data-i="hold"><b>Hold it</b></a></li>
@@ -44,15 +46,19 @@
   </section>
 </nav>
 <div class="foot">
-<p class="build"><a href="all.html">What each one does</a><span>Build 12.6 &middot; 26 December 2026</span></p>
+<p class="build"><a href="all.html">What each one does</a><span>Build 13 &middot; 26 December 2026</span></p>
 <details id="credits"><summary>Credits and privacy</summary>
 <p>Camera pictures and scans you open are read on your phone and never sent anywhere. Quiz results stay on your phone.</p>
 <ul>
 <li>3D models: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. Simplified and regrouped for this tool. The colours and the fine surface detail were generated for it; they are not scans.</li>
+<li>The heart is made from BodyParts3D too, under the same licence. The way it opens, the strings and ridges inside, the fat and the colours were made for this tool.</li>
+<li>The man and the woman: their shape starts from <a href="https://static.makehumancommunity.org/makehuman/faq/are_makehuman_files_free.html">MakeHuman</a> and the <a href="https://www.blender.org/download/demo-files/">Human Base Meshes</a> by Blender Studio, both free for any use (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Neither of them is a real person.</li>
 <li>X-Ray anatomy: <a href="https://www.z-anatomy.com/">Z-Anatomy</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC Attribution-ShareAlike 4.0</a>, itself built on BodyParts3D. Simplified, regrouped and recoloured here, and bent on your phone to fit the person in view; the outlines of head and body come from BodyParts3D. The changed model files (<a href="xray/head.bin">head.bin</a>, <a href="xray/head.json">head.json</a>, <a href="xray/body.bin">body.bin</a>, <a href="xray/body.json">body.json</a>) are shared under the same CC BY-SA 4.0 licence.</li>
 <li>Cut it open and Square slice: the bodies you cut are made from <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), with outlines from BodyParts3D (CC BY 4.0), turned into solid blocks. The densities, the grain and the filling between parts are generated; they are not scans of a person. The files (<a href="vol/index.json">list</a>, <a href="vol/limbs.json">arm and leg</a>) are shared under the same CC BY-SA 4.0 licence. For studying, not for diagnosis.</li>
+<li>The man and the woman you can cut: what is inside them is made from <a href="https://www.z-anatomy.com/">Z-Anatomy</a> and <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, moved and resized to fit under their skin. Their files are in the same <a href="vol/index.json">list</a> and shared under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> licence.</li>
+<li>Organs only a woman has: drawn for this tool, with the sizes and places of the <a href="https://humanatlas.io/3d-reference-library">Human Reference Atlas 3D Reference Object Library</a>, HuBMAP, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. The shapes were simplified and made new; they are not scans.</li>
 <li>Live hand: bones, muscles, tendons, ligaments, nerves, vessels and nails are made from <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), cut to one hand and forearm, simplified and given joints; two of the three palmar interossei are fitted copies of the third. The skin and the fat are shaped from BodyParts3D, © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), and bent to fit; the fat is that skin set inward, not a scan. The model files (<a href="hand/hand.json">hand.json</a> and the .bin files it names) are shared under CC BY-SA 4.0. The joint angles are a rough guide, not for diagnosis.</li>
-<li>Notes: written for this tool; facts checked against <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a>. If your teacher's handout says something different, go with the handout.</li>
+<li>Notes: written for this tool; facts checked against <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a>, those of the heart, the man and the woman against other open sources. Read more in that book: <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy">the heart</a>, and <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology">the words for the parts of the body</a>. If your teacher's handout says something different, go with the handout.</li>
 <li>Room tracking: XR Engine by Niantic Spatial, Inc. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. Used under the <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, including its disclaimer of warranties.</li>
 <li>Hand and face tracking: MediaPipe (Apache 2.0). 3D drawing: three.js (MIT).</li>
 </ul></details>
@@ -60,7 +66,7 @@
 </main>
 <noscript><p style="padding:0 14px">This app needs JavaScript.</p></noscript>
 <script type="module">
-import { icon, PATHS, gearButton, page } from './js/shell.js';
+import { icon, PATHS, gearButton, page } from './js/shell.js'; import { isNew, opened } from './js/news.js';
 // the home's own drawings, next to the ones every page shares
 Object.assign(PATHS, {
   cards: 'M8.2 4.2l9.3 1.7a1 1 0 01.8 1.2l-2.2 12a1 1 0 01-1.2.8l-9.3-1.7a1 1 0 01-.8-1.2l2.2-12a1 1 0 011.2-.8zM19.5 8.5l1.2.5a1 1 0 01.5 1.3l-3.4 8.2',
@@ -73,11 +79,10 @@ Object.assign(PATHS, {
 });
 for (const n of document.querySelectorAll('[data-i]')) n.insertAdjacentHTML('afterbegin', icon(n.dataset.i));
 document.querySelector('[data-gear]').outerHTML = gearButton(); page({});
-// New, until it has been opened once: remembered on this phone, one key for each page (all.html writes the same ones). Looked at again when Safari brings the home back as it was left.
-const seen = a => 'anatomy.opened.' + a.pathname.split('/').pop(), opened = a => { try { return localStorage.getItem(seen(a)); } catch {} };
-const news = () => { for (const a of document.querySelectorAll('[data-new]')) { a.querySelector('.new')?.remove(); if (!opened(a)) a.insertAdjacentHTML('beforeend', '<i class="new">New</i>'); } };
+// looked at again when Safari brings the home back as it was left
+const news = () => { for (const a of document.querySelectorAll('[data-new]')) { a.querySelector('.new')?.remove(); if (isNew(a.href, a.dataset.new)) a.insertAdjacentHTML('beforeend', '<i class="new">New</i>'); } };
 news(); addEventListener('pageshow', news);
-addEventListener('click', e => { const a = e.target.closest?.('.key'); if (a) try { localStorage.setItem(seen(a), 1); } catch {} });
+addEventListener('click', e => { const a = e.target.closest?.('.key'); if (a) opened(a.href); });
 // the credits open below the edge of the screen, so they are brought into view, also for a link to #credits
 const credits = document.querySelector('#credits'), calm = matchMedia('(prefers-reduced-motion: reduce)'), asked = () => { if (location.hash === '#credits') credits.open = true; };
 credits.addEventListener('toggle', () => { if (credits.open) credits.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); });

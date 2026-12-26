@@ -1689,6 +1689,1668 @@
           "sided": true
         }
       ]
+    },
+    {
+      "id": "heart",
+      "title": "Heart",
+      "system": "Cardiovascular",
+      "number": 11,
+      "blurb": "The heart is a muscular pump about the size of a fist, with four chambers. The right side sends blood to the lungs, the left side sends it to the whole body.",
+      "open": {
+        "label": "Open the heart"
+      },
+      "parts": [
+        {
+          "id": "right-atrium",
+          "name": "Right atrium",
+          "say": "RYT AY-tree-um",
+          "what": "The upper right chamber, where blood from the body enters the heart.",
+          "does": "It collects oxygen-poor blood from the body and passes it on to the right ventricle.",
+          "remember": "In a Roman house, the atrium was the hall where guests came in. Right and left always mean the owner's right and left, not yours.",
+          "concepts": [
+            "right atrium"
+          ],
+          "sided": false
+        },
+        {
+          "id": "right-auricle",
+          "name": "Right auricle",
+          "say": "RYT OR-ih-kul",
+          "what": "The ear-shaped pouch on the front of the right atrium, lying against the start of the aorta.",
+          "does": "It gives the right atrium a little extra room for blood.",
+          "remember": "Auricle means little ear. It is also called the right atrial appendage.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "left-atrium",
+          "name": "Left atrium",
+          "say": "LEFT AY-tree-um",
+          "what": "The upper left chamber, which forms most of the back of the heart.",
+          "does": "It collects oxygen-rich blood from the lungs and passes it on to the left ventricle.",
+          "remember": "The pulmonary veins open into it, usually two from each lung. From the front you see little more than its auricle.",
+          "concepts": [
+            "left atrium"
+          ],
+          "sided": false
+        },
+        {
+          "id": "left-auricle",
+          "name": "Left auricle",
+          "say": "LEFT OR-ih-kul",
+          "what": "The small, narrow pouch of the left atrium that reaches forward beside the pulmonary trunk.",
+          "does": "It gives the left atrium a little extra room for blood.",
+          "remember": "Also called the left atrial appendage. When the atria only quiver (atrial fibrillation), blood can sit still in this pouch and clot.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "right-ventricle",
+          "name": "Right ventricle",
+          "say": "RYT VEN-trih-kul",
+          "what": "The lower right chamber, which forms most of the front of the heart.",
+          "does": "It pumps oxygen-poor blood through the pulmonary trunk to the lungs.",
+          "remember": "Its wall is thinner than the left ventricle's, because the lungs are close by and need only low pressure.",
+          "concepts": [
+            "right ventricle"
+          ],
+          "sided": false
+        },
+        {
+          "id": "left-ventricle",
+          "name": "Left ventricle",
+          "say": "LEFT VEN-trih-kul",
+          "what": "The lower left chamber, with the thickest wall. It forms the apex of the heart.",
+          "does": "It pumps oxygen-rich blood through the aorta to the whole body.",
+          "remember": "Its wall is about three times as thick as the right ventricle's: it has to push blood all the way to your head and toes.",
+          "concepts": [
+            "left ventricle"
+          ],
+          "sided": false
+        },
+        {
+          "id": "superior-vena-cava",
+          "name": "Superior vena cava",
+          "say": "soo-PEER-ee-ur VEE-nuh KAY-vuh",
+          "what": "The large vein that opens into the top of the right atrium.",
+          "does": "It brings back oxygen-poor blood from the head, neck, arms and chest.",
+          "remember": "Superior means above: it drains the body above the diaphragm. SVC for short. One vena cava, two venae cavae.",
+          "concepts": [
+            "superior vena cava"
+          ],
+          "sided": false
+        },
+        {
+          "id": "inferior-vena-cava",
+          "name": "Inferior vena cava",
+          "say": "in-FEER-ee-ur VEE-nuh KAY-vuh",
+          "what": "The body's largest vein, which opens into the bottom of the right atrium.",
+          "does": "It brings back oxygen-poor blood from the legs, pelvis and belly.",
+          "remember": "Inferior means below: it drains the body below the diaphragm. IVC for short. Vena cava means hollow vein.",
+          "concepts": [
+            "inferior vena cava"
+          ],
+          "sided": false
+        },
+        {
+          "id": "pulmonary-trunk",
+          "name": "Pulmonary trunk",
+          "say": "PUL-muh-nair-ee TRUNK",
+          "what": "The wide artery that leaves the right ventricle, in front of the aorta.",
+          "does": "It carries oxygen-poor blood from the right ventricle toward the lungs.",
+          "remember": "Like a tree trunk, it soon splits into branches: the right and left pulmonary arteries.",
+          "concepts": [
+            "pulmonary trunk"
+          ],
+          "sided": false
+        },
+        {
+          "id": "pulmonary-arteries",
+          "name": "Pulmonary arteries",
+          "say": "PUL-muh-nair-ee AR-tuh-reez",
+          "what": "The right and left branches of the pulmonary trunk, one for each lung.",
+          "does": "They carry oxygen-poor blood to the lungs, where it picks up oxygen.",
+          "remember": "A for artery, A for away from the heart. After birth, the pulmonary trunk and its branches are the only arteries with oxygen-poor blood.",
+          "concepts": [
+            "right pulmonary artery",
+            "left pulmonary artery"
+          ],
+          "sided": false
+        },
+        {
+          "id": "pulmonary-veins",
+          "name": "Pulmonary veins",
+          "say": "PUL-muh-nair-ee VAYNZ",
+          "what": "The veins from the lungs, usually two from each side, that open into the left atrium.",
+          "does": "They bring oxygen-rich blood from the lungs to the heart.",
+          "remember": "After birth, they are the only veins with oxygen-rich blood. Pulmo is Latin for lung.",
+          "concepts": [
+            "right superior pulmonary vein",
+            "right inferior pulmonary vein",
+            "left superior pulmonary vein",
+            "left inferior pulmonary vein"
+          ],
+          "sided": false
+        },
+        {
+          "id": "ascending-aorta",
+          "name": "Ascending aorta",
+          "say": "uh-SEN-ding ay-OR-tuh",
+          "what": "The first part of the aorta, which rises from the left ventricle.",
+          "does": "It carries oxygen-rich blood upward and gives off the two coronary arteries.",
+          "remember": "The aorta is the body's largest artery. The heart muscle is served first: its own arteries start just above the aortic valve.",
+          "concepts": [
+            "ascending aorta"
+          ],
+          "sided": false
+        },
+        {
+          "id": "aortic-arch",
+          "name": "Aortic arch",
+          "say": "ay-OR-tik ARCH",
+          "what": "The part of the aorta that curves over the top of the heart, to the left and back.",
+          "does": "It turns the blood downward and sends branches to the head, neck and arms.",
+          "remember": "It looks like the handle of a cane. The order is ascending aorta, aortic arch, descending aorta.",
+          "concepts": [
+            "arch of aorta"
+          ],
+          "sided": false
+        },
+        {
+          "id": "arch-branches",
+          "name": "Branches of the aortic arch",
+          "say": "BRAN-chuz uv thee ay-OR-tik ARCH",
+          "what": "Three arteries from the top of the arch: brachiocephalic trunk, left common carotid and left subclavian.",
+          "does": "They carry blood to the head, the neck and both arms.",
+          "remember": "ABCS in order: Arch, Brachiocephalic, left Common carotid, left Subclavian. The brachiocephalic trunk splits for the right arm and right side of the head.",
+          "concepts": [
+            "brachiocephalic artery",
+            "left common carotid artery",
+            "left subclavian artery"
+          ],
+          "sided": false
+        },
+        {
+          "id": "ligamentum-arteriosum",
+          "name": "Ligamentum arteriosum",
+          "say": "lig-uh-MEN-tum ar-teer-ee-OH-sum",
+          "what": "A short fibrous cord from the left pulmonary artery to the underside of the aortic arch.",
+          "does": "It no longer carries blood: it is what is left of a vessel that let blood skip the lungs before birth.",
+          "remember": "That vessel was the ductus arteriosus. A baby in the womb gets its oxygen from the placenta, not from its own lungs.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "right-coronary-artery",
+          "name": "Right coronary artery",
+          "say": "RYT KOR-uh-nair-ee AR-tuh-ree",
+          "what": "The artery that leaves the front of the aorta and runs to the right, in the groove between the right atrium and right ventricle.",
+          "does": "It feeds the right atrium, most of the right ventricle and, in most people, the SA and AV nodes.",
+          "remember": "Coronary comes from corona, a crown: these arteries circle the heart like one. RCA for short.",
+          "concepts": [
+            "right coronary artery"
+          ],
+          "sided": false
+        },
+        {
+          "id": "left-coronary-artery",
+          "name": "Left coronary artery",
+          "say": "LEFT KOR-uh-nair-ee AR-tuh-ree",
+          "what": "The short artery that leaves the left side of the aorta, behind the pulmonary trunk.",
+          "does": "It splits into the anterior interventricular and circumflex arteries, which feed most of the left side of the heart.",
+          "remember": "Doctors call this short stem the left main. A heart attack happens when a coronary artery or one of its branches is blocked.",
+          "concepts": [
+            "trunk of left coronary artery"
+          ],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "anterior-interventricular-artery",
+          "name": "Anterior interventricular artery",
+          "say": "an-TEER-ee-ur in-tur-ven-TRIK-yuh-lur AR-tuh-ree",
+          "what": "The branch of the left coronary artery that runs down the front of the heart toward the apex.",
+          "does": "It feeds the front of both ventricles and the front two-thirds of the septum between them.",
+          "remember": "Better known as the LAD, the left anterior descending artery. A blockage near its start is so dangerous that it is called the widow-maker.",
+          "concepts": [
+            "anterior interventricular branch of left coronary artery"
+          ],
+          "sided": false
+        },
+        {
+          "id": "circumflex-artery",
+          "name": "Circumflex artery",
+          "say": "SUR-kum-fleks AR-tuh-ree",
+          "what": "The branch of the left coronary artery that bends around the left edge of the heart to the back.",
+          "does": "It feeds the left atrium and the side and back of the left ventricle.",
+          "remember": "Circum means around, as in circumference, and flex means bend. It runs in the coronary sulcus, between the left atrium and left ventricle.",
+          "concepts": [
+            "circumflex branch of left coronary artery"
+          ],
+          "sided": false
+        },
+        {
+          "id": "right-marginal-artery",
+          "name": "Right marginal artery",
+          "say": "RYT MAR-jih-nul AR-tuh-ree",
+          "what": "A branch of the right coronary artery that runs along the lower edge of the heart toward the apex.",
+          "does": "It feeds the wall of the right ventricle along that edge.",
+          "remember": "Marginal means at the edge, like the margin of a page.",
+          "concepts": [
+            "marginal branch of right coronary artery"
+          ],
+          "sided": false
+        },
+        {
+          "id": "posterior-interventricular-artery",
+          "name": "Posterior interventricular artery",
+          "say": "pah-STEER-ee-ur in-tur-ven-TRIK-yuh-lur AR-tuh-ree",
+          "what": "The artery on the back and underside of the heart, in the groove between the ventricles.",
+          "does": "It feeds the back of both ventricles and the back third of the septum between them.",
+          "remember": "Also called the PDA, the posterior descending artery. In most people it comes from the right coronary artery.",
+          "concepts": [
+            "posterior interventricular branch of right coronary artery"
+          ],
+          "sided": false
+        },
+        {
+          "id": "great-cardiac-vein",
+          "name": "Great cardiac vein",
+          "say": "GRAYT KAR-dee-ak VAYN",
+          "what": "The vein on the front of the heart, next to the anterior interventricular artery (LAD).",
+          "does": "It collects oxygen-poor blood from the front of the heart and takes it around the left side to the coronary sinus.",
+          "remember": "Three veins, three places: the great one is in front, the middle one at the back, the small one on the right.",
+          "concepts": [
+            "great cardiac vein"
+          ],
+          "sided": false
+        },
+        {
+          "id": "middle-cardiac-vein",
+          "name": "Middle cardiac vein",
+          "say": "MID-ul KAR-dee-ak VAYN",
+          "what": "The vein on the back and underside of the heart, next to the posterior interventricular artery.",
+          "does": "It collects oxygen-poor blood from the back of both ventricles and empties into the coronary sinus.",
+          "remember": "The name fits: it runs in the middle, in the groove between the two ventricles.",
+          "concepts": [
+            "middle cardiac vein"
+          ],
+          "sided": false
+        },
+        {
+          "id": "small-cardiac-vein",
+          "name": "Small cardiac vein",
+          "say": "SMAWL KAR-dee-ak VAYN",
+          "what": "The thin vein on the right side of the heart, in the groove between the right atrium and right ventricle.",
+          "does": "It collects oxygen-poor blood from the right atrium and right ventricle and empties into the coronary sinus.",
+          "remember": "Small vein, right side. It shares its groove with the right coronary artery.",
+          "concepts": [
+            "small cardiac vein"
+          ],
+          "sided": false
+        },
+        {
+          "id": "coronary-sinus",
+          "name": "Coronary sinus",
+          "say": "KOR-uh-nair-ee SY-nus",
+          "what": "A short, wide vein on the back of the heart, in the groove between the left atrium and left ventricle.",
+          "does": "It gathers most of the blood that has fed the heart muscle and empties it into the right atrium.",
+          "remember": "Three big veins empty into the right atrium: superior vena cava, inferior vena cava and this one, which drains the heart itself.",
+          "concepts": [
+            "coronary sinus"
+          ],
+          "sided": false
+        },
+        {
+          "id": "epicardium",
+          "name": "Epicardium",
+          "say": "ep-ih-KAR-dee-um",
+          "what": "The thin outer layer of the heart wall, where the coronary vessels run in yellow fat.",
+          "does": "Its smooth, wet surface lets the heart beat inside its sac without rubbing.",
+          "remember": "Epi means on top. It has a second name: the visceral layer of the serous pericardium.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "apex",
+          "name": "Apex",
+          "say": "AY-peks",
+          "what": "The blunt tip of the heart, which points down, forward and to the left.",
+          "does": "It is where the heartbeat is easiest to feel through the chest wall.",
+          "remember": "Find it on the left, between the fifth and sixth ribs, in line with the middle of the collarbone. The apical pulse is taken there.",
+          "concepts": [],
+          "sided": false,
+          "landmark": {
+            "on": "left-ventricle",
+            "hint": "The lowest, most pointed end of the left ventricle, toward the heart's own left and the front."
+          }
+        },
+        {
+          "id": "base-of-heart",
+          "name": "Base of the heart",
+          "say": "BAYS uv thuh HART",
+          "what": "The wide upper back end of the heart, formed mostly by the left atrium.",
+          "does": "The great vessels enter and leave at this end and help hold the heart in place.",
+          "remember": "The base is not at the bottom. Picture a cone tipped over: the wide end faces up and back, the tip points down and forward.",
+          "concepts": [],
+          "sided": false,
+          "landmark": {
+            "on": "left-atrium",
+            "hint": "The wide end, across from the apex: the middle of the back of the left atrium, just below the great vessels."
+          }
+        },
+        {
+          "id": "coronary-sulcus",
+          "name": "Coronary sulcus",
+          "say": "KOR-uh-nair-ee SUL-kus",
+          "what": "The groove that runs around the heart between the atria and the ventricles.",
+          "does": "It holds the right coronary artery, the circumflex artery and the coronary sinus, all packed in fat.",
+          "remember": "Sulcus means groove, coronary means like a crown. It is also called the atrioventricular (AV) groove.",
+          "concepts": [],
+          "sided": false,
+          "landmark": {
+            "on": "epicardium",
+            "hint": "On the front, the fat-filled groove between the right atrium and the right ventricle. It goes on around the back of the heart."
+          }
+        },
+        {
+          "id": "anterior-interventricular-sulcus",
+          "name": "Anterior interventricular sulcus",
+          "say": "an-TEER-ee-ur in-tur-ven-TRIK-yuh-lur SUL-kus",
+          "what": "The groove down the front of the heart between the right and left ventricles.",
+          "does": "It holds the anterior interventricular artery (LAD) and the great cardiac vein, and shows where the septum lies inside.",
+          "remember": "Take the name apart: anterior is front, inter is between, sulcus is groove. So it is the groove in front, between the ventricles.",
+          "concepts": [],
+          "sided": false,
+          "landmark": {
+            "on": "epicardium",
+            "hint": "On the front, halfway down the groove between the two ventricles."
+          }
+        },
+        {
+          "id": "posterior-interventricular-sulcus",
+          "name": "Posterior interventricular sulcus",
+          "say": "pah-STEER-ee-ur in-tur-ven-TRIK-yuh-lur SUL-kus",
+          "what": "The groove on the back and underside of the heart, between the right and left ventricles.",
+          "does": "It holds the posterior interventricular artery and the middle cardiac vein, and shows where the septum lies inside.",
+          "remember": "The point where it meets the coronary sulcus is called the crux, which is Latin for cross.",
+          "concepts": [],
+          "sided": false,
+          "landmark": {
+            "on": "epicardium",
+            "hint": "On the back and underside, halfway down the groove between the two ventricles."
+          }
+        },
+        {
+          "id": "interatrial-septum",
+          "name": "Interatrial septum",
+          "say": "in-tur-AY-tree-ul SEP-tum",
+          "what": "The thin wall between the right atrium and the left atrium.",
+          "does": "It keeps the oxygen-poor blood on the right apart from the oxygen-rich blood on the left.",
+          "remember": "Septum means a dividing wall, like the one in your nose. Look for the oval dent in this one: the fossa ovalis.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "fossa-ovalis",
+          "name": "Fossa ovalis",
+          "say": "FOS-uh oh-VAL-is",
+          "what": "A shallow oval dent in the wall between the atria, seen from inside the right atrium.",
+          "does": "It marks a closed hole, the foramen ovale, that let blood skip the lungs before birth.",
+          "remember": "A foramen is a hole, a fossa is a shallow pit. In about one adult in four the old hole never seals completely.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "pectinate-muscles",
+          "name": "Pectinate muscles",
+          "say": "PEK-tih-nayt",
+          "what": "Thin ridges of muscle, side by side, inside the right atrium and both auricles.",
+          "does": "They give the thin walls of the atria extra force when they squeeze.",
+          "remember": "Pecten is Latin for comb, and the ridges look like its teeth. Atria have pectinate muscles, ventricles have trabeculae carneae.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "crista-terminalis",
+          "name": "Crista terminalis",
+          "say": "KRIS-tuh tur-mih-NAL-is",
+          "what": "A ridge of muscle inside the right atrium that runs from the superior to the inferior vena cava.",
+          "does": "It is the border between the smooth back part of the atrium and the part with pectinate muscles.",
+          "remember": "Crista means crest, terminalis means at the border. The SA node sits at its upper end.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "tricuspid-valve",
+          "name": "Tricuspid valve",
+          "say": "try-KUS-pid VALV",
+          "what": "The valve with three flaps between the right atrium and the right ventricle.",
+          "does": "It lets blood into the right ventricle and shuts when the ventricle squeezes, so none flows back.",
+          "remember": "Tri means three. Blood has to TRI before it can BI: first the tricuspid on the right, later the bicuspid on the left.",
+          "concepts": [
+            "tricuspid valve"
+          ],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "mitral-valve",
+          "name": "Mitral valve",
+          "say": "MY-trul VALV",
+          "what": "The valve with two flaps between the left atrium and the left ventricle, also called the bicuspid valve.",
+          "does": "It lets blood into the left ventricle and shuts when the ventricle squeezes, so none flows back.",
+          "remember": "It looks like a miter, a bishop's tall hat with two points. When it and the tricuspid shut, you hear the lub of lub-dub.",
+          "concepts": [
+            "mitral valve"
+          ],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "pulmonary-valve",
+          "name": "Pulmonary valve",
+          "say": "PUL-muh-nair-ee VALV",
+          "what": "The valve with three pockets between the right ventricle and the pulmonary trunk.",
+          "does": "It opens to let blood out to the lungs and shuts when the ventricle relaxes, so none flows back.",
+          "remember": "It is a semilunar valve: each pocket looks like a half moon. Semilunar valves have no strings, the other two valves do.",
+          "concepts": [
+            "pulmonary valve"
+          ],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "aortic-valve",
+          "name": "Aortic valve",
+          "say": "ay-OR-tik VALV",
+          "what": "The valve with three pockets between the left ventricle and the aorta.",
+          "does": "It opens to let blood out to the body and shuts when the ventricle relaxes, so none flows back.",
+          "remember": "A semilunar valve, like the pulmonary valve. When these two shut, you hear the dub of lub-dub.",
+          "concepts": [
+            "aortic valve"
+          ],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "chordae-tendineae",
+          "name": "Chordae tendineae",
+          "say": "KOR-dee ten-DIN-ee-ee",
+          "what": "Thin, strong cords that tie the flaps of the tricuspid and mitral valves to the papillary muscles.",
+          "does": "They keep the flaps from turning inside out into the atria when the ventricles squeeze.",
+          "remember": "These are the heartstrings. Think of the lines of a parachute: they hold its edge while the air pushes into it.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "papillary-muscles",
+          "name": "Papillary muscles",
+          "say": "PAP-ih-lair-ee",
+          "what": "Cone-shaped muscles that stand up from the inner walls of the ventricles and hold the chordae tendineae.",
+          "does": "They tighten as the ventricles squeeze and pull the cords taut, so the valve flaps stay shut.",
+          "remember": "Usually three in the right ventricle and two in the left. They do not close the valves: the push of the blood does that.",
+          "concepts": [
+            "papillary muscle of right ventricle",
+            "papillary muscle of left ventricle"
+          ],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "trabeculae-carneae",
+          "name": "Trabeculae carneae",
+          "say": "truh-BEK-yuh-lee KAR-nee-ee",
+          "what": "Rough, crisscrossing ridges of muscle on the inner walls of both ventricles.",
+          "does": "They help the ventricles squeeze with more force.",
+          "remember": "The name means little meaty beams. Rough ridges in a ventricle are these; comb-like ridges in an atrium are pectinate muscles.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "moderator-band",
+          "name": "Moderator band",
+          "say": "MOD-uh-ray-tur BAND",
+          "what": "A bridge of muscle across the right ventricle, from the septum to the anterior papillary muscle.",
+          "does": "It carries part of the right bundle branch, a shortcut for the signal across the ventricle.",
+          "remember": "Look for it in the right ventricle only. It is a special trabecula, also called the septomarginal trabecula.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "interventricular-septum",
+          "name": "Interventricular septum",
+          "say": "in-tur-ven-TRIK-yuh-lur SEP-tum",
+          "what": "The thick wall between the right ventricle and the left ventricle.",
+          "does": "It keeps oxygen-poor and oxygen-rich blood apart, helps the ventricles squeeze and carries the bundle branches.",
+          "remember": "Most of it is muscle, with a thin membrane at the top. A hole in it is a ventricular septal defect (VSD), a common heart defect at birth.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "myocardium",
+          "name": "Myocardium",
+          "say": "my-oh-KAR-dee-um",
+          "what": "The thick middle layer of the heart wall, made of cardiac muscle.",
+          "does": "It squeezes to pump the blood, about 100,000 times a day.",
+          "remember": "Myo means muscle, cardi means heart. A heart attack is a myocardial infarction (MI): part of this muscle dies for lack of blood.",
+          "concepts": [],
+          "sided": false,
+          "landmark": {
+            "on": "left-ventricle",
+            "hint": "The middle of the thick cut face of the left ventricle's wall."
+          },
+          "inside": true
+        },
+        {
+          "id": "endocardium",
+          "name": "Endocardium",
+          "say": "en-doh-KAR-dee-um",
+          "what": "The thin, smooth inner lining of the chambers, which also covers the valves.",
+          "does": "It lets the blood slide past without sticking.",
+          "remember": "Endo means inside. From the outside in: epicardium, myocardium, endocardium.",
+          "concepts": [],
+          "sided": false,
+          "landmark": {
+            "on": "interventricular-septum",
+            "hint": "The smooth, shiny inner surface of the left ventricle, on the septum below the aortic valve."
+          },
+          "inside": true
+        },
+        {
+          "id": "sa-node",
+          "name": "Sinoatrial (SA) node",
+          "say": "sy-noh-AY-tree-ul NOHD",
+          "what": "A small patch of special heart cells in the wall of the right atrium, beside the opening of the superior vena cava.",
+          "does": "It starts each normal heartbeat by itself, about 60 to 100 times a minute at rest.",
+          "remember": "It is the heart's natural pacemaker. The signal goes SA node, AV node, AV bundle, bundle branches, Purkinje fibers.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "av-node",
+          "name": "Atrioventricular (AV) node",
+          "say": "ay-tree-oh-ven-TRIK-yuh-lur NOHD",
+          "what": "A small patch of special cells low in the wall between the atria, near the opening of the coronary sinus.",
+          "does": "It holds the signal for about a tenth of a second, so the atria finish squeezing before the ventricles start.",
+          "remember": "Think of a gate with a short wait. If the SA node fails, the AV node can set a slower beat, about 40 to 60 a minute.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "av-bundle",
+          "name": "Atrioventricular (AV) bundle",
+          "say": "ay-tree-oh-ven-TRIK-yuh-lur BUN-dul",
+          "what": "A short cord of conducting cells from the AV node into the top of the interventricular septum.",
+          "does": "It is the only normal path for the signal from the atria to the ventricles.",
+          "remember": "Also called the bundle of His, which sounds like hiss. Everywhere else between the atria and the ventricles, fibrous tissue blocks the signal.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "bundle-branches",
+          "name": "Bundle branches",
+          "say": "BUN-dul BRAN-chuz",
+          "what": "The right and left branches of the AV bundle, which run down the two sides of the interventricular septum.",
+          "does": "They carry the signal toward the apex, one branch for each ventricle.",
+          "remember": "Because the signal goes to the apex first, the ventricles squeeze from the bottom up, toward the arteries at the top.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        },
+        {
+          "id": "purkinje-fibres",
+          "name": "Purkinje fibers",
+          "say": "pur-KIN-jee FY-burz",
+          "what": "Fine conducting fibers that spread from the bundle branches just under the lining of the ventricles.",
+          "does": "They carry the signal very fast to the heart muscle, so both ventricles squeeze at almost the same time.",
+          "remember": "They are the last stretch of the path and its fastest part. After them comes the squeeze.",
+          "concepts": [],
+          "sided": false,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "id": "man",
+      "title": "Man",
+      "system": "Body regions",
+      "number": 12,
+      "blurb": "The outside of a man's body in the anatomical position: standing, palms forward. Doctors and nurses use these terms to say exactly where something is.",
+      "parts": [
+        {
+          "id": "cranial",
+          "name": "Cranial region",
+          "plain": "Skull",
+          "say": "KRAY-nee-ul",
+          "what": "The part of the head that holds the brain. On this model it is the top and sides, covered by the scalp.",
+          "does": "Its bones form a hard case around the brain.",
+          "remember": "Cranium means skull. Cephalic is the word for the whole head, facial for the face.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "frontal",
+          "name": "Frontal region",
+          "plain": "Forehead",
+          "say": "FRUN-tul",
+          "what": "The forehead, from the eyebrows up to the hairline.",
+          "does": "The bone under it shields the front of the brain.",
+          "remember": "One word, three uses: frontal region, frontal bone, frontal lobe. They lie one behind the other.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "orbital",
+          "name": "Orbital region",
+          "plain": "Around the eye",
+          "say": "OR-bih-tul",
+          "what": "The area around the eye, with the eyelids.",
+          "does": "The bony socket under it, the orbit, holds and protects the eyeball.",
+          "remember": "Press gently around your eye: the hard rim is the edge of the orbit. Ocular means of the eye itself.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "nasal",
+          "name": "Nasal region",
+          "plain": "Nose",
+          "say": "NAY-zul",
+          "what": "The nose, from between the eyes down to the nostrils.",
+          "does": "Air is warmed, moistened and filtered inside it on the way to the lungs.",
+          "remember": "Wiggle your nose: the stiff upper part is bone, the soft lower part is cartilage.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "buccal",
+          "name": "Buccal region",
+          "plain": "Cheek",
+          "say": "BUK-ul",
+          "what": "The cheek, the side of the face below the eye, between the mouth and the ear.",
+          "does": "A thin muscle in it presses food back between the teeth while you chew.",
+          "remember": "Bucca is Latin for cheek. A buccal swab, used for DNA tests, collects cells from the inside of the cheek.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "oral",
+          "name": "Oral region",
+          "plain": "Mouth",
+          "say": "OR-ul",
+          "what": "The mouth: the lips and the skin around them.",
+          "does": "It takes in food and drink, starts digestion and shapes speech.",
+          "remember": "An oral medicine is taken by mouth. Do not mix up oral, the mouth, with aural, the ear: they sound almost the same.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "mental",
+          "name": "Mental region",
+          "plain": "Chin",
+          "say": "MEN-tul",
+          "what": "The chin, the front of the lower jaw below the lips.",
+          "does": "The small muscle in it pushes up the lower lip, as when you pout.",
+          "remember": "Mentum is Latin for chin. It has nothing to do with the mind, but people do stroke their chin when they think.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "otic",
+          "name": "Otic region",
+          "plain": "Ear",
+          "say": "OH-tik",
+          "what": "The outer ear and the skin right around it.",
+          "does": "The outer ear catches sound and leads it in to the eardrum.",
+          "remember": "Otic is for ears, optic is for eyes. An otoscope is the lighted tool for looking into an ear.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "occipital",
+          "name": "Occipital region",
+          "plain": "Back of the head",
+          "say": "ok-SIP-ih-tul",
+          "what": "The back of the head, above the neck.",
+          "does": "The bone under it protects the part of the brain that handles sight.",
+          "remember": "Feel the bump low on the back of your head: it is on the occipital bone, and neck muscles attach around it.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "cervical",
+          "name": "Cervical region",
+          "plain": "Neck",
+          "say": "SUR-vih-kul",
+          "what": "The neck, from the jaw and skull down to the collarbones.",
+          "does": "It holds up the head and carries the windpipe, large blood vessels and the spinal cord.",
+          "remember": "Cervix is Latin for neck. You have seven cervical vertebrae, and the cervix of the uterus is the neck of the uterus.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "sternal",
+          "name": "Sternal region",
+          "plain": "Breastbone",
+          "say": "STUR-nul",
+          "what": "The strip down the middle of the chest, over the sternum.",
+          "does": "The sternum under it shields the heart and ties the ribs together in front.",
+          "remember": "In CPR on an adult, the hands press on the lower half of the sternum, in the center of the chest.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "pectoral",
+          "name": "Pectoral region",
+          "plain": "Chest",
+          "say": "PEK-tuh-rul",
+          "what": "The front of the chest, on each side of the breastbone.",
+          "does": "The pectoral muscles under it pull the arm forward and across the body.",
+          "remember": "Your pecs are the pectoral muscles. Thoracic is the word for the whole chest, front, sides and back.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "mammary",
+          "name": "Mammary region",
+          "plain": "Breast",
+          "say": "MAM-uh-ree",
+          "what": "The breast area on the front of the chest, over the pectoralis major muscle.",
+          "does": "It holds a little breast tissue, which stays small in men and normally makes no milk.",
+          "remember": "Mamma is Latin for breast. Breast cancer is rare in men, but men can get it too.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "axillary",
+          "name": "Axillary region",
+          "plain": "Armpit",
+          "say": "AK-sih-lair-ee",
+          "what": "The armpit, the hollow under the shoulder between the arm and the chest.",
+          "does": "The main blood vessels and nerves of the arm pass through it, and it holds many lymph nodes.",
+          "remember": "Axilla means armpit. An axillary temperature is taken here and reads a little lower than one taken in the mouth.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "abdominal",
+          "name": "Abdominal region",
+          "plain": "Belly",
+          "say": "ab-DOM-ih-nul",
+          "what": "The belly, the front of the trunk between the ribs and the pelvis.",
+          "does": "Its wall of muscle protects the digestive organs and bends the trunk forward.",
+          "remember": "To say where a pain is, the belly is divided into four quadrants or nine regions.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "umbilical",
+          "name": "Umbilical region",
+          "plain": "Navel",
+          "say": "um-BIL-ih-kul",
+          "what": "The area around the navel, in the middle of the belly.",
+          "does": "The navel is the scar of the umbilical cord, which brought you oxygen and food before birth.",
+          "remember": "In the nine-region map of the belly, this is the center square. Above it is the epigastric region, below it the hypogastric region.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "inguinal",
+          "name": "Inguinal region",
+          "plain": "Groin",
+          "say": "ING-gwih-nul",
+          "what": "The groin, the crease where the thigh meets the belly.",
+          "does": "A short canal runs through the belly wall here. In men it carries the spermatic cord to the testis.",
+          "remember": "The canal is a weak spot. When a bit of bowel pushes through, it is an inguinal hernia, much more common in men than in women.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "pubic",
+          "name": "Pubic region",
+          "plain": "Pubic area",
+          "say": "PYOO-bik",
+          "what": "The lowest part of the trunk in front, over the pubic bones, between the two sides of the groin.",
+          "does": "The two pubic bones under it meet here and close the pelvis in front.",
+          "remember": "The joint in the middle is the pubic symphysis. Pubic is only this spot; pelvic is the word for the whole lower end of the trunk.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "coxal",
+          "name": "Coxal region",
+          "plain": "Hip",
+          "say": "KOK-sul",
+          "what": "The hip, the side of the body where the thigh meets the pelvis.",
+          "does": "The hip joint under it carries the body's weight and lets the leg swing in every direction.",
+          "remember": "Coxa is Latin for hip, and the hip bone is also called the coxal bone. The hard bump on the side is the greater trochanter of the femur.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "acromial",
+          "name": "Acromial region",
+          "plain": "Top of the shoulder",
+          "say": "uh-KROH-mee-ul",
+          "what": "The top of the shoulder, over the acromion of the shoulder blade.",
+          "does": "The acromion under it is the roof of the shoulder joint and meets the collarbone.",
+          "remember": "Acro means highest, as in acrobat. Press on top of your shoulder: the flat, hard bone is the acromion.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "scapular",
+          "name": "Scapular region",
+          "plain": "Shoulder blade",
+          "say": "SKAP-yuh-lur",
+          "what": "The upper back on each side of the spine, over the shoulder blade.",
+          "does": "The shoulder blade slides over the ribs here when you raise your arm.",
+          "remember": "Squeeze your shoulder blades together: you just pulled both scapulae toward the spine.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "vertebral",
+          "name": "Vertebral region",
+          "plain": "Spine",
+          "say": "VUR-tuh-brul",
+          "what": "The strip down the middle of the back, over the spine.",
+          "does": "The spine under it holds the body upright and protects the spinal cord.",
+          "remember": "Run a finger down the middle of your back: the bumps are the spinous processes of the vertebrae.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "dorsal",
+          "name": "Dorsal region",
+          "plain": "Middle of the back",
+          "say": "DOR-sul",
+          "what": "Dorsal means the whole back. On this model it marks the part below the shoulder blades and above the lower back.",
+          "does": "The ribs under it guard the lungs and move with every breath.",
+          "remember": "A shark's dorsal fin is on its back. This part is also called infrascapular, which means below the shoulder blade.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "lumbar",
+          "name": "Lumbar region",
+          "plain": "Lower back",
+          "say": "LUM-bar",
+          "what": "The lower back, between the last ribs and the hip bones.",
+          "does": "The five largest vertebrae and strong muscles here carry the weight of the upper body.",
+          "remember": "A lumbar puncture, or spinal tap, is done here, because the spinal cord ends higher up, near the first or second lumbar vertebra.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "sacral",
+          "name": "Sacral region",
+          "plain": "Base of the spine",
+          "say": "SAY-krul",
+          "what": "The area over the sacrum, between the lower back and the tailbone.",
+          "does": "The sacrum under it locks the spine to the two hip bones.",
+          "remember": "The skin over this bone is one of the most common places for bedsores in people who lie on their back for a long time.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "gluteal",
+          "name": "Gluteal region",
+          "plain": "Buttock",
+          "say": "GLOO-tee-ul",
+          "what": "The buttock, from the top of the hip bone down to the fold above the thigh.",
+          "does": "Its big muscles straighten the hip when you stand up, climb stairs or run.",
+          "remember": "Your glutes are the gluteal muscles. Gluteus maximus is the biggest muscle in the body.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "brachial",
+          "name": "Brachial region",
+          "plain": "Upper arm",
+          "say": "BRAY-kee-ul",
+          "what": "The arm from the shoulder to the elbow.",
+          "does": "The biceps in it bends the elbow, the triceps straightens it.",
+          "remember": "In anatomy, arm means only this upper part. The blood pressure cuff goes here, over the brachial artery.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "antecubital",
+          "name": "Antecubital region",
+          "plain": "Front of the elbow",
+          "say": "an-tee-KYOO-bih-tul",
+          "what": "The front of the elbow, the hollow where the arm bends.",
+          "does": "Large veins lie just under the skin here, so blood is most often drawn from this spot.",
+          "remember": "Ante means in front of, and cubital means of the elbow. The hollow itself is called the cubital fossa.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "olecranal",
+          "name": "Olecranal region",
+          "plain": "Back of the elbow",
+          "say": "oh-LEK-ruh-nul",
+          "what": "The back of the elbow, the bony point you lean on.",
+          "does": "The triceps pulls on the bone here to straighten the elbow.",
+          "remember": "The bony point is the olecranon, the top end of the ulna. Olecranal is the back of the elbow, antecubital the front.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "antebrachial",
+          "name": "Antebrachial region",
+          "plain": "Forearm",
+          "say": "an-tee-BRAY-kee-ul",
+          "what": "The forearm, from the elbow to the wrist.",
+          "does": "Its muscles move the wrist and the fingers through long tendons.",
+          "remember": "Ante means before and brachium means arm: fore-arm. The radius lies on the thumb side, the ulna on the little finger side.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "carpal",
+          "name": "Carpal region",
+          "plain": "Wrist",
+          "say": "KAR-pul",
+          "what": "The wrist, between the forearm and the hand.",
+          "does": "Its eight small bones let the hand bend and tilt, while tendons and nerves pass through to the fingers.",
+          "remember": "Carpal tunnel syndrome is a squeezed nerve in the wrist. The radial pulse is felt here, on the thumb side.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "palmar",
+          "name": "Palmar region",
+          "plain": "Palm of the hand",
+          "say": "PAL-mur",
+          "what": "The palm, the front of the hand.",
+          "does": "Its thick, hairless skin helps you grip and feel, and small muscles under it move the thumb and fingers.",
+          "remember": "In the anatomical position the palms face forward, so palmar is the front. Manual means of the hand.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "dorsal-hand",
+          "name": "Dorsum of the hand",
+          "plain": "Back of the hand",
+          "say": "DOR-sum uv thuh HAND",
+          "what": "The back of the hand, the side with the knuckles.",
+          "does": "The tendons that straighten the fingers run here under thin skin, beside veins that are often used for an IV.",
+          "remember": "Dorsum means back. Spread your fingers: the cords that stand out are those tendons.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "digital",
+          "name": "Digital region of the hand",
+          "plain": "Fingers",
+          "say": "DIJ-ih-tul",
+          "what": "The four fingers. The thumb is a digit too, but it has its own name, pollex.",
+          "does": "They hold, feel and point. Most of their strength comes from muscles in the forearm.",
+          "remember": "Digit means finger or toe, and also a number, because people count on their fingers. Each finger has three phalanges.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "pollex",
+          "name": "Pollex",
+          "plain": "Thumb",
+          "say": "POL-eks",
+          "what": "The thumb, the first digit of the hand.",
+          "does": "It can touch the tips of all four fingers, which gives us a strong and precise grip.",
+          "remember": "P for pollex, P for pinch. It has only two phalanges, one fewer than each finger.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "femoral",
+          "name": "Femoral region",
+          "plain": "Thigh",
+          "say": "FEM-ur-ul",
+          "what": "The thigh, from the hip to the knee.",
+          "does": "The quadriceps in front straightens the knee, and the hamstrings behind bend it.",
+          "remember": "The femur inside it is the longest bone in the body. The femoral pulse is felt at the top, in the groin.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "patellar",
+          "name": "Patellar region",
+          "plain": "Kneecap",
+          "say": "puh-TEL-ur",
+          "what": "The front of the knee, over the kneecap.",
+          "does": "The kneecap protects the joint and helps the thigh muscle straighten the knee.",
+          "remember": "A tap just below the kneecap makes the leg kick. That is the patellar reflex, or knee-jerk.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "popliteal",
+          "name": "Popliteal region",
+          "plain": "Back of the knee",
+          "say": "pop-lih-TEE-ul",
+          "what": "The back of the knee, a soft hollow when the knee is bent.",
+          "does": "The main blood vessels and nerves of the lower leg pass through it.",
+          "remember": "The popliteal pulse is felt deep in this hollow. A Baker cyst is a swelling here, filled with joint fluid.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "crural",
+          "name": "Crural region",
+          "plain": "Shin",
+          "say": "KROOR-ul",
+          "what": "The leg between the knee and the ankle. On this model it is the front and sides, with the shin.",
+          "does": "The tibia under it carries the body's weight, and the muscles beside it lift the front of the foot.",
+          "remember": "Crus is Latin for leg. In anatomy, leg means only knee to ankle; above the knee it is the thigh.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "sural",
+          "name": "Sural region",
+          "plain": "Calf",
+          "say": "SOOR-ul",
+          "what": "The calf, the back of the lower leg.",
+          "does": "The calf muscles pull up the heel through the Achilles tendon, so you can walk, jump and stand on your toes.",
+          "remember": "Sura is Latin for calf. Crural is the shin side, sural is the calf side.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "tarsal",
+          "name": "Tarsal region",
+          "plain": "Ankle",
+          "say": "TAR-sul",
+          "what": "The ankle, where the leg meets the foot.",
+          "does": "It passes the body's weight to the foot and lets the foot point up and down.",
+          "remember": "Tarsal is the ankle, carpal is the wrist: T for toes, C for catching a ball. The bumps on each side are the malleoli.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "pedal",
+          "name": "Pedal region",
+          "plain": "Foot",
+          "say": "PED-ul",
+          "what": "The foot. On this model it is the top and sides, from the ankle to the toes.",
+          "does": "Its arches carry your weight and give a little with every step, like a spring.",
+          "remember": "You push a pedal with it, and a pedestrian goes on foot. A pedal pulse is felt on top of the foot.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "plantar",
+          "name": "Plantar region",
+          "plain": "Sole of the foot",
+          "say": "PLAN-tur",
+          "what": "The sole, the underside of the foot.",
+          "does": "Its thick skin, and a tough band under it called the plantar fascia, take the load when you stand and walk.",
+          "remember": "You plant this side of your foot on the ground. Plantar fasciitis is pain in that band, usually near the heel.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "calcaneal",
+          "name": "Calcaneal region",
+          "plain": "Heel",
+          "say": "kal-KAY-nee-ul",
+          "what": "The heel, the back end of the foot.",
+          "does": "It touches the ground first when you walk. The Achilles tendon pulls it up when you stand on your toes.",
+          "remember": "The calcaneus is the heel bone, the largest bone of the foot. The cord above it is the calcaneal, or Achilles, tendon.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "toes",
+          "name": "Digital region of the foot",
+          "plain": "Toes",
+          "say": "DIJ-ih-tul",
+          "what": "The four smaller toes. The big toe is a digit too, but it has its own name, hallux.",
+          "does": "They press against the ground, help you balance and push off with each step.",
+          "remember": "Their bones are phalanges, just like in the fingers: three in each of these toes, but only two in the big toe.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "hallux",
+          "name": "Hallux",
+          "plain": "Big toe",
+          "say": "HAL-uks",
+          "what": "The big toe, the first digit of the foot.",
+          "does": "It gives the last push of every step and helps you keep your balance.",
+          "remember": "Hallux is the big toe, pollex is the thumb, and both have only two phalanges. Hallux valgus is the medical name for a bunion.",
+          "concepts": [],
+          "sided": true
+        }
+      ]
+    },
+    {
+      "id": "woman",
+      "title": "Woman",
+      "system": "Body regions",
+      "number": 13,
+      "blurb": "The outside of a woman's body in the anatomical position: standing, palms forward. Doctors and nurses use these terms to say exactly where something is.",
+      "parts": [
+        {
+          "id": "cranial",
+          "name": "Cranial region",
+          "plain": "Skull",
+          "say": "KRAY-nee-ul",
+          "what": "The part of the head that holds the brain. On this model it is the top and sides, covered by the scalp.",
+          "does": "Its bones form a hard case around the brain.",
+          "remember": "Cranium means skull. Cephalic is the word for the whole head, facial for the face.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "frontal",
+          "name": "Frontal region",
+          "plain": "Forehead",
+          "say": "FRUN-tul",
+          "what": "The forehead, from the eyebrows up to the hairline.",
+          "does": "The bone under it shields the front of the brain.",
+          "remember": "One word, three uses: frontal region, frontal bone, frontal lobe. They lie one behind the other.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "orbital",
+          "name": "Orbital region",
+          "plain": "Around the eye",
+          "say": "OR-bih-tul",
+          "what": "The area around the eye, with the eyelids.",
+          "does": "The bony socket under it, the orbit, holds and protects the eyeball.",
+          "remember": "Press gently around your eye: the hard rim is the edge of the orbit. Ocular means of the eye itself.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "nasal",
+          "name": "Nasal region",
+          "plain": "Nose",
+          "say": "NAY-zul",
+          "what": "The nose, from between the eyes down to the nostrils.",
+          "does": "Air is warmed, moistened and filtered inside it on the way to the lungs.",
+          "remember": "Wiggle your nose: the stiff upper part is bone, the soft lower part is cartilage.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "buccal",
+          "name": "Buccal region",
+          "plain": "Cheek",
+          "say": "BUK-ul",
+          "what": "The cheek, the side of the face below the eye, between the mouth and the ear.",
+          "does": "A thin muscle in it presses food back between the teeth while you chew.",
+          "remember": "Bucca is Latin for cheek. A buccal swab, used for DNA tests, collects cells from the inside of the cheek.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "oral",
+          "name": "Oral region",
+          "plain": "Mouth",
+          "say": "OR-ul",
+          "what": "The mouth: the lips and the skin around them.",
+          "does": "It takes in food and drink, starts digestion and shapes speech.",
+          "remember": "An oral medicine is taken by mouth. Do not mix up oral, the mouth, with aural, the ear: they sound almost the same.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "mental",
+          "name": "Mental region",
+          "plain": "Chin",
+          "say": "MEN-tul",
+          "what": "The chin, the front of the lower jaw below the lips.",
+          "does": "The small muscle in it pushes up the lower lip, as when you pout.",
+          "remember": "Mentum is Latin for chin. It has nothing to do with the mind, but people do stroke their chin when they think.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "otic",
+          "name": "Otic region",
+          "plain": "Ear",
+          "say": "OH-tik",
+          "what": "The outer ear and the skin right around it.",
+          "does": "The outer ear catches sound and leads it in to the eardrum.",
+          "remember": "Otic is for ears, optic is for eyes. An otoscope is the lighted tool for looking into an ear.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "occipital",
+          "name": "Occipital region",
+          "plain": "Back of the head",
+          "say": "ok-SIP-ih-tul",
+          "what": "The back of the head, above the neck.",
+          "does": "The bone under it protects the part of the brain that handles sight.",
+          "remember": "Feel the bump low on the back of your head: it is on the occipital bone, and neck muscles attach around it.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "cervical",
+          "name": "Cervical region",
+          "plain": "Neck",
+          "say": "SUR-vih-kul",
+          "what": "The neck, from the jaw and skull down to the collarbones.",
+          "does": "It holds up the head and carries the windpipe, large blood vessels and the spinal cord.",
+          "remember": "Cervix is Latin for neck. You have seven cervical vertebrae, and the cervix of the uterus is the neck of the uterus.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "sternal",
+          "name": "Sternal region",
+          "plain": "Breastbone",
+          "say": "STUR-nul",
+          "what": "The strip down the middle of the chest, over the sternum.",
+          "does": "The sternum under it shields the heart and ties the ribs together in front.",
+          "remember": "In CPR on an adult, the hands press on the lower half of the sternum, in the center of the chest.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "pectoral",
+          "name": "Pectoral region",
+          "plain": "Chest",
+          "say": "PEK-tuh-rul",
+          "what": "The front of the chest, on each side of the breastbone.",
+          "does": "The pectoral muscles under it pull the arm forward and across the body.",
+          "remember": "Your pecs are the pectoral muscles. Thoracic is the word for the whole chest, front, sides and back.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "mammary",
+          "name": "Mammary region",
+          "plain": "Breast",
+          "say": "MAM-uh-ree",
+          "what": "The breast, on the front of the chest over the pectoralis major muscle.",
+          "does": "It holds the mammary gland, which makes milk after a baby is born.",
+          "remember": "Mamma is Latin for breast. A mammogram is an X-ray picture of the breast.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "axillary",
+          "name": "Axillary region",
+          "plain": "Armpit",
+          "say": "AK-sih-lair-ee",
+          "what": "The armpit, the hollow under the shoulder between the arm and the chest.",
+          "does": "The main blood vessels and nerves of the arm pass through it, and it holds many lymph nodes.",
+          "remember": "Axilla means armpit. An axillary temperature is taken here and reads a little lower than one taken in the mouth.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "abdominal",
+          "name": "Abdominal region",
+          "plain": "Belly",
+          "say": "ab-DOM-ih-nul",
+          "what": "The belly, the front of the trunk between the ribs and the pelvis.",
+          "does": "Its wall of muscle protects the digestive organs and bends the trunk forward.",
+          "remember": "To say where a pain is, the belly is divided into four quadrants or nine regions.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "umbilical",
+          "name": "Umbilical region",
+          "plain": "Navel",
+          "say": "um-BIL-ih-kul",
+          "what": "The area around the navel, in the middle of the belly.",
+          "does": "The navel is the scar of the umbilical cord, which brought you oxygen and food before birth.",
+          "remember": "In the nine-region map of the belly, this is the center square. Above it is the epigastric region, below it the hypogastric region.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "inguinal",
+          "name": "Inguinal region",
+          "plain": "Groin",
+          "say": "ING-gwih-nul",
+          "what": "The groin, the crease where the thigh meets the belly.",
+          "does": "A short canal runs through the belly wall here. In women it carries the round ligament of the uterus.",
+          "remember": "The canal is a weak spot where an inguinal hernia can push through. It is narrower in women, so they get this hernia less often.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "pubic",
+          "name": "Pubic region",
+          "plain": "Pubic area",
+          "say": "PYOO-bik",
+          "what": "The lowest part of the trunk in front, over the pubic bones, between the two sides of the groin.",
+          "does": "The two pubic bones under it meet here and close the pelvis in front.",
+          "remember": "The joint in the middle is the pubic symphysis. Pubic is only this spot; pelvic is the word for the whole lower end of the trunk.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "coxal",
+          "name": "Coxal region",
+          "plain": "Hip",
+          "say": "KOK-sul",
+          "what": "The hip, the side of the body where the thigh meets the pelvis.",
+          "does": "The hip joint under it carries the body's weight and lets the leg swing in every direction.",
+          "remember": "Coxa is Latin for hip, and the hip bone is also called the coxal bone. A woman's pelvis is usually wider, to make room for birth.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "acromial",
+          "name": "Acromial region",
+          "plain": "Top of the shoulder",
+          "say": "uh-KROH-mee-ul",
+          "what": "The top of the shoulder, over the acromion of the shoulder blade.",
+          "does": "The acromion under it is the roof of the shoulder joint and meets the collarbone.",
+          "remember": "Acro means highest, as in acrobat. Press on top of your shoulder: the flat, hard bone is the acromion.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "scapular",
+          "name": "Scapular region",
+          "plain": "Shoulder blade",
+          "say": "SKAP-yuh-lur",
+          "what": "The upper back on each side of the spine, over the shoulder blade.",
+          "does": "The shoulder blade slides over the ribs here when you raise your arm.",
+          "remember": "Squeeze your shoulder blades together: you just pulled both scapulae toward the spine.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "vertebral",
+          "name": "Vertebral region",
+          "plain": "Spine",
+          "say": "VUR-tuh-brul",
+          "what": "The strip down the middle of the back, over the spine.",
+          "does": "The spine under it holds the body upright and protects the spinal cord.",
+          "remember": "Run a finger down the middle of your back: the bumps are the spinous processes of the vertebrae.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "dorsal",
+          "name": "Dorsal region",
+          "plain": "Middle of the back",
+          "say": "DOR-sul",
+          "what": "Dorsal means the whole back. On this model it marks the part below the shoulder blades and above the lower back.",
+          "does": "The ribs under it guard the lungs and move with every breath.",
+          "remember": "A shark's dorsal fin is on its back. This part is also called infrascapular, which means below the shoulder blade.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "lumbar",
+          "name": "Lumbar region",
+          "plain": "Lower back",
+          "say": "LUM-bar",
+          "what": "The lower back, between the last ribs and the hip bones.",
+          "does": "The five largest vertebrae and strong muscles here carry the weight of the upper body.",
+          "remember": "A lumbar puncture, or spinal tap, is done here, because the spinal cord ends higher up, near the first or second lumbar vertebra.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "sacral",
+          "name": "Sacral region",
+          "plain": "Base of the spine",
+          "say": "SAY-krul",
+          "what": "The area over the sacrum, between the lower back and the tailbone.",
+          "does": "The sacrum under it locks the spine to the two hip bones.",
+          "remember": "The skin over this bone is one of the most common places for bedsores in people who lie on their back for a long time.",
+          "concepts": [],
+          "sided": false
+        },
+        {
+          "id": "gluteal",
+          "name": "Gluteal region",
+          "plain": "Buttock",
+          "say": "GLOO-tee-ul",
+          "what": "The buttock, from the top of the hip bone down to the fold above the thigh.",
+          "does": "Its big muscles straighten the hip when you stand up, climb stairs or run.",
+          "remember": "Your glutes are the gluteal muscles. Gluteus maximus is the biggest muscle in the body.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "brachial",
+          "name": "Brachial region",
+          "plain": "Upper arm",
+          "say": "BRAY-kee-ul",
+          "what": "The arm from the shoulder to the elbow.",
+          "does": "The biceps in it bends the elbow, the triceps straightens it.",
+          "remember": "In anatomy, arm means only this upper part. The blood pressure cuff goes here, over the brachial artery.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "antecubital",
+          "name": "Antecubital region",
+          "plain": "Front of the elbow",
+          "say": "an-tee-KYOO-bih-tul",
+          "what": "The front of the elbow, the hollow where the arm bends.",
+          "does": "Large veins lie just under the skin here, so blood is most often drawn from this spot.",
+          "remember": "Ante means in front of, and cubital means of the elbow. The hollow itself is called the cubital fossa.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "olecranal",
+          "name": "Olecranal region",
+          "plain": "Back of the elbow",
+          "say": "oh-LEK-ruh-nul",
+          "what": "The back of the elbow, the bony point you lean on.",
+          "does": "The triceps pulls on the bone here to straighten the elbow.",
+          "remember": "The bony point is the olecranon, the top end of the ulna. Olecranal is the back of the elbow, antecubital the front.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "antebrachial",
+          "name": "Antebrachial region",
+          "plain": "Forearm",
+          "say": "an-tee-BRAY-kee-ul",
+          "what": "The forearm, from the elbow to the wrist.",
+          "does": "Its muscles move the wrist and the fingers through long tendons.",
+          "remember": "Ante means before and brachium means arm: fore-arm. The radius lies on the thumb side, the ulna on the little finger side.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "carpal",
+          "name": "Carpal region",
+          "plain": "Wrist",
+          "say": "KAR-pul",
+          "what": "The wrist, between the forearm and the hand.",
+          "does": "Its eight small bones let the hand bend and tilt, while tendons and nerves pass through to the fingers.",
+          "remember": "Carpal tunnel syndrome is a squeezed nerve in the wrist. The radial pulse is felt here, on the thumb side.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "palmar",
+          "name": "Palmar region",
+          "plain": "Palm of the hand",
+          "say": "PAL-mur",
+          "what": "The palm, the front of the hand.",
+          "does": "Its thick, hairless skin helps you grip and feel, and small muscles under it move the thumb and fingers.",
+          "remember": "In the anatomical position the palms face forward, so palmar is the front. Manual means of the hand.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "dorsal-hand",
+          "name": "Dorsum of the hand",
+          "plain": "Back of the hand",
+          "say": "DOR-sum uv thuh HAND",
+          "what": "The back of the hand, the side with the knuckles.",
+          "does": "The tendons that straighten the fingers run here under thin skin, beside veins that are often used for an IV.",
+          "remember": "Dorsum means back. Spread your fingers: the cords that stand out are those tendons.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "digital",
+          "name": "Digital region of the hand",
+          "plain": "Fingers",
+          "say": "DIJ-ih-tul",
+          "what": "The four fingers. The thumb is a digit too, but it has its own name, pollex.",
+          "does": "They hold, feel and point. Most of their strength comes from muscles in the forearm.",
+          "remember": "Digit means finger or toe, and also a number, because people count on their fingers. Each finger has three phalanges.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "pollex",
+          "name": "Pollex",
+          "plain": "Thumb",
+          "say": "POL-eks",
+          "what": "The thumb, the first digit of the hand.",
+          "does": "It can touch the tips of all four fingers, which gives us a strong and precise grip.",
+          "remember": "P for pollex, P for pinch. It has only two phalanges, one fewer than each finger.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "femoral",
+          "name": "Femoral region",
+          "plain": "Thigh",
+          "say": "FEM-ur-ul",
+          "what": "The thigh, from the hip to the knee.",
+          "does": "The quadriceps in front straightens the knee, and the hamstrings behind bend it.",
+          "remember": "The femur inside it is the longest bone in the body. The femoral pulse is felt at the top, in the groin.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "patellar",
+          "name": "Patellar region",
+          "plain": "Kneecap",
+          "say": "puh-TEL-ur",
+          "what": "The front of the knee, over the kneecap.",
+          "does": "The kneecap protects the joint and helps the thigh muscle straighten the knee.",
+          "remember": "A tap just below the kneecap makes the leg kick. That is the patellar reflex, or knee-jerk.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "popliteal",
+          "name": "Popliteal region",
+          "plain": "Back of the knee",
+          "say": "pop-lih-TEE-ul",
+          "what": "The back of the knee, a soft hollow when the knee is bent.",
+          "does": "The main blood vessels and nerves of the lower leg pass through it.",
+          "remember": "The popliteal pulse is felt deep in this hollow. A Baker cyst is a swelling here, filled with joint fluid.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "crural",
+          "name": "Crural region",
+          "plain": "Shin",
+          "say": "KROOR-ul",
+          "what": "The leg between the knee and the ankle. On this model it is the front and sides, with the shin.",
+          "does": "The tibia under it carries the body's weight, and the muscles beside it lift the front of the foot.",
+          "remember": "Crus is Latin for leg. In anatomy, leg means only knee to ankle; above the knee it is the thigh.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "sural",
+          "name": "Sural region",
+          "plain": "Calf",
+          "say": "SOOR-ul",
+          "what": "The calf, the back of the lower leg.",
+          "does": "The calf muscles pull up the heel through the Achilles tendon, so you can walk, jump and stand on your toes.",
+          "remember": "Sura is Latin for calf. Crural is the shin side, sural is the calf side.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "tarsal",
+          "name": "Tarsal region",
+          "plain": "Ankle",
+          "say": "TAR-sul",
+          "what": "The ankle, where the leg meets the foot.",
+          "does": "It passes the body's weight to the foot and lets the foot point up and down.",
+          "remember": "Tarsal is the ankle, carpal is the wrist: T for toes, C for catching a ball. The bumps on each side are the malleoli.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "pedal",
+          "name": "Pedal region",
+          "plain": "Foot",
+          "say": "PED-ul",
+          "what": "The foot. On this model it is the top and sides, from the ankle to the toes.",
+          "does": "Its arches carry your weight and give a little with every step, like a spring.",
+          "remember": "You push a pedal with it, and a pedestrian goes on foot. A pedal pulse is felt on top of the foot.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "plantar",
+          "name": "Plantar region",
+          "plain": "Sole of the foot",
+          "say": "PLAN-tur",
+          "what": "The sole, the underside of the foot.",
+          "does": "Its thick skin, and a tough band under it called the plantar fascia, take the load when you stand and walk.",
+          "remember": "You plant this side of your foot on the ground. Plantar fasciitis is pain in that band, usually near the heel.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "calcaneal",
+          "name": "Calcaneal region",
+          "plain": "Heel",
+          "say": "kal-KAY-nee-ul",
+          "what": "The heel, the back end of the foot.",
+          "does": "It touches the ground first when you walk. The Achilles tendon pulls it up when you stand on your toes.",
+          "remember": "The calcaneus is the heel bone, the largest bone of the foot. The cord above it is the calcaneal, or Achilles, tendon.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "toes",
+          "name": "Digital region of the foot",
+          "plain": "Toes",
+          "say": "DIJ-ih-tul",
+          "what": "The four smaller toes. The big toe is a digit too, but it has its own name, hallux.",
+          "does": "They press against the ground, help you balance and push off with each step.",
+          "remember": "Their bones are phalanges, just like in the fingers: three in each of these toes, but only two in the big toe.",
+          "concepts": [],
+          "sided": true
+        },
+        {
+          "id": "hallux",
+          "name": "Hallux",
+          "plain": "Big toe",
+          "say": "HAL-uks",
+          "what": "The big toe, the first digit of the foot.",
+          "does": "It gives the last push of every step and helps you keep your balance.",
+          "remember": "Hallux is the big toe, pollex is the thumb, and both have only two phalanges. Hallux valgus is the medical name for a bunion.",
+          "concepts": [],
+          "sided": true
+        }
+      ]
     }
   ],
   "sources": [
@@ -1743,6 +3405,286 @@
     {
       "title": "OpenStax Anatomy and Physiology 2e, 17.3 The Pituitary Gland and Hypothalamus",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-3-the-pituitary-gland-and-hypothalamus"
+    },
+    {
+      "title": "National Cancer Institute, SEER Training: Structure of the Heart",
+      "url": "https://training.seer.cancer.gov/anatomy/cardiovascular/heart/structure.html"
+    },
+    {
+      "title": "National Heart, Lung, and Blood Institute: Anatomy of the Heart",
+      "url": "https://www.nhlbi.nih.gov/health/heart/anatomy"
+    },
+    {
+      "title": "StatPearls: Anatomy, Thorax, Heart Arteries",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK470522/"
+    },
+    {
+      "title": "StatPearls: Anatomy, Thorax, Heart Veins",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK549786/"
+    },
+    {
+      "title": "StatPearls: Anatomy, Thorax, Coronary Sinus",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK557566/"
+    },
+    {
+      "title": "StatPearls: Cardiac Examination",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK553078/"
+    },
+    {
+      "title": "StatPearls: Junctional Rhythm",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK507715/"
+    },
+    {
+      "title": "TeachMeAnatomy: Chambers of the Heart",
+      "url": "https://teachmeanatomy.info/thorax/organs/heart/atria-ventricles/"
+    },
+    {
+      "title": "TeachMeAnatomy: Vasculature of the Heart",
+      "url": "https://teachmeanatomy.info/thorax/organs/heart/heart-vasculature/"
+    },
+    {
+      "title": "TeachMeAnatomy: Conducting System of the Heart",
+      "url": "https://teachmeanatomy.info/thorax/organs/heart/conducting-system/"
+    },
+    {
+      "title": "Kenhub: Heart",
+      "url": "https://www.kenhub.com/en/library/anatomy/heart"
+    },
+    {
+      "title": "University of Minnesota, Atlas of Human Cardiac Anatomy: Overview of Cardiac Conduction",
+      "url": "https://www.vhlab.umn.edu/atlas/conduction-system-tutorial/overview-of-cardiac-conduction.shtml"
+    },
+    {
+      "title": "MedlinePlus (National Library of Medicine): Patent foramen ovale",
+      "url": "https://medlineplus.gov/ency/article/001113.htm"
+    },
+    {
+      "title": "Wikipedia: Heart",
+      "url": "https://en.wikipedia.org/wiki/Heart"
+    },
+    {
+      "title": "Wikipedia: Atrium (heart)",
+      "url": "https://en.wikipedia.org/wiki/Atrium_(heart)"
+    },
+    {
+      "title": "Wikipedia: Ventricle (heart)",
+      "url": "https://en.wikipedia.org/wiki/Ventricle_(heart)"
+    },
+    {
+      "title": "Wikipedia: Heart sounds",
+      "url": "https://en.wikipedia.org/wiki/Heart_sounds"
+    },
+    {
+      "title": "Wikipedia: Epicardium",
+      "url": "https://en.wikipedia.org/wiki/Epicardium"
+    },
+    {
+      "title": "Wikipedia: Coronary arteries",
+      "url": "https://en.wikipedia.org/wiki/Coronary_arteries"
+    },
+    {
+      "title": "Wikipedia: Right coronary artery",
+      "url": "https://en.wikipedia.org/wiki/Right_coronary_artery"
+    },
+    {
+      "title": "Wikipedia: Left anterior descending artery",
+      "url": "https://en.wikipedia.org/wiki/Left_anterior_descending_artery"
+    },
+    {
+      "title": "Wikipedia: Coronary sinus",
+      "url": "https://en.wikipedia.org/wiki/Coronary_sinus"
+    },
+    {
+      "title": "Wikipedia: Great cardiac vein",
+      "url": "https://en.wikipedia.org/wiki/Great_cardiac_vein"
+    },
+    {
+      "title": "Wikipedia: Middle cardiac vein",
+      "url": "https://en.wikipedia.org/wiki/Middle_cardiac_vein"
+    },
+    {
+      "title": "Wikipedia: Small cardiac vein",
+      "url": "https://en.wikipedia.org/wiki/Small_cardiac_vein"
+    },
+    {
+      "title": "Wikipedia: Superior vena cava",
+      "url": "https://en.wikipedia.org/wiki/Superior_vena_cava"
+    },
+    {
+      "title": "Wikipedia: Pulmonary vein",
+      "url": "https://en.wikipedia.org/wiki/Pulmonary_vein"
+    },
+    {
+      "title": "Wikipedia: Aortic arch",
+      "url": "https://en.wikipedia.org/wiki/Aortic_arch"
+    },
+    {
+      "title": "Wikipedia: Ligamentum arteriosum",
+      "url": "https://en.wikipedia.org/wiki/Ligamentum_arteriosum"
+    },
+    {
+      "title": "Wikipedia: Fossa ovalis (heart)",
+      "url": "https://en.wikipedia.org/wiki/Fossa_ovalis_(heart)"
+    },
+    {
+      "title": "Wikipedia: Patent foramen ovale",
+      "url": "https://en.wikipedia.org/wiki/Patent_foramen_ovale"
+    },
+    {
+      "title": "Wikipedia: Crista terminalis",
+      "url": "https://en.wikipedia.org/wiki/Crista_terminalis"
+    },
+    {
+      "title": "Wikipedia: Papillary muscle",
+      "url": "https://en.wikipedia.org/wiki/Papillary_muscle"
+    },
+    {
+      "title": "Wikipedia: Trabeculae carneae",
+      "url": "https://en.wikipedia.org/wiki/Trabeculae_carneae"
+    },
+    {
+      "title": "Wikipedia: Moderator band",
+      "url": "https://en.wikipedia.org/wiki/Moderator_band"
+    },
+    {
+      "title": "Wikipedia: Interventricular septum",
+      "url": "https://en.wikipedia.org/wiki/Interventricular_septum"
+    },
+    {
+      "title": "Wikipedia: Ventricular septal defect",
+      "url": "https://en.wikipedia.org/wiki/Ventricular_septal_defect"
+    },
+    {
+      "title": "Wikipedia: Sinoatrial node",
+      "url": "https://en.wikipedia.org/wiki/Sinoatrial_node"
+    },
+    {
+      "title": "Wikipedia: Atrioventricular node",
+      "url": "https://en.wikipedia.org/wiki/Atrioventricular_node"
+    },
+    {
+      "title": "Wikipedia: Bundle of His",
+      "url": "https://en.wikipedia.org/wiki/Bundle_of_His"
+    },
+    {
+      "title": "Wikipedia: Purkinje fibers",
+      "url": "https://en.wikipedia.org/wiki/Purkinje_fibers"
+    },
+    {
+      "title": "Wikipedia: Cardiac skeleton",
+      "url": "https://en.wikipedia.org/wiki/Cardiac_skeleton"
+    },
+    {
+      "title": "MedlinePlus (National Library of Medicine): Pulse",
+      "url": "https://medlineplus.gov/ency/article/003399.htm"
+    },
+    {
+      "title": "MedlinePlus: Temperature measurement",
+      "url": "https://medlineplus.gov/ency/article/003400.htm"
+    },
+    {
+      "title": "MedlinePlus: Venipuncture",
+      "url": "https://medlineplus.gov/ency/article/003423.htm"
+    },
+    {
+      "title": "MedlinePlus: Baker cyst",
+      "url": "https://medlineplus.gov/ency/article/001222.htm"
+    },
+    {
+      "title": "MedlinePlus: Male breast cancer",
+      "url": "https://medlineplus.gov/malebreastcancer.html"
+    },
+    {
+      "title": "National Institute of Diabetes and Digestive and Kidney Diseases: Inguinal Hernia",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/inguinal-hernia"
+    },
+    {
+      "title": "TeachMeAnatomy: The Popliteal Fossa",
+      "url": "https://teachmeanatomy.info/lower-limb/areas/popliteal-fossa/"
+    },
+    {
+      "title": "TeachMeAnatomy: Muscles of Facial Expression",
+      "url": "https://teachmeanatomy.info/head/muscles/facial-expression/"
+    },
+    {
+      "title": "LibreTexts, Chabot College lab manual: Surface and Regional Anatomy",
+      "url": "https://med.libretexts.org/Courses/Chabot_College/BIOS15:_Lab_Manual/01:_Language_of_Anatomy/1.02:_Surface_and_Regional_Anatomy"
+    },
+    {
+      "title": "LibreTexts, Human Anatomy Laboratory Manual (Hartline): Anatomical Adjectives for Body Locations",
+      "url": "https://bio.libretexts.org/Courses/Lemoore_College/Human_Anatomy_Laboratory_Manual_(Hartline)/01%3A_Introduction_to_Anatomy_and_Anatomical_Terms/1.05%3A_Anatomical_Adjectives_for_Body_Locations"
+    },
+    {
+      "title": "Wikipedia: Anatomical terminology",
+      "url": "https://en.wikipedia.org/wiki/Anatomical_terminology"
+    },
+    {
+      "title": "Wikipedia: List of human anatomical regions",
+      "url": "https://en.wikipedia.org/wiki/List_of_human_anatomical_regions"
+    },
+    {
+      "title": "Wikipedia: Abdomen",
+      "url": "https://en.wikipedia.org/wiki/Abdomen"
+    },
+    {
+      "title": "Wikipedia: Acromion",
+      "url": "https://en.wikipedia.org/wiki/Acromion"
+    },
+    {
+      "title": "Wikipedia: Axilla",
+      "url": "https://en.wikipedia.org/wiki/Axilla"
+    },
+    {
+      "title": "Wikipedia: Buccinator muscle",
+      "url": "https://en.wikipedia.org/wiki/Buccinator_muscle"
+    },
+    {
+      "title": "Wikipedia: Bunion",
+      "url": "https://en.wikipedia.org/wiki/Bunion"
+    },
+    {
+      "title": "Wikipedia: Cardiopulmonary resuscitation",
+      "url": "https://en.wikipedia.org/wiki/Cardiopulmonary_resuscitation"
+    },
+    {
+      "title": "Wikipedia: Cubital fossa",
+      "url": "https://en.wikipedia.org/wiki/Cubital_fossa"
+    },
+    {
+      "title": "Wikipedia: Hip",
+      "url": "https://en.wikipedia.org/wiki/Hip"
+    },
+    {
+      "title": "Wikipedia: Hip bone",
+      "url": "https://en.wikipedia.org/wiki/Hip_bone"
+    },
+    {
+      "title": "Wikipedia: Inguinal canal",
+      "url": "https://en.wikipedia.org/wiki/Inguinal_canal"
+    },
+    {
+      "title": "Wikipedia: Lumbar puncture",
+      "url": "https://en.wikipedia.org/wiki/Lumbar_puncture"
+    },
+    {
+      "title": "Wikipedia: Mentalis",
+      "url": "https://en.wikipedia.org/wiki/Mentalis"
+    },
+    {
+      "title": "Wikipedia: Patellar reflex",
+      "url": "https://en.wikipedia.org/wiki/Patellar_reflex"
+    },
+    {
+      "title": "Wikipedia: Popliteal artery",
+      "url": "https://en.wikipedia.org/wiki/Popliteal_artery"
+    },
+    {
+      "title": "Wikipedia: Popliteal fossa",
+      "url": "https://en.wikipedia.org/wiki/Popliteal_fossa"
+    },
+    {
+      "title": "Wikipedia: Pressure ulcer",
+      "url": "https://en.wikipedia.org/wiki/Pressure_ulcer"
     }
   ]
 }

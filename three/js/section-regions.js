@@ -20,8 +20,8 @@ export function regions(scan, plane, up, outline, { grid = 80, shows } = {}) {
   const best = new Map();
   for (let y = h - 2; y > 0; y--) for (let x = w - 2; x > 0; x--) { const i = x + w * y, l = lab[i]; if (!l) continue; const g = (j, c) => lab[j] === l ? far[j] + c : c * 0.5; far[i] = Math.min(far[i], g(i + 1, 1), g(i + w, 1), g(i + w + 1, 1.4), g(i + w - 1, 1.4)); const b = best.get(l); if (!b) best.set(l, { i: l, n: 1, far: far[i], x, y }); else { b.n++; if (far[i] > b.far) { b.far = far[i]; b.x = x; b.y = y; } } }
   const info = scan.byIndex || new Map(scan.labels.map(l => [l.i, l])), out = [];
-  for (const b of best.values()) { const l = info.get(b.i); if (!l || (shows && !shows(l))) continue; out.push({ i: b.i, area: b.n * step * step, p: spot(b.x, b.y, new THREE.Vector3()), score: (WEIGHT[l.group] ?? 1) * Math.sqrt(b.n) * (0.6 + Math.min(1, b.far / 3)) }); }
-  return out.sort((a, b) => b.score - a.score);
+  for (const b of best.values()) { const l = info.get(b.i); if (!l || (shows && !shows(l))) continue; out.push({ i: b.i, area: b.n * step * step, p: spot(b.x, b.y, new THREE.Vector3()), score: (WEIGHT[l.group] ?? 1) * (scan.person && /^small-/.test(l.id) ? 0.4 : 1) * Math.sqrt(b.n) * (0.6 + Math.min(1, b.far / 3)) }); }
+  return out.sort((a, b) => b.score - a.score); // (small-...: what is left over on a person, all under one name. It tells little)
 }
 // Points on the outside of the body, x y z after each other, in cm: the first and last filled cube on a grid of lines along each of the three axes.
 // What counts as body: a named part, or else anything clearly denser than air (CT) or brighter than the background (MRI).

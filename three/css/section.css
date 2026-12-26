@@ -28,7 +28,7 @@ html.section #view:focus-visible{outline-offset:-4px}
 .item.film{padding:0;gap:0;min-height:0;border-radius:7px}.rail+.items>.item:first-child{border-radius:0 0 7px 7px}
 .item .open{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:10px 56px 10px 12px;background:none;text-align:left;min-height:100px;touch-action:pan-y}
 .item .dots{position:absolute;right:6px;top:50%;margin-top:-22px;background:none;color:var(--lit)}
-.item .thumb{width:76px;height:76px;border-radius:50%;flex:none;background:#0a1623 center/cover no-repeat;box-shadow:0 0 0 1px color-mix(in srgb,var(--lit) 33%,transparent);display:grid;place-items:center;color:var(--dim);overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.item .thumb{width:76px;height:76px;border-radius:50%;flex:none;background:#0a1623 center/cover no-repeat;box-shadow:0 0 0 1px color-mix(in srgb,var(--lit) 33%,transparent);display:grid;place-items:center;color:var(--dim);overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb.strip{background-size:300% 100%;background-position:calc(var(--n)*50%) 0}/* three pictures in a row */
 .item b{font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item small{display:block;margin-top:4px;font-size:14px;color:var(--lit)}.item small+small{margin-top:2px;font-size:13px}
 .empty{border-radius:var(--r-big);border:1.5px dashed var(--line);padding:18px;color:var(--dim)}.empty p{margin:0 0 12px}.lib .fine{margin-top:28px}
 .note{border-radius:var(--r);background:#5a231a;color:var(--bone);padding:12px 14px;margin-top:14px;font-size:15px}/* the same red box as .err in app.css */
@@ -43,6 +43,14 @@ html.section #view:focus-visible{outline-offset:-4px}
 .foot{position:fixed;left:0;right:0;bottom:0;padding:0 calc(var(--right) + 8px) calc(var(--foot) + 8px) calc(var(--left) + 8px);display:flex;flex-direction:column;align-items:center;gap:var(--gap);pointer-events:none}.foot>*{pointer-events:auto}
 .side{display:flex;justify-content:space-between;width:100%;max-width:560px;gap:8px;pointer-events:none}.side>*{pointer-events:auto}
 .depth{width:100%;max-width:560px;padding:0 14px;border-radius:var(--r);background:var(--glass)}
+/* the places of a person (Whole, Head, Chest ...), or the heart with and without its blood */
+.ar{display:flex;gap:2px;padding:3px;border-radius:var(--r-big);background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);max-width:100%}.ar.six{width:100%;max-width:560px}
+.ar button{position:relative;flex:1 1 auto;min-width:44px;min-height:44px;padding:0 4px;border-radius:12px;background:none;color:var(--bone);font-size:14px;font-weight:700;line-height:1.1;white-space:nowrap}.ar.two button{padding:0 18px}
+.ar [aria-pressed=true]{background:var(--bone);color:var(--ink)}.ar i{display:none}.ar [aria-busy] i{display:block;position:absolute;left:10px;right:10px;bottom:5px;height:3px;border-radius:2px;background:linear-gradient(var(--blue),var(--blue)) left/calc(var(--p,0)*100%) 100% no-repeat,#0d1b2a33}
+/* choosing the spot in the room: how big, then where */
+.put{width:100%;max-width:420px;display:grid;gap:8px}.put .ar button{flex:1}
+/* the last picture of the scan before, while the next one comes up under it: see section-move.js */
+.was{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .tb{display:flex;gap:2px;padding:4px;border-radius:var(--r-big);background:var(--pane);box-shadow:inset 0 0 0 1px var(--line),0 8px 26px #0006;max-width:100%}
 .tb button{min-width:56px;min-height:54px;padding:5px 3px 4px;border-radius:var(--r);background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700;line-height:1.1;white-space:nowrap;color:var(--bone)}.tb button .ic{width:23px;height:23px}
 .tb button b{font:700 15px/23px var(--body)}
@@ -78,6 +86,7 @@ html.section #view:focus-visible{outline-offset:-4px}
 .sl-l{position:relative;flex:1;height:44px;margin:0 13px;touch-action:none;cursor:pointer}.sl-l:before,.sl-l i{content:"";position:absolute;top:20px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--bone) 20%,transparent)}.sl-l:before{left:-13px;right:-13px}.sl-l i{background:var(--soft)}.kn{position:absolute;top:9px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--bone);box-shadow:0 2px 6px #0007}
 .sw,.rw{width:100%;min-height:56px;padding:8px 0;background:none;display:flex;align-items:center;gap:12px;text-align:left}.sw span,.rw span{flex:1;min-width:0}.sw b,.rw b{display:block;line-height:1.25}.sw small,.rw small{display:block}.rw .nx{color:var(--dim);width:20px;height:20px}.rw.danger{color:var(--danger)}
 .sg{display:flex;gap:4px;padding:4px;border-radius:calc(var(--r) + 4px);background:var(--key)}.sg button{flex:1 1 0;min-width:0;padding:0 5px;border-radius:var(--r);background:none;font-weight:700;font-size:15px;line-height:1.15}.sg [aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.sg button:first-child:nth-last-child(5),.sg button:first-child:nth-last-child(5)~button{flex:1 1 auto;min-width:44px;padding:0 4px;font-size:14px} /* five looks in a row: each as wide as its word needs */
 .swatch{width:44px;height:44px;border-radius:var(--r);flex:none;box-shadow:inset 0 0 0 1px var(--line)}
 .ps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ps button{min-width:0;padding:9px 8px 8px;border-radius:var(--r);background:var(--key);font-size:13.5px;font-weight:700;line-height:1.15;position:relative;touch-action:pan-y}.ps i{display:block;height:24px;border-radius:6px;margin-bottom:7px;box-shadow:inset 0 0 0 1px var(--line)}.ps span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ps [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--soft)}.ps em{position:absolute;right:4px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--bone);color:var(--ink);display:grid;place-items:center}.ps em .ic{width:16px;height:16px}
 .field{width:100%;min-height:48px;border-radius:var(--r);border:0;padding:0 14px;background:var(--key);color:var(--bone);font:16px var(--body);user-select:text;-webkit-user-select:text}.field::placeholder{color:var(--dim)}
@@ -107,10 +116,10 @@ html.section #view:focus-visible{outline-offset:-4px}
 .wait h2{font-size:22px}.wait p{margin:8px 0 0}.wait .acts{justify-content:center;margin-top:16px}.wait .acts .btn{flex:0 1 auto}
 .in-room{background:none!important}.in-room #view{z-index:0}
 
-body:has(.ts:not([hidden])) .hint{visibility:hidden}
+body:has(.ts:not([hidden])) .hint,body:has(.wait) .hint{visibility:hidden}
 /* ---- phones: the controls in two rows, so that the body gets the height ---- */
 @media (max-width:759px),(max-height:500px){
-  .foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.foot>*{grid-column:1/-1;justify-self:center}.foot>.pc{grid-row:1;max-width:none}.foot>.tb,.foot>.ms{grid-row:3}
+  .foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.foot>*{grid-column:1/-1;justify-self:center}.foot>.pc,.foot>.ar{grid-row:1;max-width:none}.foot>.ar.two{justify-self:center}.foot>.tb,.foot>.ms{grid-row:3}
   .side{display:contents}.side>*{grid-row:2;grid-column:1}.side>:last-child{grid-column:3}.foot>.depth{grid-row:2;grid-column:2;max-width:none}.side[hidden]~.depth{grid-column:1/-1}
   .lg{display:none}.sm{display:inline}.side .pill{flex-direction:column;justify-content:center;gap:1px;min-width:58px;min-height:54px;padding:3px 6px 4px;font-size:13px;line-height:1.1}
   .sl.depth{padding:0 12px;height:54px}.depth .sl-r{position:relative;height:54px;align-items:flex-start}.depth .sl-l{margin:0 9px;height:46px}.depth .sl-l:before,.depth .sl-l i{top:16px}.depth .kn{top:5px}.depth small{position:absolute;bottom:3px;left:0;line-height:1.2;pointer-events:none}.depth .sl-l~small{left:auto;right:0}
@@ -129,6 +138,7 @@ body:has(.ts:not([hidden])) .hint{visibility:hidden}
 }
 /* ---- a phone on its side: small views in a column at the left, panels and the part card at the right, controls low and in one row if they fit ---- */
 @media (max-height:500px) and (min-width:560px){
+  .put:has(.two){max-width:none;grid-template-columns:1fr 1fr 1fr;align-items:center}.put .two{position:static;width:auto;max-width:none;margin:0;transform:none}/* one row, so that the person who is put down can be seen */
   .vw-top{grid-template-columns:auto 1fr auto}.vw-top .ttl{justify-self:start;max-width:calc(100vw - var(--left) - var(--right) - 428px)}
   .side{display:flex;position:fixed;top:calc(var(--top) + 8px);right:calc(var(--right) + 114px);width:auto}.side .pill{flex-direction:row;gap:6px;min-height:44px;padding:0 11px 0 9px}.foot>.depth{grid-column:1/-1}
   .loc{left:calc(var(--left) + 8px);right:auto;top:calc(var(--top) + 58px);bottom:calc(var(--foot) + 8px);width:118px;margin:0;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}.loc button{min-height:0;aspect-ratio:auto}
@@ -140,7 +150,10 @@ body:has(.ts:not([hidden])) .hint{visibility:hidden}
 @media (max-height:500px) and (min-width:720px){
   .foot{grid-template-columns:minmax(120px,1fr) auto}.foot>.depth,.side[hidden]~.depth{grid-column:1}.foot>.tb,.foot>.ms{grid-row:2;grid-column:2}.foot>.ms{width:auto;min-width:320px}
 }
-@media (max-width:384px){.tb{gap:1px;padding:4px 3px}.tb button{min-width:46px;padding:5px 2px 4px}.tb i.cut{margin:10px 1px}}
+@media (max-height:500px) and (min-width:800px){ /* there is room for the places of a person in the top bar: the body keeps the height */
+  .foot>.ar{position:fixed;top:calc(var(--top) + 8px);left:calc(var(--left) + 204px);right:calc(var(--right) + 232px);width:auto;max-width:none;padding:0;border-radius:var(--r)}.foot>.ar.two{left:50%;right:auto;transform:translateX(-50%)}.ar button{border-radius:var(--r);padding:0 3px;font-size:13px}.vw:has(.ar.six) .ttl{max-width:134px}
+}
+@media (max-width:384px){.ar.six button{font-size:13px;padding:0 2px}.tb{gap:1px;padding:4px 3px}.tb button{min-width:46px;padding:5px 2px 4px}.tb i.cut{margin:10px 1px}}
 @media (max-width:359px){.pill{padding:0 11px 0 9px}}
 @media (max-height:680px) and (max-width:759px) and (min-height:501px){.loc button{aspect-ratio:1/.76}.hello .art{flex-basis:110px}}
 @media (prefers-reduced-motion:reduce){.wait .bar2.any i{width:100%;opacity:.5}}

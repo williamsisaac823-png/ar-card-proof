@@ -2,14 +2,16 @@
 // How it works: a box is drawn, and for every pixel a ray is followed through the block of cubes. The knife planes shorten the ray by plain sums, so a cut costs nothing and is always sharp.
 // The upper half of this file is plain arithmetic (tested in tools/section/volume.test.mjs), the lower half is the drawing.
 import * as THREE from 'three';
+import { valuesOf, SHELL } from './values.js';
 
 // ---------------------------------------------------------------- the scan file
+// Three planes (density, MRI brightness, part numbers), or with "planes": "label" the part numbers alone: then ct and mr are null, and filled() below makes them when one of the looks here needs them.
 export async function loadScan(entry, base = './', { progress, signal } = {}) {
   const n = entry.dims[0] * entry.dims[1] * entry.dims[2], root = globalThis.document?.baseURI ?? globalThis.location?.href;
   if (!(n > 0) || n > 64e6) throw new Error('This body has a wrong size.');
   const url = root ? new URL(entry.file, new URL(base, root)).href : base + entry.file, res = await fetch(url, { signal });
   if (!res.ok || !res.body) throw new Error(`Could not load ${entry.title || entry.id} (${res.status}).`);
-  const out = new Uint8Array(3 * n), total = entry.bytes || +res.headers.get('content-length') || 0; let got = 0, at = 0;
+  const many = entry.planes === 'label' ? 1 : 3, out = new Uint8Array(many * n), total = entry.bytes || +res.headers.get('content-length') || 0; let got = 0, at = 0;
   const reader = res.body.getReader(), first = await reader.read(), zipped = first.value?.[0] === 0x1f && first.value?.[1] === 0x8b; // some hosts unpack the file on the way
   const count = c => { got += c.length; if (total) progress?.(Math.min(1, zipped ? got / total : got / out.length)); };
   let raw = new ReadableStream({
@@ -19,7 +21,42 @@ export async function loadScan(entry, base = './', { progress, signal } = {}) {
   if (zipped) raw = raw.pipeThrough(new DecompressionStream('gzip'));
   for (const r = raw.getReader(); ;) { const { done, value } = await r.read(); if (done) break; if (at + value.length > out.length) { r.cancel(); throw new Error('The body file is longer than it says.'); } out.set(value, at); at += value.length; }
   if (at !== out.length) throw new Error('The body file is not complete.'); progress?.(1);
-  return { ...entry, ct: out.subarray(0, n), mr: out.subarray(n, 2 * n), label: out.subarray(2 * n), size: entry.dims.map(d => d * entry.voxel) };
+  return { ...entry, ct: many > 1 ? out.subarray(0, n) : null, mr: many > 1 ? out.subarray(n, 2 * n) : null, label: out.subarray((many - 1) * n), size: entry.dims.map(d => d * entry.voxel) };
+}
+
+// ---------------------------------------------------------------- a scan that only knows which part is where
+// The looks of this file need a density and an MRI brightness too: they get one value per part from values.js (a bone two: its hard shell and its spongy inside). Such a scan may have
+// 40 million cubes, and three planes of that are too much for a phone. So above ROOM cubes, about today's biggest body, all three planes are made in larger cubes; what is where is
+// still read from the fine ones (createField). Gives a scan of its own with the same place and size in cm; one that has a picture already comes back as it is. vol.set, createField and
+// filled itself make it once and share it, and it goes when nobody uses it any more.
+export const ROOM = 12e6;
+const kept = new WeakMap();
+export function filled(scan, room = ROOM) {
+  if (!scan?.label || scan.ct || scan.mr) return scan; const had = kept.get(scan), have = had?.room === room && had.is.deref(); if (have) return have;
+  const { dims, voxel, label } = scan.label.length > room ? larger(scan, room) : scan, n = label.length, [X, Y, Z] = dims, ct = new Uint8Array(n), mr = new Uint8Array(n), V = Array.from({ length: 256 }, () => valuesOf(null)), hard = new Uint8Array(256), core = new Uint8Array(256);
+  for (const l of scan.labels || []) if (l.i > 0 && l.i < 256) V[l.i] = valuesOf(l); V.forEach((v, i) => { core[i] = v.core && i ? 1 : 0; hard[i] = i && v.ct > 120 ? 1 : 0; }); const C = Uint8Array.from(V, (v, i) => i ? v.ct : 0), M = Uint8Array.from(V, (v, i) => i ? v.mr : 0);
+  const s = Math.max(1, Math.round(SHELL / voxel)), sy = s * X, sz = sy * Y;
+  for (let z = 0, i = 0; z < Z; z++) for (let y = 0; y < Y; y++) for (let x = 0; x < X; x++, i++) {
+    const l = label[i]; if (!l) continue; // the inside of a bone: bone all round, as far off as its shell is thick. Where the box cuts it off it goes on
+    if (core[l] && (x < s || hard[label[i - s]]) && (x >= X - s || hard[label[i + s]]) && (y < s || hard[label[i - sy]]) && (y >= Y - s || hard[label[i + sy]]) && (z < s || hard[label[i - sz]]) && (z >= Z - s || hard[label[i + sz]])) { ct[i] = V[l].core.ct; mr[i] = V[l].core.mr; } else { ct[i] = C[l]; mr[i] = M[l]; }
+  }
+  const out = { ...scan, dims, voxel, size: dims.map(d => d * voxel), ct, mr, label }; kept.set(scan, { room, is: new WeakRef(out) }); return out;
+}
+// The part numbers in fewer, larger cubes. Nine looks into every large cube vote; a draw goes to the middle, so that nothing is pushed to one side. Vessels, nerves and skin are often one
+// cube thick and would lose the vote and come out in pieces: each of their small cubes claims the large one it lies in, so they stay whole (and at most a cube thicker). Skin goes last: it closes the body.
+function larger({ dims, voxel, label, labels = [] }, room) {
+  let k = Math.cbrt(dims[0] * dims[1] * dims[2] / room), D; for (;; k *= 1.002) { D = dims.map(d => Math.ceil(d / k)); if (D[0] * D[1] * D[2] <= room) break; }
+  const [X, Y, Z] = dims, out = new Uint8Array(D[0] * D[1] * D[2]), id = new Uint8Array(9), say = new Float32Array(9);
+  const looks = (d, n, step) => [.25, .5, .75].map(o => Int32Array.from({ length: d }, (_, i) => { const p = Math.floor((i + o) * k); return p < n ? p * step : -1; })), [x0, x1, x2] = looks(D[0], X, 1), [y0, y1, y2] = looks(D[1], Y, X), [z0, z1, z2] = looks(D[2], Z, X * Y);
+  for (let z = 0, i = 0; z < D[2]; z++) for (let y = 0; y < D[1]; y++) for (let x = 0; x < D[0]; x++, i++) {
+    const a = x0[x], b = x2[x], c = y0[y], d = y2[y], e = z0[z], f = z2[z], mid = x1[x] < 0 || y1[y] < 0 || z1[z] < 0 ? 0 : label[x1[x] + y1[y] + z1[z]]; let n = 1; id[0] = mid; say[0] = 1.5;
+    for (let q = 0; q < 8; q++) { const u = q & 1 ? b : a, v = q & 2 ? d : c, w = q & 4 ? f : e, l = u < 0 || v < 0 || w < 0 ? 0 : label[u + v + w]; let j = 0; while (j < n && id[j] !== l) j++; if (j === n) { id[n] = l; say[n++] = 0; } say[j]++; }
+    let best = 0; for (let j = 1; j < n; j++) if (say[j] > say[best]) best = j; out[i] = id[best];
+  }
+  const thin = new Uint8Array(256); for (const l of labels) if (l.i > 0 && l.i < 256) thin[l.i] = l.group === 'skin' ? 2 : /^(vessel|artery|vein|nerve)$/.test(l.group) && !/blood/.test(l.id) ? 1 : 0;
+  const into = (n, step) => Int32Array.from({ length: n }, (_, i) => Math.floor((i + .5) / k) * step), cx = into(X, 1), cy = into(Y, D[0]), cz = into(Z, D[0] * D[1]);
+  for (let z = 0, i = 0; z < Z; z++) for (let y = 0; y < Y; y++) for (let x = 0, r = cy[y] + cz[z]; x < X; x++, i++) { const l = label[i], t = thin[l]; if (t && t >= thin[out[r + cx[x]]]) out[r + cx[x]] = l; }
+  return { dims: D, voxel: voxel * k, label: out };
 }
 
 // ---------------------------------------------------------------- the four styles
@@ -153,15 +190,18 @@ export const LOOK = () => ({ channel: 'ct', lut: null, opacity: 1, brightness: 1
 
 // ---------------------------------------------------------------- questions answered without the graphics chip: what is here, what did I touch, a flat picture
 const SLAB = 4; // a cut face through a see-through table counts as this many tenths of a centimetre thick
-export function createField(scan) {
-  const P = prepare(scan), [X, Y, Z] = P.dims, { voxel, origin, lab } = P, S = LOOK(); let cuts = [], table = null, masks = null, lut = greyTable();
+export function createField(scan, room = ROOM) {
+  const full = filled(scan, room), P = prepare(full), [X, Y, Z] = P.dims, { voxel, origin, lab } = P, S = LOOK(); let cuts = [], table = null, masks = null, lut = greyTable();
   const val = () => (S.style === 'grey' || (!S.style && S.channel === 'mr') ? P.mr || P.ct : P.ct || P.mr), xyz = p => [(p.x - origin[0]) / voxel, (p.y - origin[1]) / voxel, (p.z - origin[2]) / voxel];
   const cell = (x, y, z) => x < 0 || y < 0 || z < 0 || x >= X || y >= Y || z >= Z ? -1 : ((z | 0) * Y + (y | 0)) * X + (x | 0);
+  // which part is here. A scan drawn in larger cubes than it has is asked itself: names stay right to its own small cube
+  const fine = full.label !== scan.label && scan.label, k = voxel / scan.voxel, [FX, FY, FZ] = scan.dims;
+  const part = !fine ? (x, y, z) => { const c = cell(x, y, z); return c < 0 ? 0 : lab[c]; } : (x, y, z) => { x = Math.floor(x * k); y = Math.floor(y * k); z = Math.floor(z * k); return x < 0 || y < 0 || z < 0 || x >= FX || y >= FY || z >= FZ ? 0 : fine[(z * FY + y) * FX + x]; };
   const tri = (a, x, y, z) => { x = Math.min(X - 1, Math.max(0, x - .5)); y = Math.min(Y - 1, Math.max(0, y - .5)); z = Math.min(Z - 1, Math.max(0, z - .5)); const i = x | 0, j = y | 0, k = z | 0, u = x - i, v = y - j, w = z - k, dx = i < X - 1 ? 1 : 0, dy = j < Y - 1 ? X : 0, dz = k < Z - 1 ? X * Y : 0, o = (k * Y + j) * X + i, f = o => (a[o] * (1 - u) + a[o + dx] * u) * (1 - v) + (a[o + dy] * (1 - u) + a[o + dy + dx] * u) * v; return f(o) * (1 - w) + f(o + dz) * w; };
   const colours = () => { table = styleTable(S.style, P.meta, S.hide, S.solid); masks = styleMasks(table); }; colours();
   // colour of the cut face at a point, as straight rgba 0..255
   const face = (x, y, z, out, o) => {
-    const c = cell(x, y, z), l = c < 0 ? 0 : lab[c]; out[o] = out[o + 1] = out[o + 2] = out[o + 3] = 0; if (c < 0) return; if (l ? !(masks[l] & 4) : !!S.style || S.solid) return;
+    const c = cell(x, y, z), l = part(x, y, z); out[o] = out[o + 1] = out[o + 2] = out[o + 3] = 0; if (c < 0) return; if (l ? !(masks[l] & 4) : !!S.style || S.solid) return;
     if (!S.style) { const v = Math.round(tri(val(), x, y, z)) * 4, a = lut[v + 3] / 255 * S.opacity; for (let k = 0; k < 3; k++) out[o + k] = lut[v + k] * S.brightness; out[o + 3] = 255 * (S.solid ? 1 : 1 - (1 - a) ** SLAB); return; }
     const at = r => (r * 256 + l) * 4, v = tri((table[at(1) + 3] ? P.ct : P.mr) || val(), x, y, z), lo = table[at(3)], hi = table[at(3) + 1]; let t = Math.min(1, Math.max(0, (v - lo) / Math.max(1, hi - lo))); t = t * t * (3 - 2 * t); const lit = l === S.pick ? .5 : 0, glow = [90, 190, 255];
     for (let k = 0; k < 3; k++) { const q = table[at(1) + k] + (table[at(0) + k] - table[at(1) + k]) * t; out[o + k] = (q + (glow[k] - q) * lit) * S.brightness; } out[o + 3] = Math.max(table[at(0) + 3], lit * 255) * S.opacity;
@@ -174,14 +214,15 @@ export function createField(scan) {
   };
   const rgba = [0, 0, 0, 0];
   return {
-    P, state: S, get table() { return table; }, get masks() { return masks; }, get lut() { return lut; }, get cuts() { return cuts; },
+    P, full, state: S, get table() { return table; }, get masks() { return masks; }, get lut() { return lut; }, get cuts() { return cuts; },
     look(o) { for (const k in o) if (k in S && o[k] !== undefined) S[k] = o[k]; if (o.lut) lut = o.lut.table; if (S.style && !STYLES[S.style]) S.style = 'glow'; if (S.from && !STYLES[S.from]) S.from = null; S.hide = S.hide?.size ? new Set(S.hide) : null; colours(); },
     setCuts(list) { cuts = (list || []).slice(0, 4).map(c => { const l = Math.hypot(c.n.x, c.n.y, c.n.z) || 1; return { n: new THREE.Vector3(c.n.x / l, c.n.y / l, c.n.z / l), d: c.d / l }; }); },
-    sample(p) { const [x, y, z] = xyz(p), c = cell(x, y, z), at = a => c < 0 || !a ? 0 : Math.round(tri(a, x, y, z)); return { value: at(val()), label: c < 0 || !P.named ? 0 : lab[c], ct: P.ct ? at(P.ct) : null, mr: P.mr ? at(P.mr) : null }; },
+    sample(p) { const [x, y, z] = xyz(p), c = cell(x, y, z), at = a => c < 0 || !a ? 0 : Math.round(tri(a, x, y, z)); return { value: at(val()), label: P.named ? part(x, y, z) : 0, ct: P.ct ? at(P.ct) : null, mr: P.mr ? at(P.mr) : null }; },
     pick(ray, matrixWorld) {
       const inv = new THREE.Matrix4().copy(matrixWorld || new THREE.Matrix4()).invert(), o = ray.origin.clone().applyMatrix4(inv), d = ray.origin.clone().add(ray.direction).applyMatrix4(inv).sub(o); o.set(...xyz(o)); d.normalize();
       const s = span(o, d); if (!s) return null; const v = S.xray && P.ct || val(), h = .5, at = t => [o.x + d.x * t, o.y + d.y * t, o.z + d.z * t], label = t => { const c = cell(...at(t)); return c < 0 ? 0 : lab[c]; };
-      const hit = (t, onCut) => { const c = at(t), p = new THREE.Vector3(c[0] * voxel + origin[0], c[1] * voxel + origin[1], c[2] * voxel + origin[2]), l = label(Math.min(t + 1e-3, s.b)); return { p, label: P.named ? l : 0, value: Math.round(tri(v, ...c)), onCut }; };
+      const name = (t, onCut) => { const l = label(Math.min(t + 1e-3, s.b)); if (!fine) return l; for (let d = 1e-3; d < (onCut ? .01 : 1.3); d += .25) { const f = part(...at(Math.min(t + d, s.b))); if (f && masks[f] === masks[l]) return f; } return l; }; // the first small cube behind the surface that is drawn, if it is seen in this look too
+      const hit = (t, onCut) => { const c = at(t), p = new THREE.Vector3(c[0] * voxel + origin[0], c[1] * voxel + origin[1], c[2] * voxel + origin[2]), l = name(t, onCut); return { p, label: P.named ? l : 0, value: Math.round(tri(v, ...c)), onCut }; };
       const hidden = l => l && !(masks[l] & 4), t0 = s.a + 1e-3;
       if (S.xray) { let best = 0, bt = -1; for (let t = t0; t < s.b; t += h) { if (hidden(label(t))) continue; const x = tri(v, ...at(t)); if (x > best) { best = x; bt = t; } } return bt < 0 || best < 8 ? null : hit(bt, false); }
       face(...at(t0), rgba, 0); if (rgba[3] > 8 && (S.style || S.solid || rgba[3] > 25)) return hit(s.a, s.cut);
@@ -460,7 +501,7 @@ export function createVolume(renderer) {
   const table = () => { const d = between(F.lut); F.first = Math.max(0, F.lut.findIndex((v, i) => i % 4 === 3 && v > 8) >> 2) / 255; if (pre) { pre.image.data.set(d); pre.needsUpdate = true; } else pre = sheet(d, 256, 256, THREE.LinearFilter); };
   const api = {
     group, get scan() { return F?.scan || null; }, get state() { return F ? F.state : { ...LOOK(), ...waiting }; },
-    set(scan) { const next = createField(scan); next.scan = scan; const old = F?.state; clearScan(); F = next; if (old) F.look({ ...old, hide: null, pick: 0, ...(old.lut ? {} : { lut: undefined }) }); if (Object.keys(waiting).length) { F.look(waiting); for (const n in waiting) delete waiting[n]; } F.setCuts(planes);
+    set(scan, room) { const next = createField(scan, room); next.scan = scan; const old = F?.state; clearScan(); F = next; if (old) F.look({ ...old, hide: null, pick: 0, ...(old.lut ? {} : { lut: undefined }) }); if (Object.keys(waiting).length) { F.look(waiting); for (const n in waiting) delete waiting[n]; } F.setCuts(planes);
       const D = F.P.dims; if (F.P.ct) tex.ct = block(F.P.ct, D, THREE.RedFormat, THREE.LinearFilter); if (F.P.mr) tex.mr = block(F.P.mr, D, THREE.RedFormat, THREE.LinearFilter); tex.lab = block(F.P.lab, D, THREE.RedFormat, THREE.NearestFilter); tex.none = block(new Uint8Array(4), [1, 1, 1], THREE.RGBAFormat, THREE.NearestFilter); table(); return api; },
     // from + mix fade between two styles. Naming a style without a mix shows it at once.
     look(o = {}) { if ('style' in o && !('mix' in o)) o = { ...o, mix: 1, from: null }; if (!F) { Object.assign(waiting, o); return api; } F.look(o); if (o.lut) table(); return api; },

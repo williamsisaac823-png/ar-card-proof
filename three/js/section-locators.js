@@ -1,6 +1,7 @@
 // The three small flat views: the picture of the slice through the middle of the cut, the letters, the cut's outline and an arrow for where you look.
 import { FLAT } from './cutter.js';
 import { icon, el, esc } from './section-ui.js';
+import { bytesOf } from './section-figure.js';
 const NAMES = ['axial', 'coronal', 'sagittal'];
 export function createLocators({ root, t, onTap }) {
   const box = el(`<nav class="loc" aria-label="${esc(t('flat'))}">${NAMES.map(n => `<button data-n="${n}" aria-pressed="false" aria-label="${esc(t(n))}: ${esc(t('flatTap'))}"><canvas></canvas><span>${esc(t(n))}</span></button>`).join('')}<p>${esc(t('flatHelp'))}</p></nav>`); root.append(box);
@@ -10,7 +11,7 @@ export function createLocators({ root, t, onTap }) {
   const grey = new Uint8ClampedArray(256); for (let i = 0; i < 256; i++) { const hu = i * 16 - 1024; grey[i] = hu < -400 ? 0 : hu < 150 ? 38 + (hu + 400) / 550 * 92 : 130 + (hu - 150) / 1100 * 125; }
   function picture(v, scan, cutter, mr) {
     const f = FLAT[v.name], pl = cutter.flatPlane(v.name), at = pl.d.toFixed(2) + (mr ? 'm' : 'c') + scan.id; if (v.key === at) return; v.key = at;
-    const { width, height } = cutter.locator(v.name), k = N / Math.max(width, height), w = Math.max(8, Math.round(width * k)), h = Math.max(8, Math.round(height * k)), im = new ImageData(w, h), d = im.data, src = mr && scan.mr ? scan.mr : scan.ct || scan.mr, tone = src === scan.mr ? null : grey, [a, b, c] = scan.dims, o = scan.origin, vx = scan.voxel, m = cutter.pivot, z = pl.d - m.dot(f.toward);
+    const { width, height } = cutter.locator(v.name), k = N / Math.max(width, height), w = Math.max(8, Math.round(width * k)), h = Math.max(8, Math.round(height * k)), im = new ImageData(w, h), d = im.data, only = !scan.ct && !scan.mr, src = only ? scan.label : mr && scan.mr ? scan.mr : scan.ct || scan.mr, shade = only && bytesOf(scan)[mr ? 'mr' : 'ct'], tone = only ? shade.map(b => mr ? b : grey[b]) : src === scan.mr ? null : grey, [a, b, c] = scan.dims, o = scan.origin, vx = scan.voxel, m = cutter.pivot, z = pl.d - m.dot(f.toward);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const p = ((x + 0.5) / w - 0.5) * width, q = (0.5 - (y + 0.5) / h) * height, i = Math.floor((m.x + f.right.x * p + f.up.x * q + f.toward.x * z - o[0]) / vx), j = Math.floor((m.y + f.right.y * p + f.up.y * q + f.toward.y * z - o[1]) / vx), l = Math.floor((m.z + f.right.z * p + f.up.z * q + f.toward.z * z - o[2]) / vx);
       const g = i < 0 || j < 0 || l < 0 || i >= a || j >= b || l >= c ? 0 : src[i + a * (j + b * l)], e = 4 * (x + w * y), s = tone ? tone[g] : g; d[e] = s * 0.94; d[e + 1] = s * 0.97; d[e + 2] = s; d[e + 3] = 255;

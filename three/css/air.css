@@ -29,6 +29,8 @@ html.airy{--rule:#f3ecdd8c;--faint:#f3ecdd3d}
 /* bottom: one hint, then the buttons with words */
 .dock{position:fixed;left:0;right:0;bottom:0;padding:0 8px calc(env(safe-area-inset-bottom) + 10px);pointer-events:none}.dock>*{max-width:560px;margin:0 auto;pointer-events:auto}
 .hint{width:fit-content;max-width:min(100%,350px);margin-bottom:10px!important;padding:7px 13px;font-size:16px;font-weight:700;line-height:1.3;text-align:center;text-wrap:balance;border-radius:var(--r);background:var(--bone);color:var(--ink);pointer-events:none!important}
+/* Real: whose head it is */
+.who{display:flex;width:fit-content;margin-bottom:8px!important;border-radius:var(--r);background:var(--glass)}.who button{min-width:84px;min-height:44px;padding:0 14px;border-radius:var(--r);background:none;font-weight:700}.who [aria-pressed=true]{background:var(--bone);color:var(--ink)}
 .tools{display:flex;gap:6px}.tools button{flex:1 1 0;min-width:0;min-height:58px;padding:5px 2px 6px;border-radius:var(--r);background:var(--glass);font-size:13.5px;font-weight:700;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tools svg{width:22px;height:22px}
 .tools [aria-pressed=true]{background:var(--bone);color:var(--ink)}.face .tools [data-do=slice]{order:-1}.face .tools [data-do=slice][aria-pressed=false]{background:var(--blue);color:#fff}.near{outline:2px solid var(--bone);outline-offset:3px}.tools button:active,.side .sq:active{filter:brightness(1.3)}

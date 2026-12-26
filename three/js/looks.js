@@ -7,7 +7,7 @@ import { applyLook } from './look.js';
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const stage = $('#stage'), over = $('.over', stage), flood = $('.flood', stage), canvas = $('#view'), glow = $('#glow'), toast = $('#toast'), about = $('#about');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const { cards } = await fetch('data/cards.json').then(r => r.json());
+const cards = (await fetch('data/cards.json').then(r => r.json())).cards.slice(0, 10); // the ten cards these looks were drawn with: each has a small picture of its own here
 const skull = cards[0], part = id => skull.parts.find(p => p.id === id);
 const TAGS = ['frontal-bone', 'zygomatic-bones', 'mandible'];
 

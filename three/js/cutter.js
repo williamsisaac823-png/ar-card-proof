@@ -215,6 +215,12 @@ export function createCutter(size, origin, { edge = null } = {}) {
     flatPlane(name) { const f = flatOf(name); if (!f) return null; const p = held() ? spot : faceMiddle(); return { n: f.toward.clone(), d: f.toward.dot(p), up: f.up.clone(), right: f.right.clone() }; },
     // Volume point p in that small view -> [x, y], 0..1, y down (outside the box: below 0 or above 1), or null.
     flatPoint(name, p) { const f = flatOf(name); return f ? inFlat(f, p) : null; },
+    // The same knife for another block of the same body, in the same space (the whole person, then the head): it goes on cutting where k (the knife before) cuts, held as it was held, at the same size on the screen.
+    // If that place does not go through this block, or only grazes it, it goes to the middle. -> was the place kept? Call update() after it.
+    take(k) {
+      const p = k.plane; measure.done(); extra = 0; reach = null; scale.device = k.scale.device; scale.set(k.scale.percent); on = k.on; locked = k.locked; flatName = k.flat; if (!p) { depth = 0; return false; }
+      eye.toward.copy(p.n); heldN = p.n.clone(); depth = p.n.dot(mid) - p.d; const [lo, hi] = span(p.n), kept = -depth > lo + (hi - lo) * 0.05 && -depth < hi - (hi - lo) * 0.05; if (!kept) depth = -(lo + hi) / 2; spot = faceMiddle(); return kept;
+    },
     // The Reset button: on, free, in the middle, nothing measured. The size on the screen is left alone.
     reset() { on = true; locked = false; flatName = null; depth = 0; extra = 0; spot = mid.clone(); measure.done(); if (reach !== null) carried(); },
   };

@@ -1,13 +1,15 @@
-// The settings every page shares: names on or off, language, quality. Pure: no DOM; the storage is handed in.
+// The settings every page shares: names on or off, language, quality, the skin tone of the two people. Pure: no DOM; the storage is handed in.
 // A setting nobody has chosen yet reads null (language: ''), and each page then keeps its own first look.
 export const KEY = 'anatomy.settings.v1';
 export const LANGS = ['en', 'de', 'fr', 'es', 'it', 'ja', 'pt'];
+export const TONES = ['light', 'medium', 'dark']; // the names dressPerson in skin.js knows
 const RULES = {
   names: v => v === true || v === false || v === null,
   lang: v => v === '' || LANGS.includes(v),
   quality: v => v === 0 || v === 1 || v === 2 || v === null,
+  tone: v => v === null || TONES.includes(v),
 };
-const EMPTY = { names: null, lang: '', quality: null };
+const EMPTY = { names: null, lang: '', quality: null, tone: null };
 
 export function createSettings(storage, { key = KEY } = {}) {
   const read = () => {
@@ -18,7 +20,7 @@ export function createSettings(storage, { key = KEY } = {}) {
   let now = read(), problem = null; const heard = new Set();
   const tell = (name, value) => { for (const f of [...heard]) try { f(name, value); } catch {} };
   return {
-    get names() { return now.names; }, get lang() { return now.lang; }, get quality() { return now.quality; },
+    get names() { return now.names; }, get lang() { return now.lang; }, get quality() { return now.quality; }, get tone() { return now.tone; },
     get problem() { return problem; },                       // 'blocked' when the phone would not keep it; the choice still holds until the page closes
     all: () => ({ ...now }),
     // what a page should use: the student's choice, or the page's own first look

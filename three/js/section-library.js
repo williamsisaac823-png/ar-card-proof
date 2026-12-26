@@ -3,6 +3,8 @@ import { el, esc, icon, hold, menu, row, toggle } from './section-ui.js';
 import { t, number, bytes } from './section-words.js';
 import { upLink, gearButton } from './shell.js';
 import { SORTS, sortScans } from './tf.js';
+import { bodyOf, isArea } from './section-figure.js';
+import { TILES } from './section-areas.js';
 import { readScansInWorker, reverse } from './dicom.js';
 
 const newId = () => 'own-' + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2));
@@ -10,14 +12,14 @@ const cm = s => s.map(v => number(v, v < 10 ? 1 : 0)).join(' × ') + ' cm';
 
 // app: { ui, sheet, toast, prefs, store, shelf, builtin(): entries | null, previews, open(id), snapshot(scan) -> data URL, help(), pageName(), fromAr, reloadList() }
 export function createLibrary(app) {
-  let node = null, bar = null, own = [], turn = 0, shownAt = 0; const waiting = new Map(); // deletes that can still be undone
-  const picture = s => s.preview || app.previews[s.id] || '';
+  let node = null, bar = null, own = [], turn = 0, shownAt = -1e9; const waiting = new Map(); // deletes that can still be undone
+  const picture = s => s.preview || app.previews[s.id] || '', thumb = s => { const p = picture(s), n = TILES.indexOf(s.id); return n >= 0 && app.strip ? `<span class="thumb strip" style="--n:${n};background-image:url(${esc(app.strip)})"></span>` : `<span class="thumb">${p ? `<img alt="" src="${esc(p)}">` : icon('slice')}</span>`; };
   const line = s => { const size = s.size || s.dims.map(d => d * s.voxel); return `${s.kind === 'model' ? t('model') : s.kind === 'MR' ? t('mr') : t('ct')} · ${cm(size)}`; };
   const all = () => [...(app.builtin() || []), ...own], find = id => all().find(s => s.id === id);
 
   function item(s) {
-    const pic = picture(s), sub = s.kind === 'model' ? s.about : s.kept === false ? t('notKept') : s.series?.pictures ? `${t('pictures')}: ${number(s.series.pictures)}` : '';
-    const n = el(`<li class="item film" data-id="${esc(s.id)}"><button class="open"><span class="thumb">${pic ? `<img alt="" src="${esc(pic)}">` : icon('slice')}</span><span><b>${esc(s.title)}</b><small>${esc(line(s))}</small>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button><button class="sq dots" aria-label="${esc(t('optionsFor', { name: s.title }))}" aria-haspopup="menu">${icon('more')}</button></li>`);
+    const sub = s.kind === 'model' ? s.about : s.kept === false ? t('notKept') : s.series?.pictures ? `${t('pictures')}: ${number(s.series.pictures)}` : '';
+    const n = el(`<li class="item film" data-id="${esc(s.id)}"><button class="open">${thumb(s)}<span><b>${esc(s.title)}</b><small>${esc(line(s))}</small>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button><button class="sq dots" aria-label="${esc(t('optionsFor', { name: s.title }))}" aria-haspopup="menu">${icon('more')}</button></li>`);
     const b = n.querySelector('.open'), d = n.querySelector('.dots'), more = () => options(s, d); b.addEventListener('click', () => app.open(s.id)); hold(b, more); d.addEventListener('click', more); return n;
   }
   function options(s, anchor) {
@@ -38,7 +40,7 @@ export function createLibrary(app) {
     const mine = s.kind !== 'model', size = s.size || s.dims.map(d => d * s.voxel), se = s.series, rows = [[t('kind'), s.kind === 'model' ? t('model') : s.kind === 'MR' ? t('mr') : t('ct')], [t('size'), cm(size)], [t('cube'), number(s.voxel * 10, 2) + ' mm']];
     if (s.bytes) rows.push([t('space'), bytes(s.bytes)]);
     if (mine) { if (se?.pictures) rows.push([t('pictures'), number(se.pictures)]); if (se?.shrunk) rows.push([t('shrunk'), t('shrunkYes')]); if (s.added) rows.push([t('added'), new Date(s.added).toLocaleDateString()]); rows.push([t('details'), s.details ? '' : t('detailsOff')]); if (s.details) for (const [k, v] of Object.entries(s.details).filter(e => e[1]).slice(0, 14)) rows.push([k, String(v).slice(0, 80)]); }
-    const body = el(`<div>${mine ? `<label class="quiet">${esc(t('rename'))}<input class="field" maxlength="60" value="${esc(s.title)}"></label>` : `<p>${esc(s.about)}</p>`}<p class="quiet">${esc([!mine && s.labels ? t('partsN', { n: s.labels.length }) : '', t('cubes', { a: s.dims[0], b: s.dims[1], c: s.dims[2] })].filter(Boolean).join(' · '))}</p><dl class="facts2">${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${s.kept === false ? `<p class="note">${esc(t('notKept'))}</p>` : ''}${se && !se.sizeKnown ? `<p class="note">${esc(t('sizeGuess'))}</p>` : ''}${se && !se.turnKnown ? `<p class="note">${esc(t('turnGuess'))}</p>` : ''}<p class="quiet">${esc(t('honest'))}</p></div>`);
+    const body = el(`<div>${mine ? `<label class="quiet">${esc(t('rename'))}<input class="field" maxlength="60" value="${esc(s.title)}"></label>` : `<p>${esc(s.about)}</p>`}<p class="quiet">${esc([!mine && s.labels ? t('partsN', { n: s.labels.length }) : '', t('cubes', { a: s.dims[0], b: s.dims[1], c: s.dims[2] })].filter(Boolean).join(' · '))}</p><dl class="facts2">${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${s.kept === false ? `<p class="note">${esc(t('notKept'))}</p>` : ''}${se && !se.sizeKnown ? `<p class="note">${esc(t('sizeGuess'))}</p>` : ''}${se && !se.turnKnown ? `<p class="note">${esc(t('turnGuess'))}</p>` : ''}<p class="quiet">${esc(t('honest'))}</p>${bodyOf(s) ? `<p class="quiet">${esc(t('madeFrom'))}</p>` : ''}</div>`);
     body.querySelector('input')?.addEventListener('change', async e => { const title = e.target.value.replace(/\s+/g, ' ').trim().slice(0, 60) || s.title; e.target.value = title; s.title = title; await app.shelf.note(s.id, { title }); await refresh(); });
     app.sheet.show({ id: 'info', title: s.title, body });
   }
@@ -68,11 +70,11 @@ export function createLibrary(app) {
     app.sheet.show({ id: 'imported', title: added.length ? t('impOk') : t('importLong'), body, cls: 'tall' });
   }
   function draw() {
-    if (!node) return; drawBar(); const y = node.scrollTop, list = app.builtin(), hidden = new Set(app.prefs.hidden), shown = sortScans((list || []).filter(s => !hidden.has(s.id)), app.store.sort), mine = sortScans(own.filter(s => !waiting.has(s.id)), app.store.sort);
+    if (!node) return; drawBar(); const y = node.scrollTop, list = app.builtin(), hidden = new Set(app.prefs.hidden), all = sortScans((list || []).filter(s => !hidden.has(s.id) && !isArea(s)), app.store.sort), /* an area of a person (man-head ...) is no row of its own: it is reached inside the person */ lifelike = all.filter(bodyOf), study = all.filter(s => !bodyOf(s)), rows = l => { const u = el('<ul class="items"></ul>'); l.forEach(s => u.append(item(s))); return u; }, mine = sortScans(own.filter(s => !waiting.has(s.id)), app.store.sort);
     node.replaceChildren(
       el(`<p class="lead">${esc(t('lead'))}</p>`), ...(app.noGl ? [el(`<p class="note" role="alert">${esc(t('noGl'))}</p>`)] : []), ...(app.shelf.lost ? [el(`<p class="note">${esc(t('shelfLost'))}</p>`)] : app.shelf.blocked || app.store.problem === 'blocked' ? [el(`<p class="note">${esc(t('blocked'))}</p>`)] : []),
-      el(`<div class="lib-h"><h2>${esc(t('builtin'))}</h2><button class="pill chip" data-a="sort" aria-haspopup="menu">${icon('sort')}<span>${esc(t('sort'))}</span></button></div>`), el('<div class="rail"></div>'));
-    const u = el('<ul class="items"></ul>'); shown.forEach(s => u.append(item(s))); node.append(u);
+      el(`<div class="lib-h"><h2>${esc(t(lifelike.length ? 'realistic' : 'builtin'))}</h2><button class="pill chip" data-a="sort" aria-haspopup="menu">${icon('sort')}<span>${esc(t('sort'))}</span></button></div>`), el('<div class="rail"></div>'));
+    if (lifelike.length) { node.append(rows(lifelike)); if (study.length) node.append(el(`<div class="lib-h"><h2>${esc(t('study'))}</h2></div>`), el('<div class="rail"></div>'), rows(study)); } else node.append(rows(study)); // the man, the woman and the heart stand first; without them the list is the one it always was
     if (!list) { const w = el(app.listFailed ? `<div class="empty"><p>${esc(t('listFail'))}</p><button class="btn go">${esc(t('again'))}</button></div>` : `<p class="quiet" role="status">${esc(t('working'))}</p>`); w.querySelector('button')?.addEventListener('click', () => app.reloadList()); node.append(w); }
     if (list?.some(s => hidden.has(s.id))) { const w = el(`<div class="empty" style="margin-top:8px"><p>${esc(t('samplesGone'))}</p><button class="btn">${esc(t('samplesBack'))}</button></div>`); w.querySelector('button').addEventListener('click', bringBack); node.append(w); }
     node.append(el(`<div class="lib-h"><h2>${esc(t('yours'))}</h2><button class="pill go" data-a="import">${icon('add')}<span>${esc(t('import'))}</span></button></div>`));
