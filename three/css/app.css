@@ -84,10 +84,14 @@ body.app{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-se
 .home .what p{display:flex;align-items:center;gap:6px;min-height:20px;margin:4px 0 0;padding-left:26px;font-size:14px;font-weight:700;line-height:1.2;color:var(--lit)}.home .what .i{width:20px;height:20px;margin-left:-26px;stroke-width:1.6}
 .home .what .pic{position:absolute;right:4px;top:max(6px,100% - 106px);height:138%;max-height:112px;aspect-ratio:1}.home .what .turned{transform:rotate(180deg)}
 .home .keys{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.home .keys li{flex:1 1 0;min-width:min-content;display:flex}/* with large text, a button that no longer fits goes to the next row */
-.home .key{position:relative;flex:1;min-height:84px;padding:9px 8px 9px 9px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;border-radius:var(--r);background:#0f2133;box-shadow:inset 0 0 0 1px #d9e8f21c;color:var(--bone);text-decoration:none;font-size:15.5px;line-height:1.12;letter-spacing:-.01em}
+.home .key{position:relative;flex:1;min-height:67px;padding:9px 8px 9px 9px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;border-radius:var(--r);background:#0f2133;box-shadow:inset 0 0 0 1px #d9e8f21c;color:var(--bone);text-decoration:none;font-size:15.5px;line-height:1.12;letter-spacing:-.01em}
 .home .key .i{width:26px;height:26px;margin:0 0 auto -3px;stroke-width:1.6;color:var(--lit)}.home .key:active{background:var(--key)}
 .home .key .new{position:absolute;top:-7px;right:-4px;padding:3px 7px;border-radius:6px;background:var(--lit);color:var(--ink);font:700 13px/1 var(--body);letter-spacing:0}
-@media (max-width:359px){.home .key .new{right:-6px;padding:3px 4px}}/* four narrow buttons in a row: it must not lie on the icon */
+@media (max-width:359px){.home .key .new{right:-6px;padding:3px 4px}}
+@media (max-width:389px){.home .key{font-size:14.5px}.home .key .i{width:24px;height:24px}.home .what{padding-top:8px;padding-bottom:5px}}
+/* five things: two rows of lower buttons, the icon next to the name */
+#hands .keys{gap:10px 8px}#hands .keys li{flex:1 1 30%}/* very narrow or with large text: fewer in a row, by themselves */
+#hands .key{min-height:54px;padding:7px 6px 7px 39px;flex-direction:row;align-items:center;justify-content:flex-start}#hands .key b{min-width:min-content}#hands .key .i{position:absolute;left:7px;top:calc(50% - 12px);width:24px;height:24px;margin:0}#hands .key .new{top:auto;bottom:calc(100% - 10.5px + .3em)}#hands .what p{margin-bottom:max(0px,2.3em - 33px)}/* large text has a larger New: it needs room above the buttons */
 .films{display:grid;gap:8px}
 .film{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:112px;padding:12px 8px 12px 18px;overflow:hidden;border-radius:7px;background:radial-gradient(85% 120% at 78% 50%,#3f6787,#1b3650 70%,#142a40);color:var(--bone);text-decoration:none;line-height:1.2}
 .film:first-child{border-radius:0 0 7px 7px}

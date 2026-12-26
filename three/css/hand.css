@@ -1,0 +1,53 @@
+/* Live hand: only what this page needs. Buttons, top bar and first screen come from app.css */
+.handy{background:#050b13}
+#ui>.top{z-index:11}/* above the first screen, or its back button cannot be pressed */
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;max-width:104px;min-height:44px;padding:0;background:none;color:var(--bone);font:700 14px/1.15 var(--body);display:flex;align-items:center;text-shadow:0 0 5px #050b13,0 0 5px #050b13,0 1px 2px #050b13;pointer-events:none;opacity:0;transition:opacity .15s}
+.tag::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:max(100%,44px);transform:translateX(-50%)}/* a short name is still 44 wide for a finger */
+.tag.on{opacity:1;pointer-events:auto}.tag.l{text-align:left}.tag.r{text-align:right;justify-content:flex-end}.tag.sel{color:#ffb3a2}
+#leads g{opacity:0;transition:opacity .15s}#leads g.on{opacity:1}#leads line{stroke:#d9e8f2;stroke-width:1.1}#leads .dk{stroke:#050b13;stroke-width:3;opacity:.55}#leads circle{fill:#d9e8f2;stroke:#050b13;stroke-width:1}
+
+/* the one place for words: what is moving, what to do, a part's card, a question */
+#ui>.slot{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 56px);max-width:460px;margin:0 auto;min-height:52px;text-align:center;pointer-events:none}
+.slot p{margin:0;text-wrap:balance}.slot .big{font:700 19px/1.15 var(--display)}.slot .big i{font-style:normal;color:var(--soft)}.slot .sub{margin-top:3px;font-size:15px;line-height:1.25;color:var(--lit)}
+.slot.full{background:var(--pane);border-radius:var(--r-big);padding:10px 12px 10px 14px;pointer-events:auto}#ui>.slot.full{text-align:left;pointer-events:auto}.slot.full p,.slot.full h2{text-wrap:pretty}
+.slot .head{display:flex;align-items:flex-start;gap:8px}.slot .head>div{flex:1;min-width:0}.slot .head .sq{margin:-4px -4px 0 0;background:none}.slot .head h2{font-size:21px;line-height:1.15}.slot .head small{display:block;font-size:14px;color:var(--dim)}
+.slot .what{margin-top:4px;font-size:16px;line-height:1.32;text-wrap:pretty}.slot .say{white-space:nowrap;min-height:44px;margin:-2px 0 -8px;display:inline-flex;align-items:center;text-align:left;font-size:15px}
+.slot .say i{white-space:normal}.slot .count{font-size:14px;font-weight:700;color:var(--dim)}.slot .yes{color:#8fe0b9}.slot .no{color:#ffb3a2}
+
+/* the bottom: the small camera picture, what is shown, the tools */
+#ui>.dock{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;padding:0 10px calc(env(safe-area-inset-bottom) + 8px);display:flex;flex-direction:column;gap:8px;pointer-events:none}.dock>*{pointer-events:auto}
+.dock .row{display:flex;align-items:flex-end;gap:8px;pointer-events:none}.dock .row>*{pointer-events:auto}
+#small{display:block;height:76px;width:auto;border-radius:var(--r);background:#0a1623;box-shadow:0 0 0 1px #d9e8f233;pointer-events:none!important}
+.dock .shows{flex:1;min-width:0;justify-content:space-between;padding:0 12px 0 14px}.shows em{font-style:normal}.dock .shows span{overflow:hidden;text-overflow:ellipsis}.shows .i{width:20px;height:20px;transform:rotate(-90deg);flex:none}
+.tools{display:flex;gap:6px}.tools button{flex:1;min-width:0;height:58px;padding:6px 2px 5px;border-radius:var(--r);background:var(--glass);display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;letter-spacing:-.01em}.tools [aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.poses{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px}.poses::-webkit-scrollbar{display:none}.poses button{flex:1 0 auto;padding:0 12px;border-radius:var(--r);background:var(--glass);font-weight:700;font-size:15px}.poses [aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.opts{display:grid;gap:6px}.opts button{min-height:48px;padding:6px 14px;border-radius:var(--r);background:var(--key);font-weight:700;text-align:left}.opts .go{background:var(--blue);text-align:center}.opts .right{background:var(--good);color:#fff}.opts .wrong{background:#6d2f25}.opts .plain{background:none;color:var(--soft);text-align:center;min-height:44px}
+
+/* layers and fingers */
+#ui>.lists{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 74px);max-width:440px;margin:0 auto;z-index:5;display:grid;grid-template-columns:1.25fr 1fr;gap:0 10px;padding:12px;border-radius:var(--r-big);background:#0f2135;box-shadow:0 10px 40px #000a}
+.lists h2{font:700 14px/1 var(--body);letter-spacing:0;color:var(--dim);padding:4px 10px 8px}.lists button{display:block;width:100%;padding:0 10px;border-radius:var(--r);background:none;text-align:left;font-weight:700;font-size:16px;line-height:1.1}.lists [aria-pressed=true]{background:var(--bone);color:var(--ink)}
+
+/* how far the joints of one finger are bent */
+.bends{border-radius:var(--r);background:var(--glass);padding:7px 12px 6px}.bends div{display:grid;grid-template-columns:1fr 78px 38%;align-items:center;gap:8px;font-size:14px;line-height:1.45}.bends b{text-align:right;font-variant-numeric:tabular-nums}.bends i{position:relative;height:8px;border-radius:4px;background:#0b1826;overflow:hidden}.bends i u{position:absolute;top:0;bottom:0;background:#3b78c4}.bends i s{position:absolute;left:0;top:2px;bottom:2px;background:var(--lit);border-radius:2px}
+.bends .dimmed{opacity:.42}.bends p{margin:2px 0 0;font-size:13px;line-height:1.3;color:var(--dim)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 170px);transform:translateX(-50%);padding:9px 14px;border-radius:var(--r);background:var(--bone);color:var(--ink);font-weight:700;pointer-events:none;max-width:calc(100vw - 40px);text-align:center}
+.start .fine a{display:inline-block;padding:14px 8px;margin:-14px -8px}
+body.starting #tags,body.starting #leads,body.starting .dock,body.starting .slot,body.starting .lists{visibility:hidden}
+
+/* a phone on its side: words and picture on the left, tools down the right */
+@media (max-height:500px) and (min-width:560px){
+  #ui>.slot{left:calc(env(safe-area-inset-left) + 10px);right:auto;margin:0;width:218px;text-align:left}.slot p{text-wrap:wrap}.slot .big{font-size:18px}.slot.full{max-height:calc(100dvh - 150px);overflow:auto}
+  #ui>.dock{left:calc(env(safe-area-inset-left) + 0px);right:auto;margin:0;width:238px}.dock .row{flex-wrap:wrap}.dock .row #small{height:64px}
+  .tools{position:fixed;right:calc(env(safe-area-inset-right) + 10px);top:58px;bottom:8px;flex-direction:column;width:70px}.tools button{height:auto;min-height:44px;justify-content:center;gap:3px}.tools .i{width:21px;height:21px}
+  #ui>.lists{left:calc(env(safe-area-inset-left) + 10px);right:auto;margin:0;bottom:8px;top:8px;width:360px;overflow:auto;padding:8px 12px}.lists button{min-height:44px}
+  .bends div{grid-template-columns:1fr 74px}.bends i{display:none}.bends p{display:none}.shows .all{display:none}.quizzing .opts{position:fixed;right:calc(env(safe-area-inset-right) + 10px);bottom:8px;width:216px}.quizzing #ui>.slot.full{max-height:calc(100dvh - 64px)}
+  .start{padding-top:58px}.start h1{font-size:28px}
+}
+/* a wide screen: the lists are always there, as plain words on the right */
+@media (min-width:900px) and (min-height:501px){
+  #ui>.lists,#ui>.lists[hidden]{display:block!important;left:auto;right:16px;top:50%;bottom:auto;transform:translateY(-50%);width:190px;margin:0;padding:0;background:none;box-shadow:none}.lists section+section{margin-top:16px}.quizzing #ui>.lists,.quizzing .lists{display:none!important}
+  #ui>.dock{max-width:680px}.poses{overflow:visible}.dock .shows{display:none}#small{height:150px;position:fixed;left:16px;bottom:16px}.tag{max-width:170px;font-size:16px}.dock .row:empty{display:none}
+  .slot .big{font-size:26px}.slot .sub{font-size:17px}#ui>.slot{max-width:560px}
+}
+@media (min-width:900px) and (min-height:501px){.bends{max-width:420px;margin:0 auto;width:100%}}
