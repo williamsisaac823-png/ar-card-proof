@@ -1,0 +1,2962 @@
+{
+ "scans": [
+  {
+   "id": "arm",
+   "title": "Arm",
+   "about": "A left arm from the shoulder to the fingertips.",
+   "kind": "model",
+   "dims": [154, 514, 180],
+   "voxel": 0.15,
+   "origin": [12.0, -91.5, -15.9],
+   "file": "arm.bin.gz",
+   "bytes": 3468932,
+   "style": "tissue",
+   "labels": [
+    {
+     "i": 1,
+     "id": "fourth-rib",
+     "name": "Fourth rib",
+     "latin": "Costa IV",
+     "does": "Rib number 4, protects the chest and helps breathing",
+     "group": "bone",
+     "color": "#dcd4bc",
+     "at": [12.225, -27.225, 0.075]
+    },
+    {
+     "i": 2,
+     "id": "fifth-rib",
+     "name": "Fifth rib",
+     "latin": "Costa V",
+     "does": "Rib number 5, protects the chest and helps breathing",
+     "group": "bone",
+     "color": "#e6dac7",
+     "at": [12.675, -30.225, 0.375]
+    },
+    {
+     "i": 3,
+     "id": "sixth-rib",
+     "name": "Sixth rib",
+     "latin": "Costa VI",
+     "does": "Rib number 6, protects the chest and helps breathing",
+     "group": "bone",
+     "color": "#f8ecda",
+     "at": [13.425, -33.675, 0.075]
+    },
+    {
+     "i": 4,
+     "id": "seventh-rib",
+     "name": "Seventh rib",
+     "latin": "Costa VII",
+     "does": "Rib number 7, protects the chest and helps breathing",
+     "group": "bone",
+     "color": "#e0c89d",
+     "at": [13.725, -37.875, 0.975]
+    },
+    {
+     "i": 5,
+     "id": "eighth-rib",
+     "name": "Eighth rib",
+     "latin": "Costa VIII",
+     "does": "Rib number 8, protects the chest and helps breathing",
+     "group": "bone",
+     "color": "#f7eec5",
+     "at": [13.125, -41.775, 0.375]
+    },
+    {
+     "i": 6,
+     "id": "ninth-rib",
+     "name": "Ninth rib",
+     "latin": "Costa IX",
+     "does": "Rib number 9, protects the chest and helps breathing",
+     "group": "bone",
+     "color": "#f9e0b7",
+     "at": [12.975, -45.825, -0.225]
+    },
+    {
+     "i": 7,
+     "id": "tenth-rib",
+     "name": "Tenth rib",
+     "latin": "Costa X",
+     "does": "Rib number 10, protects the chest and helps breathing",
+     "group": "bone",
+     "color": "#f2ddab",
+     "at": [12.675, -50.175, -0.675]
+    },
+    {
+     "i": 8,
+     "id": "first-metacarpal-bone",
+     "name": "First metacarpal bone",
+     "latin": "Os metacarpale I",
+     "does": "Palm bone that carries the thumb",
+     "group": "bone",
+     "color": "#e8dbb0",
+     "at": [30.225, -77.025, 3.675]
+    },
+    {
+     "i": 9,
+     "id": "proximal-phalanx-of-the-thumb",
+     "name": "Proximal phalanx of the thumb",
+     "latin": "Phalanx proximalis pollicis",
+     "does": "First bone of the thumb, next to the palm",
+     "group": "bone",
+     "color": "#e2d9b1",
+     "at": [31.875, -79.425, 5.025]
+    },
+    {
+     "i": 10,
+     "id": "distal-phalanx-of-the-thumb",
+     "name": "Distal phalanx of the thumb",
+     "latin": "Phalanx distalis pollicis",
+     "does": "Last bone of the thumb, under the nail",
+     "group": "bone",
+     "color": "#e0ce9d",
+     "at": [32.775, -81.975, 6.525]
+    },
+    {
+     "i": 11,
+     "id": "second-metacarpal-bone",
+     "name": "Second metacarpal bone",
+     "latin": "Os metacarpale II",
+     "does": "Palm bone that carries the index finger",
+     "group": "bone",
+     "color": "#f9e8c4",
+     "at": [28.725, -79.875, 2.475]
+    },
+    {
+     "i": 12,
+     "id": "proximal-phalanx-of-the-index-finger",
+     "name": "Proximal phalanx of the index finger",
+     "latin": "Phalanx proximalis digiti secundi",
+     "does": "First bone of the index finger, next to the palm",
+     "group": "bone",
+     "color": "#e9d6ac",
+     "at": [30.075, -84.375, 4.125]
+    },
+    {
+     "i": 13,
+     "id": "middle-phalanx-of-the-index-finger",
+     "name": "Middle phalanx of the index finger",
+     "latin": "Phalanx media digiti secundi",
+     "does": "Middle bone of the index finger, bends at both ends",
+     "group": "bone",
+     "color": "#dfcaa4",
+     "at": [31.125, -87.075, 5.925]
+    },
+    {
+     "i": 14,
+     "id": "distal-phalanx-of-the-index-finger",
+     "name": "Distal phalanx of the index finger",
+     "latin": "Phalanx distalis digiti secundi",
+     "does": "Last bone of the index finger, under the nail",
+     "group": "bone",
+     "color": "#e8e4cc",
+     "at": [31.725, -88.575, 7.875]
+    },
+    {
+     "i": 15,
+     "id": "third-metacarpal-bone",
+     "name": "Third metacarpal bone",
+     "latin": "Os metacarpale III",
+     "does": "Palm bone that carries the middle finger",
+     "group": "bone",
+     "color": "#ecd9bc",
+     "at": [27.225, -80.175, 2.475]
+    },
+    {
+     "i": 16,
+     "id": "proximal-phalanx-of-the-middle-finger",
+     "name": "Proximal phalanx of the middle finger",
+     "latin": "Phalanx proximalis digiti tertii",
+     "does": "First bone of the middle finger, next to the palm",
+     "group": "bone",
+     "color": "#f0ecd3",
+     "at": [27.825, -83.625, 4.125]
+    },
+    {
+     "i": 17,
+     "id": "middle-phalanx-of-the-middle-finger",
+     "name": "Middle phalanx of the middle finger",
+     "latin": "Phalanx media digiti tertii",
+     "does": "Middle bone of the middle finger, bends at both ends",
+     "group": "bone",
+     "color": "#dace99",
+     "at": [28.125, -87.525, 6.525]
+    },
+    {
+     "i": 18,
+     "id": "distal-phalanx-of-the-middle-finger",
+     "name": "Distal phalanx of the middle finger",
+     "latin": "Phalanx distalis digiti tertii",
+     "does": "Last bone of the middle finger, under the nail",
+     "group": "bone",
+     "color": "#d6c797",
+     "at": [28.575, -89.325, 8.475]
+    },
+    {
+     "i": 19,
+     "id": "fourth-metacarpal-bone",
+     "name": "Fourth metacarpal bone",
+     "latin": "Os metacarpale IV",
+     "does": "Palm bone that carries the ring finger",
+     "group": "bone",
+     "color": "#ded2a6",
+     "at": [25.575, -80.775, 2.925]
+    },
+    {
+     "i": 20,
+     "id": "proximal-phalanx-of-the-ring-finger",
+     "name": "Proximal phalanx of the ring finger",
+     "latin": "Phalanx proximalis digiti quarti",
+     "does": "First bone of the ring finger, next to the palm",
+     "group": "bone",
+     "color": "#e4d2b7",
+     "at": [25.575, -84.225, 4.575]
+    },
+    {
+     "i": 21,
+     "id": "middle-phalanx-of-the-ring-finger",
+     "name": "Middle phalanx of the ring finger",
+     "latin": "Phalanx media digiti quarti",
+     "does": "Middle bone of the ring finger, bends at both ends",
+     "group": "bone",
+     "color": "#e6dec0",
+     "at": [25.725, -87.225, 6.675]
+    },
+    {
+     "i": 22,
+     "id": "distal-phalanx-of-the-ring-finger",
+     "name": "Distal phalanx of the ring finger",
+     "latin": "Phalanx distalis digiti quarti",
+     "does": "Last bone of the ring finger, under the nail",
+     "group": "bone",
+     "color": "#f8e8b4",
+     "at": [25.875, -88.425, 8.625]
+    },
+    {
+     "i": 23,
+     "id": "fifth-metacarpal-bone",
+     "name": "Fifth metacarpal bone",
+     "latin": "Os metacarpale V",
+     "does": "Palm bone that carries the little finger",
+     "group": "bone",
+     "color": "#f2e4cf",
+     "at": [24.075, -80.325, 3.225]
+    },
+    {
+     "i": 24,
+     "id": "proximal-phalanx-of-the-little-finger",
+     "name": "Proximal phalanx of the little finger",
+     "latin": "Phalanx proximalis digiti minimi",
+     "does": "First bone of the little finger, next to the palm",
+     "group": "bone",
+     "color": "#d8caa6",
+     "at": [23.625, -82.875, 4.575]
+    },
+    {
+     "i": 25,
+     "id": "middle-phalanx-of-the-little-finger",
+     "name": "Middle phalanx of the little finger",
+     "latin": "Phalanx media digiti minimi",
+     "does": "Middle bone of the little finger, bends at both ends",
+     "group": "bone",
+     "color": "#dfd7b6",
+     "at": [23.175, -85.425, 6.225]
+    },
+    {
+     "i": 26,
+     "id": "distal-phalanx-of-the-little-finger",
+     "name": "Distal phalanx of the little finger",
+     "latin": "Phalanx distalis digiti minimi",
+     "does": "Last bone of the little finger, under the nail",
+     "group": "bone",
+     "color": "#e0d3b0",
+     "at": [22.875, -86.925, 7.425]
+    },
+    {
+     "i": 27,
+     "id": "platysma",
+     "name": "Platysma",
+     "latin": "Platysma",
+     "does": "Thin sheet that tightens the neck skin",
+     "group": "muscle",
+     "color": "#e0692d",
+     "at": [12.675, -17.475, -3.375]
+    },
+    {
+     "i": 28,
+     "id": "shoulder-blade-arteries",
+     "name": "Shoulder blade arteries",
+     "latin": "Arteriae suprascapularis, circumflexa scapulae et rami transversae colli",
+     "does": "Feed the muscles round the shoulder blade",
+     "group": "vessel",
+     "color": "#d6100b",
+     "at": [14.025, -23.775, -5.175]
+    },
+    {
+     "i": 29,
+     "id": "clavicle",
+     "name": "Clavicle (collarbone)",
+     "latin": "Clavicula",
+     "does": "Strut that holds the shoulder out",
+     "group": "bone",
+     "color": "#f7ebd3",
+     "at": [13.575, -18.075, -3.825]
+    },
+    {
+     "i": 30,
+     "id": "scapula",
+     "name": "Scapula (shoulder blade)",
+     "latin": "Scapula",
+     "does": "Flat bone that carries the arm socket",
+     "group": "bone",
+     "color": "#e4dbac",
+     "at": [13.725, -21.975, -4.275]
+    },
+    {
+     "i": 31,
+     "id": "costal-cartilage",
+     "name": "Costal cartilage",
+     "latin": "Cartilago costalis",
+     "does": "Springy link between rib and breastbone",
+     "group": "cartilage",
+     "color": "#6ff8ee",
+     "at": [12.225, -49.575, 3.825]
+    },
+    {
+     "i": 32,
+     "id": "humerus",
+     "name": "Humerus",
+     "latin": "Humerus",
+     "does": "Long bone from shoulder to elbow",
+     "group": "bone",
+     "color": "#faf3d8",
+     "at": [20.025, -32.925, -3.225]
+    },
+    {
+     "i": 33,
+     "id": "radius",
+     "name": "Radius",
+     "latin": "Radius",
+     "does": "Forearm bone on the thumb side",
+     "group": "bone",
+     "color": "#faeeba",
+     "at": [26.025, -63.525, -1.275]
+    },
+    {
+     "i": 34,
+     "id": "ulna",
+     "name": "Ulna",
+     "latin": "Ulna",
+     "does": "Forearm bone on the little finger side",
+     "group": "bone",
+     "color": "#e5d7a8",
+     "at": [21.975, -52.275, -3.825]
+    },
+    {
+     "i": 35,
+     "id": "scaphoid-bone",
+     "name": "Scaphoid bone",
+     "latin": "Os scaphoideum",
+     "does": "Wrist bone below the thumb, often broken",
+     "group": "bone",
+     "color": "#ece5c4",
+     "at": [27.075, -74.325, 1.725]
+    },
+    {
+     "i": 36,
+     "id": "lunate-bone",
+     "name": "Lunate bone",
+     "latin": "Os lunatum",
+     "does": "Middle wrist bone next to the radius",
+     "group": "bone",
+     "color": "#e0d9c3",
+     "at": [25.125, -74.475, 1.725]
+    },
+    {
+     "i": 37,
+     "id": "triquetrum",
+     "name": "Triquetrum",
+     "latin": "Os triquetrum",
+     "does": "Wrist bone on the little finger side",
+     "group": "bone",
+     "color": "#ddd2c2",
+     "at": [24.525, -75.375, 2.175]
+    },
+    {
+     "i": 38,
+     "id": "pisiform-bone",
+     "name": "Pisiform bone",
+     "latin": "Os pisiforme",
+     "does": "Small round bone in a wrist tendon",
+     "group": "bone",
+     "color": "#f2e5bc",
+     "at": [24.375, -75.375, 3.225]
+    },
+    {
+     "i": 39,
+     "id": "trapezium",
+     "name": "Trapezium",
+     "latin": "Os trapezium",
+     "does": "Saddle that lets the thumb move freely",
+     "group": "bone",
+     "color": "#ede2d0",
+     "at": [28.125, -75.225, 2.625]
+    },
+    {
+     "i": 40,
+     "id": "trapezoid",
+     "name": "Trapezoid",
+     "latin": "Os trapezoideum",
+     "does": "Small wrist bone under the index finger",
+     "group": "bone",
+     "color": "#dfcaaa",
+     "at": [27.675, -76.125, 1.875]
+    },
+    {
+     "i": 41,
+     "id": "capitate",
+     "name": "Capitate",
+     "latin": "Os capitatum",
+     "does": "Largest wrist bone, in the centre",
+     "group": "bone",
+     "color": "#e5d8bd",
+     "at": [26.625, -75.825, 1.875]
+    },
+    {
+     "i": 42,
+     "id": "hamate-bone",
+     "name": "Hamate bone",
+     "latin": "Os hamatum",
+     "does": "Wrist bone with a small hook",
+     "group": "bone",
+     "color": "#ead5b5",
+     "at": [25.425, -75.975, 1.875]
+    },
+    {
+     "i": 43,
+     "id": "hip-bone",
+     "name": "Hip bone",
+     "latin": "Os coxae",
+     "does": "Joins the spine to the leg",
+     "group": "bone",
+     "color": "#f0e2a9",
+     "at": [12.675, -62.625, 2.025]
+    },
+    {
+     "i": 44,
+     "id": "femur",
+     "name": "Femur (thigh bone)",
+     "latin": "Femur",
+     "does": "Longest and strongest bone of the body",
+     "group": "bone",
+     "color": "#dacbac",
+     "at": [12.975, -78.075, -1.575]
+    },
+    {
+     "i": 45,
+     "id": "shoulder-joint-ligaments",
+     "name": "Shoulder joint ligaments",
+     "latin": "Ligamenta humeri et scapulae",
+     "does": "Hold the arm in its socket",
+     "group": "cartilage",
+     "color": "#40d6d1",
+     "at": [14.925, -20.325, -1.575]
+    },
+    {
+     "i": 46,
+     "id": "elbow-ligaments",
+     "name": "Elbow ligaments",
+     "latin": "Ligamenta cubiti",
+     "does": "Bands that keep the elbow steady",
+     "group": "cartilage",
+     "color": "#9fefd5",
+     "at": [22.875, -51.375, -2.325]
+    },
+    {
+     "i": 47,
+     "id": "interosseous-membrane-of-the-forearm",
+     "name": "Interosseous membrane of the forearm",
+     "latin": "Membrana interossea antebrachii",
+     "does": "Tough sheet between radius and ulna",
+     "group": "cartilage",
+     "color": "#79ae9e",
+     "at": [24.525, -66.675, -0.225]
+    },
+    {
+     "i": 48,
+     "id": "wrist-ligaments",
+     "name": "Wrist ligaments",
+     "latin": "Ligamenta carpi",
+     "does": "Short bands that bind the wrist bones",
+     "group": "cartilage",
+     "color": "#5fe6db",
+     "at": [26.775, -74.475, 2.475]
+    },
+    {
+     "i": 49,
+     "id": "articular-disc-of-the-wrist",
+     "name": "Articular disc of the wrist",
+     "latin": "Discus articularis radioulnaris",
+     "does": "Cushion between the ulna and the wrist",
+     "group": "cartilage",
+     "color": "#4bcbc1",
+     "at": [25.275, -73.875, 1.425]
+    },
+    {
+     "i": 50,
+     "id": "metacarpal-and-finger-ligaments",
+     "name": "Metacarpal and finger ligaments",
+     "latin": "Ligamenta metacarpalia",
+     "does": "Hold the palm and finger joints in line",
+     "group": "cartilage",
+     "color": "#5aebf7",
+     "at": [27.825, -83.025, 5.025]
+    },
+    {
+     "i": 51,
+     "id": "flexor-retinaculum",
+     "name": "Flexor retinaculum",
+     "latin": "Retinaculum flexorum manus",
+     "does": "Strap that forms the roof of the carpal tunnel",
+     "group": "cartilage",
+     "color": "#6eddd8",
+     "at": [25.725, -73.725, 3.525]
+    },
+    {
+     "i": 52,
+     "id": "extensor-retinaculum",
+     "name": "Extensor retinaculum",
+     "latin": "Retinaculum extensorum manus",
+     "does": "Keeps the stretching tendons in place",
+     "group": "cartilage",
+     "color": "#54d8d9",
+     "at": [26.325, -74.325, 0.075]
+    },
+    {
+     "i": 53,
+     "id": "palmar-aponeurosis",
+     "name": "Palmar aponeurosis",
+     "latin": "Aponeurosis palmaris",
+     "does": "Tough sheet under the palm skin",
+     "group": "muscle",
+     "color": "#c77648",
+     "at": [27.525, -81.225, 4.875]
+    },
+    {
+     "i": 54,
+     "id": "fibrous-finger-tendon-sheaths",
+     "name": "Fibrous finger tendon sheaths",
+     "latin": "Vaginae fibrosae digitorum manus",
+     "does": "Hold the bending tendons against the bones",
+     "group": "cartilage",
+     "color": "#4ee5b6",
+     "at": [27.675, -85.575, 6.075]
+    },
+    {
+     "i": 55,
+     "id": "trapezius",
+     "name": "Trapezius",
+     "latin": "Musculus trapezius",
+     "does": "Lifts, pulls back and turns the shoulder blade",
+     "group": "muscle",
+     "color": "#e57d8f",
+     "at": [13.425, -18.675, -6.675]
+    },
+    {
+     "i": 56,
+     "id": "latissimus-dorsi",
+     "name": "Latissimus dorsi",
+     "latin": "Musculus latissimus dorsi",
+     "does": "Pulls the arm down and back",
+     "group": "muscle",
+     "color": "#c16443",
+     "at": [14.625, -35.925, -4.725]
+    },
+    {
+     "i": 57,
+     "id": "deltoid",
+     "name": "Deltoid",
+     "latin": "Musculus deltoideus",
+     "does": "Lifts the arm away from the body",
+     "group": "muscle",
+     "color": "#aa5443",
+     "at": [20.625, -24.825, -5.175]
+    },
+    {
+     "i": 58,
+     "id": "pectoralis-major",
+     "name": "Pectoralis major",
+     "latin": "Musculus pectoralis major",
+     "does": "Pulls the arm forward and inward",
+     "group": "muscle",
+     "color": "#cd664e",
+     "at": [13.875, -27.225, 3.825]
+    },
+    {
+     "i": 59,
+     "id": "pectoralis-minor",
+     "name": "Pectoralis minor",
+     "latin": "Musculus pectoralis minor",
+     "does": "Pulls the shoulder blade forward and down",
+     "group": "muscle",
+     "color": "#e16d44",
+     "at": [12.825, -21.525, 0.075]
+    },
+    {
+     "i": 60,
+     "id": "serratus-anterior",
+     "name": "Serratus anterior",
+     "latin": "Musculus serratus anterior",
+     "does": "Holds the shoulder blade against the ribs",
+     "group": "muscle",
+     "color": "#cd504c",
+     "at": [14.175, -30.825, -0.225]
+    },
+    {
+     "i": 61,
+     "id": "supraspinatus",
+     "name": "Supraspinatus",
+     "latin": "Musculus supraspinatus",
+     "does": "Starts lifting the arm to the side",
+     "group": "muscle",
+     "color": "#e54851",
+     "at": [13.425, -20.025, -5.475]
+    },
+    {
+     "i": 62,
+     "id": "infraspinatus",
+     "name": "Infraspinatus",
+     "latin": "Musculus infraspinatus",
+     "does": "Turns the arm outward at the shoulder",
+     "group": "muscle",
+     "color": "#dd422b",
+     "at": [14.325, -23.175, -7.275]
+    },
+    {
+     "i": 63,
+     "id": "subscapularis",
+     "name": "Subscapularis",
+     "latin": "Musculus subscapularis",
+     "does": "Turns the arm inward at the shoulder",
+     "group": "muscle",
+     "color": "#c16336",
+     "at": [12.825, -23.175, -3.375]
+    },
+    {
+     "i": 64,
+     "id": "teres-minor",
+     "name": "Teres minor",
+     "latin": "Musculus teres minor",
+     "does": "Helps to turn the arm outward",
+     "group": "muscle",
+     "color": "#c25d4c",
+     "at": [15.525, -24.825, -6.525]
+    },
+    {
+     "i": 65,
+     "id": "teres-major",
+     "name": "Teres major",
+     "latin": "Musculus teres major",
+     "does": "Pulls the arm back and turns it in",
+     "group": "muscle",
+     "color": "#cd4c60",
+     "at": [14.325, -30.525, -6.525]
+    },
+    {
+     "i": 66,
+     "id": "external-intercostals",
+     "name": "External intercostals",
+     "latin": "Musculi intercostales externi",
+     "does": "Lift the ribs when you breathe in",
+     "group": "muscle",
+     "color": "#cc6979",
+     "at": [13.875, -38.475, -0.225]
+    },
+    {
+     "i": 67,
+     "id": "internal-intercostals",
+     "name": "Internal intercostals",
+     "latin": "Musculi intercostales interni",
+     "does": "Lower the ribs when you breathe out hard",
+     "group": "muscle",
+     "color": "#e4476c",
+     "at": [13.425, -37.125, 2.175]
+    },
+    {
+     "i": 68,
+     "id": "diaphragm",
+     "name": "Diaphragm",
+     "latin": "Diaphragma",
+     "does": "Main breathing muscle, pulls the lungs down",
+     "group": "muscle",
+     "color": "#9d2e25",
+     "at": [12.225, -46.125, 1.125]
+    },
+    {
+     "i": 69,
+     "id": "external-oblique",
+     "name": "External oblique",
+     "latin": "Musculus obliquus externus abdominis",
+     "does": "Turns and bends the trunk",
+     "group": "muscle",
+     "color": "#bc5539",
+     "at": [13.125, -44.475, 5.175]
+    },
+    {
+     "i": 70,
+     "id": "internal-oblique",
+     "name": "Internal oblique",
+     "latin": "Musculus obliquus internus abdominis",
+     "does": "Turns the trunk toward the same side",
+     "group": "muscle",
+     "color": "#ad4244",
+     "at": [12.225, -61.125, 3.225]
+    },
+    {
+     "i": 71,
+     "id": "transversus-abdominis",
+     "name": "Transversus abdominis",
+     "latin": "Musculus transversus abdominis",
+     "does": "Holds the belly in like a belt",
+     "group": "muscle",
+     "color": "#8f213c",
+     "at": [12.375, -41.775, 2.625]
+    },
+    {
+     "i": 72,
+     "id": "biceps-brachii",
+     "name": "Biceps brachii",
+     "latin": "Musculus biceps brachii",
+     "does": "Bends the elbow and turns the palm up",
+     "group": "muscle",
+     "color": "#8b594a",
+     "at": [19.725, -36.525, -0.975]
+    },
+    {
+     "i": 73,
+     "id": "coracobrachialis",
+     "name": "Coracobrachialis",
+     "latin": "Musculus coracobrachialis",
+     "does": "Helps to bring the arm forward",
+     "group": "muscle",
+     "color": "#db778d",
+     "at": [16.275, -27.675, -2.025]
+    },
+    {
+     "i": 74,
+     "id": "brachialis",
+     "name": "Brachialis",
+     "latin": "Musculus brachialis",
+     "does": "Strongest muscle that bends the elbow",
+     "group": "muscle",
+     "color": "#832c41",
+     "at": [20.175, -45.075, -2.775]
+    },
+    {
+     "i": 75,
+     "id": "triceps-brachii",
+     "name": "Triceps brachii",
+     "latin": "Musculus triceps brachii",
+     "does": "Straightens the elbow when you push",
+     "group": "muscle",
+     "color": "#e07d47",
+     "at": [19.425, -37.125, -5.775]
+    },
+    {
+     "i": 76,
+     "id": "brachioradialis",
+     "name": "Brachioradialis",
+     "latin": "Musculus brachioradialis",
+     "does": "Bends the elbow with the thumb up",
+     "group": "muscle",
+     "color": "#c65456",
+     "at": [26.175, -53.325, -1.125]
+    },
+    {
+     "i": 77,
+     "id": "extensor-carpi-radialis-longus",
+     "name": "Extensor carpi radialis longus",
+     "latin": "Musculus extensor carpi radialis longus",
+     "does": "Bends the wrist back and toward the thumb",
+     "group": "muscle",
+     "color": "#d0623b",
+     "at": [26.175, -52.725, -3.525]
+    },
+    {
+     "i": 78,
+     "id": "extensor-carpi-radialis-brevis",
+     "name": "Extensor carpi radialis brevis",
+     "latin": "Musculus extensor carpi radialis brevis",
+     "does": "Bends the wrist back, steadies your grip",
+     "group": "muscle",
+     "color": "#9a413c",
+     "at": [25.725, -58.875, -3.225]
+    },
+    {
+     "i": 79,
+     "id": "extensor-digitorum",
+     "name": "Extensor digitorum",
+     "latin": "Musculus extensor digitorum",
+     "does": "Straightens the four long fingers",
+     "group": "muscle",
+     "color": "#cf3f62",
+     "at": [25.575, -63.225, -3.225]
+    },
+    {
+     "i": 80,
+     "id": "extensor-digiti-minimi",
+     "name": "Extensor digiti minimi",
+     "latin": "Musculus extensor digiti minimi",
+     "does": "Helps to straighten the little finger",
+     "group": "muscle",
+     "color": "#bf6d5a",
+     "at": [24.525, -65.025, -2.625]
+    },
+    {
+     "i": 81,
+     "id": "extensor-carpi-ulnaris",
+     "name": "Extensor carpi ulnaris",
+     "latin": "Musculus extensor carpi ulnaris",
+     "does": "Bends the wrist back and toward the little finger",
+     "group": "muscle",
+     "color": "#a85528",
+     "at": [23.625, -57.975, -4.275]
+    },
+    {
+     "i": 82,
+     "id": "extensor-indicis",
+     "name": "Extensor indicis",
+     "latin": "Musculus extensor indicis",
+     "does": "Lets you point with the index finger",
+     "group": "muscle",
+     "color": "#84341e",
+     "at": [25.275, -72.075, 0.375]
+    },
+    {
+     "i": 83,
+     "id": "extensor-pollicis-longus",
+     "name": "Extensor pollicis longus",
+     "latin": "Musculus extensor pollicis longus",
+     "does": "Straightens the tip of the thumb",
+     "group": "muscle",
+     "color": "#e3624d",
+     "at": [24.975, -69.375, -0.375]
+    },
+    {
+     "i": 84,
+     "id": "extensor-pollicis-brevis",
+     "name": "Extensor pollicis brevis",
+     "latin": "Musculus extensor pollicis brevis",
+     "does": "Straightens the base of the thumb",
+     "group": "muscle",
+     "color": "#aa5063",
+     "at": [26.625, -70.125, -0.675]
+    },
+    {
+     "i": 85,
+     "id": "abductor-pollicis-longus",
+     "name": "Abductor pollicis longus",
+     "latin": "Musculus abductor pollicis longus",
+     "does": "Moves the thumb away from the hand",
+     "group": "muscle",
+     "color": "#dc5b76",
+     "at": [25.275, -64.275, -1.875]
+    },
+    {
+     "i": 86,
+     "id": "supinator",
+     "name": "Supinator",
+     "latin": "Musculus supinator",
+     "does": "Forearm muscle that turns the palm up",
+     "group": "muscle",
+     "color": "#a5364a",
+     "at": [24.225, -53.925, -3.525]
+    },
+    {
+     "i": 87,
+     "id": "pronator-teres",
+     "name": "Pronator teres",
+     "latin": "Musculus pronator teres",
+     "does": "Forearm muscle that turns the palm down",
+     "group": "muscle",
+     "color": "#e4897d",
+     "at": [23.025, -54.675, -0.525]
+    },
+    {
+     "i": 88,
+     "id": "pronator-quadratus",
+     "name": "Pronator quadratus",
+     "latin": "Musculus pronator quadratus",
+     "does": "Turns the palm down near the wrist",
+     "group": "muscle",
+     "color": "#9e3133",
+     "at": [25.725, -70.425, 1.275]
+    },
+    {
+     "i": 89,
+     "id": "flexor-carpi-radialis",
+     "name": "Flexor carpi radialis",
+     "latin": "Musculus flexor carpi radialis",
+     "does": "Bends the wrist toward the thumb side",
+     "group": "muscle",
+     "color": "#c24045",
+     "at": [23.325, -59.175, 1.125]
+    },
+    {
+     "i": 90,
+     "id": "flexor-carpi-ulnaris",
+     "name": "Flexor carpi ulnaris",
+     "latin": "Musculus flexor carpi ulnaris",
+     "does": "Bends the wrist toward the little finger",
+     "group": "muscle",
+     "color": "#8d3434",
+     "at": [21.675, -59.025, -3.075]
+    },
+    {
+     "i": 91,
+     "id": "palmaris-longus",
+     "name": "Palmaris longus",
+     "latin": "Musculus palmaris longus",
+     "does": "Tightens the palm sheet, missing in some people",
+     "group": "muscle",
+     "color": "#993e2e",
+     "at": [21.075, -57.975, 0.675]
+    },
+    {
+     "i": 92,
+     "id": "flexor-digitorum-superficialis",
+     "name": "Flexor digitorum superficialis",
+     "latin": "Musculus flexor digitorum superficialis",
+     "does": "Bends the middle joints of the fingers",
+     "group": "muscle",
+     "color": "#ab3a22",
+     "at": [20.775, -54.825, -1.725]
+    },
+    {
+     "i": 93,
+     "id": "flexor-digitorum-profundus",
+     "name": "Flexor digitorum profundus",
+     "latin": "Musculus flexor digitorum profundus",
+     "does": "Deep muscle that bends the fingertips",
+     "group": "muscle",
+     "color": "#dd7336",
+     "at": [23.625, -63.225, -0.075]
+    },
+    {
+     "i": 94,
+     "id": "flexor-pollicis-longus",
+     "name": "Flexor pollicis longus",
+     "latin": "Musculus flexor pollicis longus",
+     "does": "Bends the tip of the thumb",
+     "group": "muscle",
+     "color": "#c95868",
+     "at": [26.175, -67.425, 0.375]
+    },
+    {
+     "i": 95,
+     "id": "thenar-muscles",
+     "name": "Thenar muscles",
+     "latin": "Musculi thenares",
+     "does": "Bring the thumb across the palm",
+     "group": "muscle",
+     "color": "#d54559",
+     "at": [28.725, -76.875, 4.275]
+    },
+    {
+     "i": 96,
+     "id": "adductor-pollicis",
+     "name": "Adductor pollicis",
+     "latin": "Musculus adductor pollicis",
+     "does": "Presses the thumb against the hand",
+     "group": "muscle",
+     "color": "#831c1c",
+     "at": [29.325, -78.525, 3.375]
+    },
+    {
+     "i": 97,
+     "id": "hypothenar-muscles",
+     "name": "Hypothenar muscles",
+     "latin": "Musculi hypothenares",
+     "does": "Small muscles that move the little finger",
+     "group": "muscle",
+     "color": "#de6d5f",
+     "at": [23.925, -78.225, 3.975]
+    },
+    {
+     "i": 98,
+     "id": "lumbricals-of-the-hand",
+     "name": "Lumbricals of the hand",
+     "latin": "Musculi lumbricales manus",
+     "does": "Bend the knuckles and straighten the fingers",
+     "group": "muscle",
+     "color": "#ba5a5f",
+     "at": [26.775, -81.525, 3.675]
+    },
+    {
+     "i": 99,
+     "id": "palmar-interossei",
+     "name": "Palmar interossei",
+     "latin": "Musculi interossei palmares",
+     "does": "Pull the fingers together, toward the middle",
+     "group": "muscle",
+     "color": "#e5593a",
+     "at": [24.525, -80.025, 3.525]
+    },
+    {
+     "i": 100,
+     "id": "dorsal-interossei-of-the-hand",
+     "name": "Dorsal interossei of the hand",
+     "latin": "Musculi interossei dorsales manus",
+     "does": "Spread the fingers away from each other",
+     "group": "muscle",
+     "color": "#df7774",
+     "at": [28.125, -79.875, 2.475]
+    },
+    {
+     "i": 101,
+     "id": "synovial-tendon-sheaths-of-the-hand",
+     "name": "Synovial tendon sheaths of the hand",
+     "latin": "Vaginae synoviales manus",
+     "does": "Slippery sleeves that let the tendons glide",
+     "group": "fluid",
+     "color": "#54bcd2",
+     "at": [25.875, -78.075, 3.525]
+    },
+    {
+     "i": 102,
+     "id": "gluteus-maximus",
+     "name": "Gluteus maximus",
+     "latin": "Musculus gluteus maximus",
+     "does": "Straightens the hip, helps you stand up",
+     "group": "muscle",
+     "color": "#a26747",
+     "at": [12.825, -74.625, -5.475]
+    },
+    {
+     "i": 103,
+     "id": "gluteus-medius",
+     "name": "Gluteus medius",
+     "latin": "Musculus gluteus medius",
+     "does": "Keeps the pelvis level when you walk",
+     "group": "muscle",
+     "color": "#dc582d",
+     "at": [13.275, -68.175, -3.375]
+    },
+    {
+     "i": 104,
+     "id": "gluteus-minimus",
+     "name": "Gluteus minimus",
+     "latin": "Musculus gluteus minimus",
+     "does": "Lifts the leg to the side",
+     "group": "muscle",
+     "color": "#a92022",
+     "at": [12.825, -69.825, -0.825]
+    },
+    {
+     "i": 105,
+     "id": "tensor-fasciae-latae",
+     "name": "Tensor fasciae latae",
+     "latin": "Musculus tensor fasciae latae",
+     "does": "Tightens the outer thigh band",
+     "group": "muscle",
+     "color": "#83411b",
+     "at": [13.425, -71.625, 2.925]
+    },
+    {
+     "i": 106,
+     "id": "iliotibial-tract",
+     "name": "Iliotibial tract",
+     "latin": "Tractus iliotibialis",
+     "does": "Long band that steadies hip and knee",
+     "group": "muscle",
+     "color": "#96201f",
+     "at": [14.775, -77.325, -1.275]
+    },
+    {
+     "i": 107,
+     "id": "piriformis",
+     "name": "Piriformis",
+     "latin": "Musculus piriformis",
+     "does": "Turns the thigh out, lies on the sciatic nerve",
+     "group": "muscle",
+     "color": "#d6886f",
+     "at": [12.375, -73.875, -2.175]
+    },
+    {
+     "i": 108,
+     "id": "deep-hip-rotators",
+     "name": "Deep hip rotators",
+     "latin": "Musculi rotatores coxae",
+     "does": "Turn the thigh outward at the hip",
+     "group": "muscle",
+     "color": "#dd9872",
+     "at": [12.375, -74.925, -1.425]
+    },
+    {
+     "i": 109,
+     "id": "sartorius",
+     "name": "Sartorius",
+     "latin": "Musculus sartorius",
+     "does": "Longest muscle, helps you sit cross-legged",
+     "group": "muscle",
+     "color": "#a34b3d",
+     "at": [12.225, -66.675, 4.725]
+    },
+    {
+     "i": 110,
+     "id": "rectus-femoris",
+     "name": "Rectus femoris",
+     "latin": "Musculus rectus femoris",
+     "does": "Straightens the knee and lifts the thigh",
+     "group": "muscle",
+     "color": "#c9786e",
+     "at": [13.125, -83.775, 2.925]
+    },
+    {
+     "i": 111,
+     "id": "vastus-lateralis",
+     "name": "Vastus lateralis",
+     "latin": "Musculus vastus lateralis",
+     "does": "Straightens the knee from the outer side",
+     "group": "muscle",
+     "color": "#c04936",
+     "at": [13.725, -86.625, -0.375]
+    },
+    {
+     "i": 112,
+     "id": "vastus-intermedius",
+     "name": "Vastus intermedius",
+     "latin": "Musculus vastus intermedius",
+     "does": "Straightens the knee from underneath",
+     "group": "muscle",
+     "color": "#8a3640",
+     "at": [12.525, -87.525, 1.125]
+    },
+    {
+     "i": 113,
+     "id": "segmental-bronchi",
+     "name": "Segmental bronchi",
+     "latin": "Bronchi segmentales",
+     "does": "Spread the air through the lung",
+     "group": "organ",
+     "color": "#ea7556",
+     "at": [12.225, -38.775, 2.475]
+    },
+    {
+     "i": 114,
+     "id": "pulmonary-arteries",
+     "name": "Pulmonary arteries",
+     "latin": "Arteriae pulmonales",
+     "does": "Bring used blood to the lungs",
+     "group": "vessel",
+     "color": "#1547bf",
+     "at": [12.375, -38.175, 1.725]
+    },
+    {
+     "i": 115,
+     "id": "pulmonary-veins",
+     "name": "Pulmonary veins",
+     "latin": "Venae pulmonales",
+     "does": "Bring fresh blood back to the heart",
+     "group": "vessel",
+     "color": "#e3111c",
+     "at": [12.075, -38.775, 2.325]
+    },
+    {
+     "i": 116,
+     "id": "pleura",
+     "name": "Pleura",
+     "latin": "Pleura",
+     "does": "Smooth lining that lets the lungs slide",
+     "group": "organ",
+     "color": "#c57030",
+     "at": [12.975, -37.875, 0.375]
+    },
+    {
+     "i": 117,
+     "id": "axillary-artery",
+     "name": "Axillary artery",
+     "latin": "Arteria axillaris",
+     "does": "Feeds the shoulder and passes to the arm",
+     "group": "vessel",
+     "color": "#cc2b3f",
+     "at": [16.125, -24.225, -0.675]
+    },
+    {
+     "i": 118,
+     "id": "side-chest-arteries",
+     "name": "Side chest arteries",
+     "latin": "Arteriae thoracicae laterales et thoracodorsales",
+     "does": "Feed the chest muscles and the side wall",
+     "group": "vessel",
+     "color": "#c50d16",
+     "at": [12.675, -32.475, 4.275]
+    },
+    {
+     "i": 119,
+     "id": "intercostal-arteries",
+     "name": "Intercostal arteries",
+     "latin": "Arteriae intercostales",
+     "does": "Run under each rib round the chest",
+     "group": "vessel",
+     "color": "#f34253",
+     "at": [13.275, -34.725, -0.075]
+    },
+    {
+     "i": 120,
+     "id": "axillary-vein",
+     "name": "Axillary vein",
+     "latin": "Vena axillaris",
+     "does": "Drains the arm and the shoulder",
+     "group": "vessel",
+     "color": "#2051ec",
+     "at": [14.175, -24.975, -0.075]
+    },
+    {
+     "i": 121,
+     "id": "side-chest-veins",
+     "name": "Side chest veins",
+     "latin": "Venae thoracicae laterales et thoracodorsales",
+     "does": "Drain the side wall of the chest",
+     "group": "vessel",
+     "color": "#2b50b6",
+     "at": [13.125, -34.275, 4.575]
+    },
+    {
+     "i": 122,
+     "id": "shoulder-blade-veins",
+     "name": "Shoulder blade veins",
+     "latin": "Venae suprascapulares et circumflexae scapulae",
+     "does": "Drain the muscles round the shoulder blade",
+     "group": "vessel",
+     "color": "#436ca4",
+     "at": [14.325, -24.375, -3.075]
+    },
+    {
+     "i": 123,
+     "id": "intercostal-veins",
+     "name": "Intercostal veins",
+     "latin": "Venae intercostales",
+     "does": "Run under each rib and drain the chest wall",
+     "group": "vessel",
+     "color": "#438cef",
+     "at": [13.125, -34.575, 0.225]
+    },
+    {
+     "i": 124,
+     "id": "internal-iliac-vein",
+     "name": "Internal iliac vein",
+     "latin": "Vena iliaca interna",
+     "does": "Drains the pelvis and the buttocks",
+     "group": "vessel",
+     "color": "#47579f",
+     "at": [12.375, -61.725, 3.225]
+    },
+    {
+     "i": 125,
+     "id": "brachial-artery",
+     "name": "Brachial artery",
+     "latin": "Arteria brachialis",
+     "does": "Feeds the arm, used for blood pressure",
+     "group": "vessel",
+     "color": "#b83f32",
+     "at": [18.375, -41.025, -2.325]
+    },
+    {
+     "i": 126,
+     "id": "radial-artery",
+     "name": "Radial artery",
+     "latin": "Arteria radialis",
+     "does": "Beats at the thumb side of the wrist",
+     "group": "vessel",
+     "color": "#dd273f",
+     "at": [26.025, -62.775, 0.225]
+    },
+    {
+     "i": 127,
+     "id": "interosseous-arteries",
+     "name": "Interosseous arteries",
+     "latin": "Arteriae interosseae antebrachii",
+     "does": "Feed the deep muscles of the forearm",
+     "group": "vessel",
+     "color": "#c83c32",
+     "at": [23.175, -56.325, -0.825]
+    },
+    {
+     "i": 128,
+     "id": "ulnar-artery",
+     "name": "Ulnar artery",
+     "latin": "Arteria ulnaris",
+     "does": "Feeds the little finger side of the hand",
+     "group": "vessel",
+     "color": "#d63630",
+     "at": [22.875, -64.275, -0.075]
+    },
+    {
+     "i": 129,
+     "id": "palmar-arches",
+     "name": "Palmar arches",
+     "latin": "Arcus palmares",
+     "does": "Loops that feed the palm and fingers",
+     "group": "vessel",
+     "color": "#b80918",
+     "at": [27.375, -78.975, 3.225]
+    },
+    {
+     "i": 130,
+     "id": "digital-arteries-of-the-hand",
+     "name": "Digital arteries of the hand",
+     "latin": "Arteriae digitales manus",
+     "does": "Run along both sides of each finger",
+     "group": "vessel",
+     "color": "#b92738",
+     "at": [28.275, -82.575, 3.375]
+    },
+    {
+     "i": 131,
+     "id": "cephalic-and-basilic-veins",
+     "name": "Cephalic and basilic veins",
+     "latin": "Venae cephalica et basilica",
+     "does": "Run under the skin, used to take blood",
+     "group": "vessel",
+     "color": "#586ad0",
+     "at": [21.975, -50.775, -0.825]
+    },
+    {
+     "i": 132,
+     "id": "deep-arm-veins",
+     "name": "Deep arm veins",
+     "latin": "Venae profundae membri superioris",
+     "does": "Run beside the arteries of the arm",
+     "group": "vessel",
+     "color": "#215dc4",
+     "at": [21.975, -49.725, -1.725]
+    },
+    {
+     "i": 133,
+     "id": "veins-of-the-hand",
+     "name": "Veins of the hand",
+     "latin": "Venae manus",
+     "does": "Drain the fingers and the hand",
+     "group": "vessel",
+     "color": "#186dbb",
+     "at": [28.425, -82.875, 4.275]
+    },
+    {
+     "i": 134,
+     "id": "deep-femoral-artery",
+     "name": "Deep femoral artery",
+     "latin": "Arteria profunda femoris",
+     "does": "Deep branch that feeds the thigh muscles",
+     "group": "vessel",
+     "color": "#e12e35",
+     "at": [12.525, -86.775, 0.375]
+    },
+    {
+     "i": 135,
+     "id": "deep-femoral-vein",
+     "name": "Deep femoral vein",
+     "latin": "Vena profunda femoris",
+     "does": "Deep vein that drains the thigh muscles",
+     "group": "vessel",
+     "color": "#6093f1",
+     "at": [13.575, -77.925, -0.075]
+    },
+    {
+     "i": 136,
+     "id": "shoulder-blade-nerves",
+     "name": "Shoulder blade nerves",
+     "latin": "Nervi suprascapularis, dorsalis scapulae et subscapulares",
+     "does": "Move the muscles round the shoulder blade",
+     "group": "nerve",
+     "color": "#d4ca20",
+     "at": [12.975, -22.875, -6.375]
+    },
+    {
+     "i": 137,
+     "id": "pectoral-nerves",
+     "name": "Pectoral nerves",
+     "latin": "Nervi pectorales",
+     "does": "Move the two chest muscles in front",
+     "group": "nerve",
+     "color": "#dbda07",
+     "at": [13.125, -30.675, 7.875]
+    },
+    {
+     "i": 138,
+     "id": "long-thoracic-and-thoracodorsal-nerves",
+     "name": "Long thoracic and thoracodorsal nerves",
+     "latin": "Nervus thoracicus longus et nervus thoracodorsalis",
+     "does": "Move serratus anterior and latissimus dorsi",
+     "group": "nerve",
+     "color": "#edc30a",
+     "at": [14.775, -30.825, -5.925]
+    },
+    {
+     "i": 139,
+     "id": "axillary-nerve",
+     "name": "Axillary nerve",
+     "latin": "Nervus axillaris",
+     "does": "Moves the deltoid and feels the shoulder",
+     "group": "nerve",
+     "color": "#d9c504",
+     "at": [16.575, -25.425, -4.125]
+    },
+    {
+     "i": 140,
+     "id": "musculocutaneous-nerve",
+     "name": "Musculocutaneous nerve",
+     "latin": "Nervus musculocutaneus",
+     "does": "Moves the biceps, feels the outer forearm",
+     "group": "nerve",
+     "color": "#e7c745",
+     "at": [21.675, -45.225, -2.175]
+    },
+    {
+     "i": 141,
+     "id": "medial-cutaneous-nerves-of-the-arm-and-forearm",
+     "name": "Medial cutaneous nerves of the arm and forearm",
+     "latin": "Nervi cutanei brachii et antebrachii mediales",
+     "does": "Feel the inner side of the arm and forearm",
+     "group": "nerve",
+     "color": "#efd609",
+     "at": [18.975, -44.025, -1.725]
+    },
+    {
+     "i": 142,
+     "id": "median-nerve",
+     "name": "Median nerve",
+     "latin": "Nervus medianus",
+     "does": "Moves the thumb, feels three fingers",
+     "group": "nerve",
+     "color": "#fee405",
+     "at": [24.675, -68.625, 1.725]
+    },
+    {
+     "i": 143,
+     "id": "ulnar-nerve",
+     "name": "Ulnar nerve",
+     "latin": "Nervus ulnaris",
+     "does": "Moves small hand muscles, the funny bone",
+     "group": "nerve",
+     "color": "#dcb70c",
+     "at": [20.025, -61.275, -1.725]
+    },
+    {
+     "i": 144,
+     "id": "radial-nerve",
+     "name": "Radial nerve",
+     "latin": "Nervus radialis",
+     "does": "Straightens the elbow, wrist and fingers",
+     "group": "nerve",
+     "color": "#fee81a",
+     "at": [24.375, -55.725, -3.075]
+    },
+    {
+     "i": 145,
+     "id": "intercostal-nerves",
+     "name": "Intercostal nerves",
+     "latin": "Nervi intercostales",
+     "does": "Move the rib muscles and feel the chest",
+     "group": "nerve",
+     "color": "#f9e328",
+     "at": [12.375, -31.125, 0.525]
+    },
+    {
+     "i": 146,
+     "id": "lateral-femoral-cutaneous-nerve",
+     "name": "Lateral femoral cutaneous nerve",
+     "latin": "Nervus cutaneus femoris lateralis",
+     "does": "Feels the skin of the outer thigh",
+     "group": "nerve",
+     "color": "#edcb2d",
+     "at": [13.875, -81.525, 4.275]
+    },
+    {
+     "i": 147,
+     "id": "groin-nerves",
+     "name": "Groin nerves",
+     "latin": "Nervi iliohypogastricus, ilioinguinalis et genitofemoralis",
+     "does": "Feel the groin and lower belly",
+     "group": "nerve",
+     "color": "#eceb37",
+     "at": [12.225, -61.725, 3.375]
+    },
+    {
+     "i": 148,
+     "id": "lymph-nodes",
+     "name": "Lymph nodes",
+     "latin": "Nodi lymphoidei",
+     "does": "Small filters that catch germs",
+     "group": "gland",
+     "color": "#98e551",
+     "at": [15.825, -24.075, 0.675]
+    },
+    {
+     "i": 149,
+     "id": "joint-capsules",
+     "name": "Joint capsules",
+     "latin": "Capsulae articulares",
+     "does": "Thin bags that close the joints",
+     "group": "cartilage",
+     "color": "#88e6e7",
+     "at": [15.675, -21.675, -5.025]
+    },
+    {
+     "i": 150,
+     "id": "bursae-and-tendon-sheaths",
+     "name": "Bursae and tendon sheaths",
+     "latin": "Bursae synoviales",
+     "does": "Slippery pockets that let tendons glide",
+     "group": "fluid",
+     "color": "#6792c1",
+     "at": [16.425, -18.225, -4.725]
+    },
+    {
+     "i": 151,
+     "id": "fascia",
+     "name": "Fascia",
+     "latin": "Fasciae",
+     "does": "Thin wrappings that divide the muscles",
+     "group": "muscle",
+     "color": "#d27862",
+     "at": [19.275, -43.875, -0.975]
+    },
+    {
+     "i": 152,
+     "id": "skin",
+     "name": "Skin",
+     "latin": "Cutis",
+     "does": "Outer wrapping that keeps germs and water out",
+     "group": "skin",
+     "color": "#e8b89a",
+     "at": [19.275, -55.125, 0.075]
+    },
+    {
+     "i": 153,
+     "id": "fat-under-the-skin",
+     "name": "Fat under the skin",
+     "latin": "Tela subcutanea",
+     "does": "Soft layer that stores energy and keeps warmth",
+     "group": "fat",
+     "color": "#f6d77e",
+     "at": [18.375, -48.675, -1.275]
+    },
+    {
+     "i": 154,
+     "id": "deep-fat-and-loose-tissue",
+     "name": "Deep fat and loose tissue",
+     "latin": "Textus connectivus laxus",
+     "does": "Soft packing between the muscles and organs",
+     "group": "fat",
+     "color": "#d9b665",
+     "at": [16.125, -30.825, 0.825]
+    },
+    {
+     "i": 155,
+     "id": "joint-cartilage",
+     "name": "Joint cartilage",
+     "latin": "Cartilago articularis",
+     "does": "Smooth coat that lets the bones glide",
+     "group": "cartilage",
+     "color": "#67d0af",
+     "at": [22.875, -50.775, -3.675]
+    },
+    {
+     "i": 156,
+     "id": "small-arteries",
+     "name": "Small arteries",
+     "latin": "Arteriae minores",
+     "does": "Thin side branches that carry fresh blood",
+     "group": "vessel",
+     "color": "#c03339",
+     "at": [12.225, -61.875, 3.225]
+    },
+    {
+     "i": 157,
+     "id": "small-nerves",
+     "name": "Small nerves",
+     "latin": "Nervi minores",
+     "does": "Thin branches for feeling and movement",
+     "group": "nerve",
+     "color": "#fbcc09",
+     "at": [12.075, -21.975, -2.625]
+    },
+    {
+     "i": 158,
+     "id": "small-muscles",
+     "name": "Small muscles",
+     "latin": "Musculi minores",
+     "does": "Little muscles, too small to name here",
+     "group": "muscle",
+     "color": "#8f2c1e",
+     "at": [12.225, -65.025, 5.625]
+    }
+   ]
+  },
+  {
+   "id": "leg",
+   "title": "Leg",
+   "about": "A left leg from the hip to the toes.",
+   "kind": "model",
+   "dims": [117, 530, 184],
+   "voxel": 0.18,
+   "origin": [0.3, -161.4, -18.0],
+   "file": "leg.bin.gz",
+   "bytes": 3344653,
+   "style": "tissue",
+   "labels": [
+    {
+     "i": 1,
+     "id": "cauda-equina",
+     "name": "Cauda equina",
+     "latin": "Cauda equina",
+     "does": "Loose nerve roots below the spinal cord",
+     "group": "nerve",
+     "color": "#cfc230",
+     "at": [0.39, -70.05, -8.19]
+    },
+    {
+     "i": 2,
+     "id": "sacrum",
+     "name": "Sacrum",
+     "latin": "Os sacrum",
+     "does": "Five fused bones that carry the spine",
+     "group": "bone",
+     "color": "#ded1b5",
+     "at": [3.27, -66.99, -5.31]
+    },
+    {
+     "i": 3,
+     "id": "coccyx",
+     "name": "Coccyx (tailbone)",
+     "latin": "Os coccygis",
+     "does": "Small end of the spine",
+     "group": "bone",
+     "color": "#efe2b1",
+     "at": [0.75, -74.73, -7.83]
+    },
+    {
+     "i": 4,
+     "id": "spine-ligaments",
+     "name": "Spine ligaments",
+     "latin": "Ligamenta columnae vertebralis",
+     "does": "Bands that hold the spine together",
+     "group": "cartilage",
+     "color": "#4be3c8",
+     "at": [0.75, -66.45, -2.43]
+    },
+    {
+     "i": 5,
+     "id": "hip-bone",
+     "name": "Hip bone",
+     "latin": "Os coxae",
+     "does": "Joins the spine to the leg",
+     "group": "bone",
+     "color": "#f0e2a9",
+     "at": [7.05, -70.77, -1.89]
+    },
+    {
+     "i": 6,
+     "id": "femur",
+     "name": "Femur (thigh bone)",
+     "latin": "Femur",
+     "does": "Longest and strongest bone of the body",
+     "group": "bone",
+     "color": "#dacbac",
+     "at": [9.75, -96.33, -0.27]
+    },
+    {
+     "i": 7,
+     "id": "patella",
+     "name": "Patella (kneecap)",
+     "latin": "Patella",
+     "does": "Guides the thigh tendon over the knee",
+     "group": "bone",
+     "color": "#f0dbb3",
+     "at": [7.95, -115.41, 0.81]
+    },
+    {
+     "i": 8,
+     "id": "tibia",
+     "name": "Tibia (shin bone)",
+     "latin": "Tibia",
+     "does": "Carries the weight of the lower leg",
+     "group": "bone",
+     "color": "#efe3c8",
+     "at": [8.13, -128.91, -2.07]
+    },
+    {
+     "i": 9,
+     "id": "fibula",
+     "name": "Fibula (calf bone)",
+     "latin": "Fibula",
+     "does": "Thin outer bone, steadies the ankle",
+     "group": "bone",
+     "color": "#f6daae",
+     "at": [11.01, -120.09, -4.23]
+    },
+    {
+     "i": 10,
+     "id": "talus",
+     "name": "Talus",
+     "latin": "Talus",
+     "does": "Passes the body weight to the foot",
+     "group": "bone",
+     "color": "#d7cbb1",
+     "at": [7.95, -152.85, -4.05]
+    },
+    {
+     "i": 11,
+     "id": "calcaneus",
+     "name": "Calcaneus (heel bone)",
+     "latin": "Calcaneus",
+     "does": "Takes the first hit of each step",
+     "group": "bone",
+     "color": "#d9c5a3",
+     "at": [7.95, -156.09, -5.67]
+    },
+    {
+     "i": 12,
+     "id": "tarsal-bones",
+     "name": "Tarsal bones",
+     "latin": "Ossa tarsi",
+     "does": "Build the arch of the foot",
+     "group": "bone",
+     "color": "#ede2b7",
+     "at": [9.57, -155.55, -0.81]
+    },
+    {
+     "i": 13,
+     "id": "metatarsal-bones",
+     "name": "Metatarsal bones",
+     "latin": "Ossa metatarsi",
+     "does": "Five long bones behind the toes",
+     "group": "bone",
+     "color": "#f8e7ca",
+     "at": [7.05, -155.19, 3.51]
+    },
+    {
+     "i": 14,
+     "id": "toe-bones",
+     "name": "Toe bones",
+     "latin": "Phalanges pedis",
+     "does": "Help to push off when you walk",
+     "group": "bone",
+     "color": "#d7c69e",
+     "at": [7.41, -157.89, 9.09]
+    },
+    {
+     "i": 15,
+     "id": "acetabular-labrum",
+     "name": "Acetabular labrum",
+     "latin": "Labrum acetabuli",
+     "does": "Ring that deepens the hip socket",
+     "group": "cartilage",
+     "color": "#36b497",
+     "at": [6.33, -73.47, -0.99]
+    },
+    {
+     "i": 16,
+     "id": "hip-joint-ligaments",
+     "name": "Hip joint ligaments",
+     "latin": "Ligamenta coxae",
+     "does": "Strong bands that hold the hip together",
+     "group": "cartilage",
+     "color": "#81f3ce",
+     "at": [8.13, -76.71, 0.81]
+    },
+    {
+     "i": 17,
+     "id": "pubic-symphysis",
+     "name": "Pubic symphysis",
+     "latin": "Symphysis pubica",
+     "does": "Joins the two hip bones in front",
+     "group": "cartilage",
+     "color": "#5dd9c8",
+     "at": [0.57, -75.45, 5.13]
+    },
+    {
+     "i": 18,
+     "id": "sacroiliac-ligaments",
+     "name": "Sacroiliac ligaments",
+     "latin": "Ligamenta sacroiliaca",
+     "does": "Tie the spine to the pelvis",
+     "group": "cartilage",
+     "color": "#7fc6c3",
+     "at": [3.63, -70.59, -6.75]
+    },
+    {
+     "i": 19,
+     "id": "obturator-membrane",
+     "name": "Obturator membrane",
+     "latin": "Membrana obturatoria",
+     "does": "Closes the large hole in the hip bone",
+     "group": "cartilage",
+     "color": "#6ee3ec",
+     "at": [3.63, -76.89, 0.09]
+    },
+    {
+     "i": 20,
+     "id": "medial-meniscus",
+     "name": "Medial meniscus",
+     "latin": "Meniscus medialis",
+     "does": "C-shaped cushion on the inner side",
+     "group": "cartilage",
+     "color": "#91e0c7",
+     "at": [4.89, -117.57, -4.95]
+    },
+    {
+     "i": 21,
+     "id": "lateral-meniscus",
+     "name": "Lateral meniscus",
+     "latin": "Meniscus lateralis",
+     "does": "Almost round cushion on the outer side",
+     "group": "cartilage",
+     "color": "#88cdb6",
+     "at": [9.93, -117.03, -3.15]
+    },
+    {
+     "i": 22,
+     "id": "transverse-ligament-of-the-knee",
+     "name": "Transverse ligament of the knee",
+     "latin": "Ligamentum transversum genus",
+     "does": "Ties the fronts of the two cushions together",
+     "group": "cartilage",
+     "color": "#a8f2e9",
+     "at": [7.23, -116.85, -1.53]
+    },
+    {
+     "i": 23,
+     "id": "anterior-cruciate-ligament",
+     "name": "Anterior cruciate ligament",
+     "latin": "Ligamentum cruciatum anterius",
+     "does": "Stops the shin from sliding forward",
+     "group": "cartilage",
+     "color": "#68efc4",
+     "at": [7.59, -115.95, -4.41]
+    },
+    {
+     "i": 24,
+     "id": "posterior-cruciate-ligament",
+     "name": "Posterior cruciate ligament",
+     "latin": "Ligamentum cruciatum posterius",
+     "does": "Stops the shin from sliding backward",
+     "group": "cartilage",
+     "color": "#3fc4b2",
+     "at": [7.77, -116.49, -4.23]
+    },
+    {
+     "i": 25,
+     "id": "tibial-collateral-ligament",
+     "name": "Tibial collateral ligament",
+     "latin": "Ligamentum collaterale tibiale",
+     "does": "Stops the knee from bending inward",
+     "group": "cartilage",
+     "color": "#4df6ef",
+     "at": [3.81, -117.57, -2.79]
+    },
+    {
+     "i": 26,
+     "id": "fibular-collateral-ligament",
+     "name": "Fibular collateral ligament",
+     "latin": "Ligamentum collaterale fibulare",
+     "does": "Stops the knee from bending outward",
+     "group": "cartilage",
+     "color": "#69c5c9",
+     "at": [11.73, -117.03, -4.05]
+    },
+    {
+     "i": 27,
+     "id": "popliteal-ligaments",
+     "name": "Popliteal ligaments",
+     "latin": "Ligamenta poplitea",
+     "does": "Strengthen the back of the knee",
+     "group": "cartilage",
+     "color": "#3ca788",
+     "at": [9.39, -116.85, -5.31]
+    },
+    {
+     "i": 28,
+     "id": "patellar-retinacula",
+     "name": "Patellar retinacula",
+     "latin": "Retinacula patellae",
+     "does": "Keep the kneecap in its groove",
+     "group": "cartilage",
+     "color": "#4eb29e",
+     "at": [11.01, -115.41, -0.81]
+    },
+    {
+     "i": 29,
+     "id": "infrapatellar-fat-pad",
+     "name": "Infrapatellar fat pad",
+     "latin": "Corpus adiposum infrapatellare",
+     "does": "Soft pad that fills the front of the joint",
+     "group": "fat",
+     "color": "#dcca78",
+     "at": [8.13, -116.67, -0.63]
+    },
+    {
+     "i": 30,
+     "id": "bursae-at-the-sit-bone",
+     "name": "Bursae at the sit bone",
+     "latin": "Bursae ischiadicae",
+     "does": "Slippery pockets between the tendons and the sit bone",
+     "group": "fluid",
+     "color": "#47d4f9",
+     "at": [6.69, -79.05, -4.59]
+    },
+    {
+     "i": 31,
+     "id": "bursae-of-the-knee",
+     "name": "Bursae of the knee",
+     "latin": "Bursae genus",
+     "does": "Slippery pockets that reduce rubbing",
+     "group": "fluid",
+     "color": "#76cdfa",
+     "at": [7.95, -119.19, 0.99]
+    },
+    {
+     "i": 32,
+     "id": "tibiofibular-ligaments",
+     "name": "Tibiofibular ligaments",
+     "latin": "Ligamenta tibiofibularia",
+     "does": "Tie the shin bone and calf bone together",
+     "group": "cartilage",
+     "color": "#50cbb0",
+     "at": [9.93, -135.93, -3.51]
+    },
+    {
+     "i": 33,
+     "id": "ankle-and-foot-ligaments",
+     "name": "Ankle and foot ligaments",
+     "latin": "Ligamenta pedis",
+     "does": "Bind the many small foot bones",
+     "group": "cartilage",
+     "color": "#9beef5",
+     "at": [7.41, -154.47, -3.87]
+    },
+    {
+     "i": 34,
+     "id": "plantar-aponeurosis",
+     "name": "Plantar aponeurosis",
+     "latin": "Aponeurosis plantaris",
+     "does": "Tough band that holds up the foot arch",
+     "group": "muscle",
+     "color": "#df676d",
+     "at": [7.59, -158.07, 0.99]
+    },
+    {
+     "i": 35,
+     "id": "latissimus-dorsi",
+     "name": "Latissimus dorsi",
+     "latin": "Musculus latissimus dorsi",
+     "does": "Pulls the arm down and back",
+     "group": "muscle",
+     "color": "#c16443",
+     "at": [1.11, -66.45, -8.37]
+    },
+    {
+     "i": 36,
+     "id": "iliocostalis",
+     "name": "Iliocostalis",
+     "latin": "Musculus iliocostalis",
+     "does": "Straightens the back and bends it sideways",
+     "group": "muscle",
+     "color": "#8e4d35",
+     "at": [2.55, -67.89, -8.91]
+    },
+    {
+     "i": 37,
+     "id": "longissimus",
+     "name": "Longissimus",
+     "latin": "Musculus longissimus",
+     "does": "Long muscle that holds the back upright",
+     "group": "muscle",
+     "color": "#b74923",
+     "at": [0.93, -67.35, -8.37]
+    },
+    {
+     "i": 38,
+     "id": "deep-spine-muscles",
+     "name": "Deep spine muscles",
+     "latin": "Musculi transversospinales",
+     "does": "Steady the single bones of the spine",
+     "group": "muscle",
+     "color": "#a4273e",
+     "at": [2.19, -68.43, -8.55]
+    },
+    {
+     "i": 39,
+     "id": "thoracolumbar-fascia",
+     "name": "Thoracolumbar fascia",
+     "latin": "Fascia thoracolumbalis",
+     "does": "Strong sheet that wraps the lower back muscles",
+     "group": "muscle",
+     "color": "#a82e1f",
+     "at": [1.11, -66.45, -8.73]
+    },
+    {
+     "i": 40,
+     "id": "rectus-abdominis",
+     "name": "Rectus abdominis",
+     "latin": "Musculus rectus abdominis",
+     "does": "Bends the trunk forward, the six-pack",
+     "group": "muscle",
+     "color": "#903b1d",
+     "at": [1.83, -69.51, 6.75]
+    },
+    {
+     "i": 41,
+     "id": "linea-alba",
+     "name": "Linea alba",
+     "latin": "Linea alba",
+     "does": "Tendon seam down the middle of the belly",
+     "group": "muscle",
+     "color": "#e18368",
+     "at": [0.39, -69.87, 6.75]
+    },
+    {
+     "i": 42,
+     "id": "external-oblique",
+     "name": "External oblique",
+     "latin": "Musculus obliquus externus abdominis",
+     "does": "Turns and bends the trunk",
+     "group": "muscle",
+     "color": "#bc5539",
+     "at": [4.71, -69.15, 7.65]
+    },
+    {
+     "i": 43,
+     "id": "internal-oblique",
+     "name": "Internal oblique",
+     "latin": "Musculus obliquus internus abdominis",
+     "does": "Turns the trunk toward the same side",
+     "group": "muscle",
+     "color": "#ad4244",
+     "at": [5.07, -69.15, 7.11]
+    },
+    {
+     "i": 44,
+     "id": "transversus-abdominis",
+     "name": "Transversus abdominis",
+     "latin": "Musculus transversus abdominis",
+     "does": "Holds the belly in like a belt",
+     "group": "muscle",
+     "color": "#8f213c",
+     "at": [5.61, -69.69, 6.03]
+    },
+    {
+     "i": 45,
+     "id": "psoas-major",
+     "name": "Psoas major",
+     "latin": "Musculus psoas major",
+     "does": "Lifts the thigh when you walk",
+     "group": "muscle",
+     "color": "#b16239",
+     "at": [6.33, -76.17, 2.07]
+    },
+    {
+     "i": 46,
+     "id": "iliacus",
+     "name": "Iliacus",
+     "latin": "Musculus iliacus",
+     "does": "Bends the hip with the loin muscle",
+     "group": "muscle",
+     "color": "#ba7a64",
+     "at": [9.03, -71.85, 3.33]
+    },
+    {
+     "i": 47,
+     "id": "inguinal-ligament",
+     "name": "Inguinal ligament",
+     "latin": "Ligamentum inguinale",
+     "does": "Band from the hip bone to the pubis",
+     "group": "muscle",
+     "color": "#d25d5b",
+     "at": [7.77, -70.59, 5.31]
+    },
+    {
+     "i": 48,
+     "id": "pelvic-floor",
+     "name": "Pelvic floor",
+     "latin": "Diaphragma pelvis",
+     "does": "Holds up the bladder and the bowel",
+     "group": "muscle",
+     "color": "#d75d47",
+     "at": [2.55, -75.81, -5.13]
+    },
+    {
+     "i": 49,
+     "id": "gluteus-maximus",
+     "name": "Gluteus maximus",
+     "latin": "Musculus gluteus maximus",
+     "does": "Straightens the hip, helps you stand up",
+     "group": "muscle",
+     "color": "#a26747",
+     "at": [7.59, -75.81, -8.73]
+    },
+    {
+     "i": 50,
+     "id": "gluteus-medius",
+     "name": "Gluteus medius",
+     "latin": "Musculus gluteus medius",
+     "does": "Keeps the pelvis level when you walk",
+     "group": "muscle",
+     "color": "#dc582d",
+     "at": [11.37, -69.87, -4.77]
+    },
+    {
+     "i": 51,
+     "id": "gluteus-minimus",
+     "name": "Gluteus minimus",
+     "latin": "Musculus gluteus minimus",
+     "does": "Lifts the leg to the side",
+     "group": "muscle",
+     "color": "#a92022",
+     "at": [11.37, -69.33, -1.53]
+    },
+    {
+     "i": 52,
+     "id": "tensor-fasciae-latae",
+     "name": "Tensor fasciae latae",
+     "latin": "Musculus tensor fasciae latae",
+     "does": "Tightens the outer thigh band",
+     "group": "muscle",
+     "color": "#83411b",
+     "at": [12.81, -71.49, 3.33]
+    },
+    {
+     "i": 53,
+     "id": "iliotibial-tract",
+     "name": "Iliotibial tract",
+     "latin": "Tractus iliotibialis",
+     "does": "Long band that steadies hip and knee",
+     "group": "muscle",
+     "color": "#96201f",
+     "at": [15.87, -92.01, 1.89]
+    },
+    {
+     "i": 54,
+     "id": "piriformis",
+     "name": "Piriformis",
+     "latin": "Musculus piriformis",
+     "does": "Turns the thigh out, lies on the sciatic nerve",
+     "group": "muscle",
+     "color": "#d6886f",
+     "at": [5.25, -69.87, -4.77]
+    },
+    {
+     "i": 55,
+     "id": "deep-hip-rotators",
+     "name": "Deep hip rotators",
+     "latin": "Musculi rotatores coxae",
+     "does": "Turn the thigh outward at the hip",
+     "group": "muscle",
+     "color": "#dd9872",
+     "at": [6.69, -77.43, -1.89]
+    },
+    {
+     "i": 56,
+     "id": "sartorius",
+     "name": "Sartorius",
+     "latin": "Musculus sartorius",
+     "does": "Longest muscle, helps you sit cross-legged",
+     "group": "muscle",
+     "color": "#a34b3d",
+     "at": [7.95, -86.97, 4.05]
+    },
+    {
+     "i": 57,
+     "id": "rectus-femoris",
+     "name": "Rectus femoris",
+     "latin": "Musculus rectus femoris",
+     "does": "Straightens the knee and lifts the thigh",
+     "group": "muscle",
+     "color": "#c9786e",
+     "at": [11.55, -86.25, 3.87]
+    },
+    {
+     "i": 58,
+     "id": "vastus-lateralis",
+     "name": "Vastus lateralis",
+     "latin": "Musculus vastus lateralis",
+     "does": "Straightens the knee from the outer side",
+     "group": "muscle",
+     "color": "#c04936",
+     "at": [13.53, -95.97, -0.45]
+    },
+    {
+     "i": 59,
+     "id": "vastus-medialis",
+     "name": "Vastus medialis",
+     "latin": "Musculus vastus medialis",
+     "does": "Straightens the knee, steadies the kneecap",
+     "group": "muscle",
+     "color": "#ad745f",
+     "at": [6.87, -101.55, 1.89]
+    },
+    {
+     "i": 60,
+     "id": "vastus-intermedius",
+     "name": "Vastus intermedius",
+     "latin": "Musculus vastus intermedius",
+     "does": "Straightens the knee from underneath",
+     "group": "muscle",
+     "color": "#8a3640",
+     "at": [10.83, -97.05, 2.07]
+    },
+    {
+     "i": 61,
+     "id": "pectineus",
+     "name": "Pectineus",
+     "latin": "Musculus pectineus",
+     "does": "Pulls the thigh inward and up",
+     "group": "muscle",
+     "color": "#ac4d53",
+     "at": [7.41, -81.03, 2.43]
+    },
+    {
+     "i": 62,
+     "id": "adductor-longus",
+     "name": "Adductor longus",
+     "latin": "Musculus adductor longus",
+     "does": "Pulls the thigh toward the other leg",
+     "group": "muscle",
+     "color": "#c5886b",
+     "at": [4.89, -87.69, 2.79]
+    },
+    {
+     "i": 63,
+     "id": "adductor-brevis",
+     "name": "Adductor brevis",
+     "latin": "Musculus adductor brevis",
+     "does": "Pulls the thigh inward from deeper down",
+     "group": "muscle",
+     "color": "#b03a55",
+     "at": [5.61, -83.37, 1.71]
+    },
+    {
+     "i": 64,
+     "id": "adductor-magnus",
+     "name": "Adductor magnus",
+     "latin": "Musculus adductor magnus",
+     "does": "Strongest muscle that pulls the thigh inward",
+     "group": "muscle",
+     "color": "#cf4b33",
+     "at": [5.25, -90.75, -0.99]
+    },
+    {
+     "i": 65,
+     "id": "gracilis",
+     "name": "Gracilis",
+     "latin": "Musculus gracilis",
+     "does": "Pulls the thigh in, bends the knee",
+     "group": "muscle",
+     "color": "#e4395b",
+     "at": [2.55, -100.83, -1.53]
+    },
+    {
+     "i": 66,
+     "id": "biceps-femoris",
+     "name": "Biceps femoris",
+     "latin": "Musculus biceps femoris",
+     "does": "Bends the knee on the outer side",
+     "group": "muscle",
+     "color": "#b76271",
+     "at": [9.21, -97.23, -4.59]
+    },
+    {
+     "i": 67,
+     "id": "semitendinosus",
+     "name": "Semitendinosus",
+     "latin": "Musculus semitendinosus",
+     "does": "Bends the knee on the inner side",
+     "group": "muscle",
+     "color": "#d03f49",
+     "at": [5.25, -92.19, -6.03]
+    },
+    {
+     "i": 68,
+     "id": "semimembranosus",
+     "name": "Semimembranosus",
+     "latin": "Musculus semimembranosus",
+     "does": "Bends the knee from deep inside",
+     "group": "muscle",
+     "color": "#9a5246",
+     "at": [4.53, -100.11, -4.41]
+    },
+    {
+     "i": 69,
+     "id": "gastrocnemius-medial-head",
+     "name": "Gastrocnemius, medial head",
+     "latin": "Caput mediale musculi gastrocnemii",
+     "does": "Lifts the heel, inner bulge of the calf",
+     "group": "muscle",
+     "color": "#bb4856",
+     "at": [5.97, -125.13, -7.29]
+    },
+    {
+     "i": 70,
+     "id": "gastrocnemius-lateral-head",
+     "name": "Gastrocnemius, lateral head",
+     "latin": "Caput laterale musculi gastrocnemii",
+     "does": "Lifts the heel, outer bulge of the calf",
+     "group": "muscle",
+     "color": "#c65e2a",
+     "at": [10.83, -124.77, -8.37]
+    },
+    {
+     "i": 71,
+     "id": "soleus",
+     "name": "Soleus",
+     "latin": "Musculus soleus",
+     "does": "Keeps you upright when you stand",
+     "group": "muscle",
+     "color": "#a61e34",
+     "at": [8.13, -131.79, -6.21]
+    },
+    {
+     "i": 72,
+     "id": "plantaris",
+     "name": "Plantaris",
+     "latin": "Musculus plantaris",
+     "does": "Small helper with a very long tendon",
+     "group": "muscle",
+     "color": "#b7302b",
+     "at": [8.85, -111.99, -4.77]
+    },
+    {
+     "i": 73,
+     "id": "achilles-tendon",
+     "name": "Achilles tendon",
+     "latin": "Tendo calcaneus",
+     "does": "Strongest tendon, lifts the heel",
+     "group": "muscle",
+     "color": "#ba2322",
+     "at": [7.23, -147.27, -7.29]
+    },
+    {
+     "i": 74,
+     "id": "popliteus",
+     "name": "Popliteus",
+     "latin": "Musculus popliteus",
+     "does": "Unlocks the straight knee so it can bend",
+     "group": "muscle",
+     "color": "#ad5f67",
+     "at": [7.95, -121.35, -5.13]
+    },
+    {
+     "i": 75,
+     "id": "tibialis-anterior",
+     "name": "Tibialis anterior",
+     "latin": "Musculus tibialis anterior",
+     "does": "Lifts the front of the foot",
+     "group": "muscle",
+     "color": "#d6533d",
+     "at": [9.93, -132.15, -0.99]
+    },
+    {
+     "i": 76,
+     "id": "tibialis-posterior",
+     "name": "Tibialis posterior",
+     "latin": "Musculus tibialis posterior",
+     "does": "Holds up the arch of the foot",
+     "group": "muscle",
+     "color": "#e06180",
+     "at": [9.57, -129.99, -3.69]
+    },
+    {
+     "i": 77,
+     "id": "extensor-digitorum-longus",
+     "name": "Extensor digitorum longus",
+     "latin": "Musculus extensor digitorum longus",
+     "does": "Lifts the four small toes",
+     "group": "muscle",
+     "color": "#984d55",
+     "at": [11.37, -135.39, -3.33]
+    },
+    {
+     "i": 78,
+     "id": "extensor-hallucis-longus",
+     "name": "Extensor hallucis longus",
+     "latin": "Musculus extensor hallucis longus",
+     "does": "Lifts the big toe when you step",
+     "group": "muscle",
+     "color": "#d8494c",
+     "at": [9.39, -145.29, -3.15]
+    },
+    {
+     "i": 79,
+     "id": "flexor-digitorum-longus",
+     "name": "Flexor digitorum longus",
+     "latin": "Musculus flexor digitorum longus",
+     "does": "Curls the four small toes",
+     "group": "muscle",
+     "color": "#942230",
+     "at": [6.69, -142.95, -4.59]
+    },
+    {
+     "i": 80,
+     "id": "flexor-hallucis-longus",
+     "name": "Flexor hallucis longus",
+     "latin": "Musculus flexor hallucis longus",
+     "does": "Pushes off with the big toe",
+     "group": "muscle",
+     "color": "#9c481e",
+     "at": [9.03, -145.11, -5.49]
+    },
+    {
+     "i": 81,
+     "id": "fibularis-muscles",
+     "name": "Fibularis muscles",
+     "latin": "Musculi fibulares",
+     "does": "Turn the sole of the foot outward",
+     "group": "muscle",
+     "color": "#80543b",
+     "at": [12.45, -129.81, -5.13]
+    },
+    {
+     "i": 82,
+     "id": "small-foot-muscles",
+     "name": "Small foot muscles",
+     "latin": "Musculi pedis",
+     "does": "Support the arch and move the toes",
+     "group": "muscle",
+     "color": "#d26868",
+     "at": [9.21, -156.99, 3.51]
+    },
+    {
+     "i": 83,
+     "id": "jejunum",
+     "name": "Jejunum (small bowel)",
+     "latin": "Jejunum",
+     "does": "Takes most food into the blood",
+     "group": "organ",
+     "color": "#f29861",
+     "at": [3.09, -68.25, 4.77]
+    },
+    {
+     "i": 84,
+     "id": "descending-colon",
+     "name": "Descending colon",
+     "latin": "Colon descendens",
+     "does": "Carries stool down the left side",
+     "group": "organ",
+     "color": "#eea244",
+     "at": [5.97, -68.79, -1.17]
+    },
+    {
+     "i": 85,
+     "id": "sigmoid-colon-and-rectum",
+     "name": "Sigmoid colon and rectum",
+     "latin": "Colon sigmoideum et rectum",
+     "does": "Stores stool until you go",
+     "group": "organ",
+     "color": "#cb813a",
+     "at": [1.65, -72.03, -4.05]
+    },
+    {
+     "i": 86,
+     "id": "taeniae-coli",
+     "name": "Taeniae coli",
+     "latin": "Taeniae coli",
+     "does": "Three muscle strips along the large bowel",
+     "group": "organ",
+     "color": "#f08632",
+     "at": [4.89, -69.51, 2.43]
+    },
+    {
+     "i": 87,
+     "id": "ureter",
+     "name": "Ureter",
+     "latin": "Ureter",
+     "does": "Tube from the kidney to the bladder",
+     "group": "organ",
+     "color": "#905427",
+     "at": [3.81, -69.33, -2.97]
+    },
+    {
+     "i": 88,
+     "id": "urinary-bladder",
+     "name": "Urinary bladder",
+     "latin": "Vesica urinaria",
+     "does": "Stores urine until you empty it",
+     "group": "organ",
+     "color": "#e08724",
+     "at": [2.19, -75.63, 0.09]
+    },
+    {
+     "i": 89,
+     "id": "prostate",
+     "name": "Prostate",
+     "latin": "Prostata",
+     "does": "Adds fluid to the semen",
+     "group": "gland",
+     "color": "#8ce793",
+     "at": [0.93, -77.79, -1.71]
+    },
+    {
+     "i": 90,
+     "id": "seminal-glands",
+     "name": "Seminal glands",
+     "latin": "Glandulae vesiculosae",
+     "does": "Make most of the fluid in semen",
+     "group": "gland",
+     "color": "#358d5e",
+     "at": [2.19, -75.09, -4.05]
+    },
+    {
+     "i": 91,
+     "id": "greater-omentum",
+     "name": "Greater omentum",
+     "latin": "Omentum majus",
+     "does": "Fatty apron that hangs over the bowel",
+     "group": "fat",
+     "color": "#ecd260",
+     "at": [4.53, -67.17, 6.57]
+    },
+    {
+     "i": 92,
+     "id": "iliac-arteries",
+     "name": "Iliac arteries",
+     "latin": "Arteriae iliacae",
+     "does": "Carry blood from the aorta to the legs",
+     "group": "vessel",
+     "color": "#d60c1b",
+     "at": [5.25, -68.43, 0.99]
+    },
+    {
+     "i": 93,
+     "id": "internal-iliac-artery",
+     "name": "Internal iliac artery",
+     "latin": "Arteria iliaca interna",
+     "does": "Feeds the pelvis and the buttocks",
+     "group": "vessel",
+     "color": "#ec3b3b",
+     "at": [4.53, -70.41, -3.51]
+    },
+    {
+     "i": 94,
+     "id": "epigastric-arteries",
+     "name": "Epigastric arteries",
+     "latin": "Arteriae epigastricae",
+     "does": "Feed the front wall of the belly",
+     "group": "vessel",
+     "color": "#f00c1d",
+     "at": [5.07, -70.59, 6.93]
+    },
+    {
+     "i": 95,
+     "id": "epigastric-veins",
+     "name": "Epigastric veins",
+     "latin": "Venae epigastricae",
+     "does": "Drain the front wall of the belly",
+     "group": "vessel",
+     "color": "#1b3cad",
+     "at": [3.81, -68.97, 8.19]
+    },
+    {
+     "i": 96,
+     "id": "iliac-veins",
+     "name": "Iliac veins",
+     "latin": "Venae iliacae",
+     "does": "Carry blood from the legs to the belly",
+     "group": "vessel",
+     "color": "#3566d4",
+     "at": [4.35, -68.79, 1.89]
+    },
+    {
+     "i": 97,
+     "id": "internal-iliac-vein",
+     "name": "Internal iliac vein",
+     "latin": "Vena iliaca interna",
+     "does": "Drains the pelvis and the buttocks",
+     "group": "vessel",
+     "color": "#47579f",
+     "at": [3.09, -68.97, -2.79]
+    },
+    {
+     "i": 98,
+     "id": "femoral-artery",
+     "name": "Femoral artery",
+     "latin": "Arteria femoralis",
+     "does": "Main artery of the leg",
+     "group": "vessel",
+     "color": "#c91d32",
+     "at": [6.51, -87.51, 3.87]
+    },
+    {
+     "i": 99,
+     "id": "deep-femoral-artery",
+     "name": "Deep femoral artery",
+     "latin": "Arteria profunda femoris",
+     "does": "Deep branch that feeds the thigh muscles",
+     "group": "vessel",
+     "color": "#e12e35",
+     "at": [9.57, -86.07, 0.63]
+    },
+    {
+     "i": 100,
+     "id": "popliteal-artery",
+     "name": "Popliteal artery",
+     "latin": "Arteria poplitea",
+     "does": "Runs behind the knee to the lower leg",
+     "group": "vessel",
+     "color": "#d62431",
+     "at": [7.23, -110.91, -4.41]
+    },
+    {
+     "i": 101,
+     "id": "genicular-arteries",
+     "name": "Genicular arteries",
+     "latin": "Arteriae genus",
+     "does": "Net of small arteries round the knee",
+     "group": "vessel",
+     "color": "#d73c3c",
+     "at": [7.05, -111.45, -4.59]
+    },
+    {
+     "i": 102,
+     "id": "tibial-and-fibular-arteries",
+     "name": "Tibial and fibular arteries",
+     "latin": "Arteriae tibiales",
+     "does": "Feed the lower leg and foot",
+     "group": "vessel",
+     "color": "#c32831",
+     "at": [9.93, -139.71, -6.57]
+    },
+    {
+     "i": 103,
+     "id": "arteries-of-the-foot",
+     "name": "Arteries of the foot",
+     "latin": "Arteriae pedis",
+     "does": "Feed the sole, the back and the toes",
+     "group": "vessel",
+     "color": "#e3170c",
+     "at": [10.11, -156.81, 4.41]
+    },
+    {
+     "i": 104,
+     "id": "femoral-vein",
+     "name": "Femoral vein",
+     "latin": "Vena femoralis",
+     "does": "Main deep vein of the leg",
+     "group": "vessel",
+     "color": "#258dee",
+     "at": [6.33, -88.05, 2.97]
+    },
+    {
+     "i": 105,
+     "id": "deep-femoral-vein",
+     "name": "Deep femoral vein",
+     "latin": "Vena profunda femoris",
+     "does": "Deep vein that drains the thigh muscles",
+     "group": "vessel",
+     "color": "#6093f1",
+     "at": [8.85, -81.39, 2.61]
+    },
+    {
+     "i": 106,
+     "id": "popliteal-vein",
+     "name": "Popliteal vein",
+     "latin": "Vena poplitea",
+     "does": "Main vein behind the knee",
+     "group": "vessel",
+     "color": "#2853d5",
+     "at": [7.95, -110.01, -3.69]
+    },
+    {
+     "i": 107,
+     "id": "genicular-veins",
+     "name": "Genicular veins",
+     "latin": "Venae genus",
+     "does": "Net of small veins round the knee",
+     "group": "vessel",
+     "color": "#192af1",
+     "at": [10.83, -111.09, -2.79]
+    },
+    {
+     "i": 108,
+     "id": "great-saphenous-vein",
+     "name": "Great saphenous vein",
+     "latin": "Vena saphena magna",
+     "does": "Longest vein, runs up the inner leg",
+     "group": "vessel",
+     "color": "#3a82d1",
+     "at": [2.19, -110.37, -2.97]
+    },
+    {
+     "i": 109,
+     "id": "small-saphenous-vein",
+     "name": "Small saphenous vein",
+     "latin": "Vena saphena parva",
+     "does": "Runs up the back of the calf",
+     "group": "vessel",
+     "color": "#4c79f2",
+     "at": [7.77, -121.53, -9.45]
+    },
+    {
+     "i": 110,
+     "id": "tibial-and-fibular-veins",
+     "name": "Tibial and fibular veins",
+     "latin": "Venae tibiales",
+     "does": "Drain the deep lower leg",
+     "group": "vessel",
+     "color": "#3042ce",
+     "at": [6.87, -135.39, -4.77]
+    },
+    {
+     "i": 111,
+     "id": "veins-of-the-foot",
+     "name": "Veins of the foot",
+     "latin": "Venae pedis",
+     "does": "Drain the foot and the toes",
+     "group": "vessel",
+     "color": "#497cab",
+     "at": [10.11, -157.35, 5.13]
+    },
+    {
+     "i": 112,
+     "id": "saphenous-nerve",
+     "name": "Saphenous nerve",
+     "latin": "Nervus saphenus",
+     "does": "Feels the inner side of the lower leg",
+     "group": "nerve",
+     "color": "#e8e720",
+     "at": [5.07, -94.89, 2.43]
+    },
+    {
+     "i": 113,
+     "id": "femoral-nerve",
+     "name": "Femoral nerve",
+     "latin": "Nervus femoralis",
+     "does": "Straightens the knee, feels the front thigh",
+     "group": "nerve",
+     "color": "#d9d823",
+     "at": [5.61, -95.79, 3.51]
+    },
+    {
+     "i": 114,
+     "id": "lateral-femoral-cutaneous-nerve",
+     "name": "Lateral femoral cutaneous nerve",
+     "latin": "Nervus cutaneus femoris lateralis",
+     "does": "Feels the skin of the outer thigh",
+     "group": "nerve",
+     "color": "#edcb2d",
+     "at": [14.07, -84.09, 4.59]
+    },
+    {
+     "i": 115,
+     "id": "obturator-nerve",
+     "name": "Obturator nerve",
+     "latin": "Nervus obturatorius",
+     "does": "Serves the muscles that pull the legs together",
+     "group": "nerve",
+     "color": "#e7dd43",
+     "at": [4.89, -83.91, 1.17]
+    },
+    {
+     "i": 116,
+     "id": "groin-nerves",
+     "name": "Groin nerves",
+     "latin": "Nervi iliohypogastricus, ilioinguinalis et genitofemoralis",
+     "does": "Feel the groin and lower belly",
+     "group": "nerve",
+     "color": "#eceb37",
+     "at": [4.71, -72.93, 4.59]
+    },
+    {
+     "i": 117,
+     "id": "sciatic-nerve",
+     "name": "Sciatic nerve",
+     "latin": "Nervus ischiadicus",
+     "does": "Thickest nerve of the body, serves the leg",
+     "group": "nerve",
+     "color": "#f8eb47",
+     "at": [6.51, -80.85, -6.03]
+    },
+    {
+     "i": 118,
+     "id": "hip-and-pelvis-nerves",
+     "name": "Hip and pelvis nerves",
+     "latin": "Rami plexus sacralis",
+     "does": "Serve the buttocks, pelvis and back thigh",
+     "group": "nerve",
+     "color": "#d7d63b",
+     "at": [4.89, -70.41, -4.41]
+    },
+    {
+     "i": 119,
+     "id": "tibial-nerve",
+     "name": "Tibial nerve",
+     "latin": "Nervus tibialis",
+     "does": "Moves the calf and feels the sole",
+     "group": "nerve",
+     "color": "#e4e032",
+     "at": [9.39, -127.11, -4.95]
+    },
+    {
+     "i": 120,
+     "id": "sural-nerve",
+     "name": "Sural nerve",
+     "latin": "Nervus suralis",
+     "does": "Feels the back calf and outer foot",
+     "group": "nerve",
+     "color": "#e2d414",
+     "at": [8.13, -147.99, -7.65]
+    },
+    {
+     "i": 121,
+     "id": "fibular-nerves",
+     "name": "Fibular nerves",
+     "latin": "Nervus fibularis communis",
+     "does": "Lifts the foot, easy to bump",
+     "group": "nerve",
+     "color": "#ebe70c",
+     "at": [9.39, -142.77, -2.79]
+    },
+    {
+     "i": 122,
+     "id": "plantar-nerves",
+     "name": "Plantar nerves",
+     "latin": "Nervi plantares",
+     "does": "Feel the sole and move the toes",
+     "group": "nerve",
+     "color": "#dec62c",
+     "at": [9.03, -158.25, 4.95]
+    },
+    {
+     "i": 123,
+     "id": "lymph-nodes",
+     "name": "Lymph nodes",
+     "latin": "Nodi lymphoidei",
+     "does": "Small filters that catch germs",
+     "group": "gland",
+     "color": "#98e551",
+     "at": [3.63, -68.25, 1.53]
+    },
+    {
+     "i": 124,
+     "id": "joint-capsules",
+     "name": "Joint capsules",
+     "latin": "Capsulae articulares",
+     "does": "Thin bags that close the joints",
+     "group": "cartilage",
+     "color": "#88e6e7",
+     "at": [7.23, -116.49, -2.43]
+    },
+    {
+     "i": 125,
+     "id": "bursae-and-tendon-sheaths",
+     "name": "Bursae and tendon sheaths",
+     "latin": "Bursae synoviales",
+     "does": "Slippery pockets that let tendons glide",
+     "group": "fluid",
+     "color": "#6792c1",
+     "at": [7.41, -154.29, -7.47]
+    },
+    {
+     "i": 126,
+     "id": "fascia",
+     "name": "Fascia",
+     "latin": "Fasciae",
+     "does": "Thin wrappings that divide the muscles",
+     "group": "muscle",
+     "color": "#d27862",
+     "at": [6.87, -105.69, -1.71]
+    },
+    {
+     "i": 127,
+     "id": "skin",
+     "name": "Skin",
+     "latin": "Cutis",
+     "does": "Outer wrapping that keeps germs and water out",
+     "group": "skin",
+     "color": "#e8b89a",
+     "at": [12.63, -110.55, -2.43]
+    },
+    {
+     "i": 128,
+     "id": "fat-under-the-skin",
+     "name": "Fat under the skin",
+     "latin": "Tela subcutanea",
+     "does": "Soft layer that stores energy and keeps warmth",
+     "group": "fat",
+     "color": "#f6d77e",
+     "at": [2.55, -82.29, 5.49]
+    },
+    {
+     "i": 129,
+     "id": "deep-fat-and-loose-tissue",
+     "name": "Deep fat and loose tissue",
+     "latin": "Textus connectivus laxus",
+     "does": "Soft packing between the muscles and organs",
+     "group": "fat",
+     "color": "#d9b665",
+     "at": [5.61, -78.69, 0.45]
+    },
+    {
+     "i": 130,
+     "id": "joint-cartilage",
+     "name": "Joint cartilage",
+     "latin": "Cartilago articularis",
+     "does": "Smooth coat that lets the bones glide",
+     "group": "cartilage",
+     "color": "#67d0af",
+     "at": [8.13, -151.95, -2.61]
+    },
+    {
+     "i": 131,
+     "id": "quadriceps-tendon",
+     "name": "Quadriceps tendon",
+     "latin": "Tendo musculi quadricipitis femoris",
+     "does": "Pulls the kneecap up to straighten the knee",
+     "group": "muscle",
+     "color": "#d5516f",
+     "at": [9.03, -111.63, 1.71]
+    },
+    {
+     "i": 132,
+     "id": "patellar-ligament",
+     "name": "Patellar ligament",
+     "latin": "Ligamentum patellae",
+     "does": "Ties the kneecap to the shin bone",
+     "group": "cartilage",
+     "color": "#47e5e6",
+     "at": [8.49, -119.19, 0.45]
+    },
+    {
+     "i": 133,
+     "id": "gas-in-the-gut",
+     "name": "Gas in the gut",
+     "latin": "Gas intestinale",
+     "does": "Swallowed air and gas made by bacteria",
+     "group": "air",
+     "color": "#525d6e",
+     "at": [3.81, -69.87, 0.99]
+    },
+    {
+     "i": 134,
+     "id": "bowel-contents",
+     "name": "Bowel contents",
+     "latin": "Contentum intestinale",
+     "does": "Food rest on its way through the bowel",
+     "group": "fluid",
+     "color": "#389ade",
+     "at": [2.73, -70.23, -1.89]
+    },
+    {
+     "i": 135,
+     "id": "urine",
+     "name": "Urine",
+     "latin": "Urina",
+     "does": "Waste water waiting in the bladder",
+     "group": "fluid",
+     "color": "#6184b3",
+     "at": [1.47, -74.37, -1.71]
+    }
+   ]
+  }
+ ]
+}

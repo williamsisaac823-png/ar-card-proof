@@ -42,7 +42,7 @@ export const tr = k => W[lang()][k] ?? W.en[k] ?? k;
 
 // ---------- where "back" goes: one level up. A page goes to its choice on the home, a choice goes to the home ----------
 const CHOICES = ['viewer', 'ar', 'hands'];
-const OF = { 'view.html': 'viewer', 'section.html': 'viewer', 'ar.html': 'ar', 'xray.html': 'ar', 'both.html': 'hands', 'hands.html': 'hands', 'air.html': 'hands' };
+const OF = { 'view.html': 'viewer', 'section.html': 'viewer', 'ar.html': 'ar', 'xray.html': 'ar', 'both.html': 'hands', 'hands.html': 'hands', 'air.html': 'hands', 'hand.html': 'hands' };
 // a page that two choices open (cutting, on the screen or in the room) is told which one by ?from=
 export const choice = () => { const f = asked.get('from'); return CHOICES.includes(f) ? f : OF[location.pathname.split('/').pop()] || ''; };
 export const upHref = () => { const c = choice(); return c ? './#' + c : './'; };

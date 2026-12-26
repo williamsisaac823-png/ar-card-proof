@@ -2,7 +2,7 @@
    The camera picture, the skull and the thin bone lines drawn over them keep their own look.
    html.on: the page is running.  html.face: your own face, so nothing lies over the picture but what is needed. */
 html.airy{--rule:#f3ecdd8c;--faint:#f3ecdd3d}
-#film{object-fit:cover;pointer-events:none}#film.mirror,#view.mirror{transform:scaleX(-1)}#front{pointer-events:none}
+#film{object-fit:cover;pointer-events:none}#film.mirror,#view.mirror,#inside.mirror{transform:scaleX(-1)}#front{pointer-events:none}
 #dim{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#05070b9c,#05070b38 24%,#05070b38 66%,#05070bc4);transition:opacity .4s}.face #dim{opacity:0}#film[hidden]+#dim{display:none}/* no camera picture: the plain film background */
 #tags{position:fixed;inset:0;pointer-events:none}
 /* the top bar lies above the start screen (app.css); only the how-to and the word in the name's place lie above it. A touch between its buttons goes through to the skull */
@@ -60,3 +60,9 @@ html.airy{--rule:#f3ecdd8c;--faint:#f3ecdd3d}
 @media (min-width:420px){.note.plain{max-width:180px}}@media (max-width:399px){.note.plain{max-width:112px}}@media (max-width:374px){.note.plain{max-width:108px}.note.plain b{font-size:14px}}
 /* the phone on its side: the hint moves up into the top bar, between the switch and Help */
 @media (max-height:500px){.views{margin-left:0}.slider{height:calc(100dvh - env(safe-area-inset-top) - 192px)}.side{top:calc(env(safe-area-inset-top) + 58px);gap:8px}.side [data-do=style]{display:none}.dock .hint{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:calc(env(safe-area-inset-left) + 250px);right:calc(env(safe-area-inset-right) + 116px);margin:0 auto!important;max-width:590px}.about{max-width:560px}.tools button{min-height:50px;padding:3px 2px}}
+
+/* the square on any part of the body: what is seen in it. The row can be pushed sideways on a narrow phone; first in it stands the part it was taken for */
+#inside{pointer-events:none;visibility:hidden}
+.chips{display:flex;gap:6px;margin-bottom:8px!important;overflow-x:auto;scrollbar-width:none;border-radius:var(--r)}.chips::-webkit-scrollbar{display:none}.chips[hidden]{display:none}
+.chips button{flex:1 0 auto;min-height:44px;padding:0 11px;border-radius:var(--r);background:var(--glass);font-size:15px;font-weight:700;white-space:nowrap}.chips button[hidden]{display:none}.chips [aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.chips .part{position:sticky;left:0;z-index:1;background:var(--film);box-shadow:inset 0 0 0 1px var(--line),6px 0 8px -4px #0009;color:var(--lit)}.chips .part.more:after{content:" \25BE";color:var(--lit)}.tools button:disabled{opacity:.45}

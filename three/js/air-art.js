@@ -18,6 +18,7 @@ const person = '<path d="M5.500 10.500C5.500 5.500 8 2.500 12 2.500s6.500 3 6.50
 const head = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${skull}</g>`;
 export const HOW = {
   square: svg('92 68', `${someone(11, -2, 2.900)}<path class="core" style="fill:var(--sheet)" d="M33 13h26v26H33Z"/><path d="M33 13h26v26H33Z"/><path d="M37 25c-1-4 2-7 5-6 1-3 6-3 7 0 4-1 7 2 6 6 1 4-2 6-5 5-2 3-6 3-7 0-4 1-7-1-6-5ZM46 18v14M41 24c2 0 3 1 3 3M51 24c-2 0-3 1-3 3" stroke-width="1.200"/>${hand(PINCH, 'translate(40 30) scale(-.52 .52)')}${hand(PINCH, 'translate(51.500 2.600) scale(.52)')}`),
+  inside: svg('92 68', '<path d="M4 20c12-7 24-7 36-3l34 4c6 1 12 0 15 2M4 50c14 5 26 3 38-1l32-6c6-1 11 1 15 0"/><path class="core" style="fill:var(--sheet)" d="M25 9h38v50H25Z"/><path d="M25 9h38v50H25Z"/><path d="M25 27c13 3 25 1 38 0M25 34c13 1 25 0 38-1M25 39c13 2 25-1 38-3M25 45c13 1 25-3 38-5"/>'),
   views: svg('92 68', `${someone(-1, 9, 2)}${head(47, 10, 1.900)}<path d="M46 12v44" stroke-dasharray="3 3"/>`),
   pull: svg('92 68', `${head(2, 1, 1.650)}${hand(PINCH, 'translate(40 14) scale(.8)')}<path d="M62 14h20M76 8l6 6-6 6"/>`),
   knife: svg('92 68', `${head(0, 12, 1.750)}${hand(FLAT, 'translate(46 6) scale(.86)')}<path d="M33 6 57 14v44L33 62Z" stroke-dasharray="3 3"/>`),

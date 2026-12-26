@@ -29,7 +29,7 @@
     <ul class="keys">
       <li><a class="key" href="ar.html" data-i="room"><b>In your room</b></a></li>
       <li><a class="key" href="section.html?from=ar" data-i="slice" aria-label="Cut it open in your room"><b>Cut it open</b></a></li>
-      <li><a class="key" href="xray.html?camera=back" data-i="ribs" data-new><b>X-Ray</b></a></li>
+      <li><a class="key" href="xray.html?camera=back" data-i="ribs"><b>X-Ray</b></a></li>
     </ul>
   </section>
   <section class="way" id="hands" aria-labelledby="way-3">
@@ -43,13 +43,13 @@
   </section>
 </nav>
 <div class="foot">
-<p class="build"><a href="all.html">What each one does</a><span>Build 12 &middot; 25 December 2026</span></p>
+<p class="build"><a href="all.html">What each one does</a><span>Build 12.5 &middot; 26 December 2026</span></p>
 <details id="credits"><summary>Credits and privacy</summary>
 <p>Camera pictures and scans you open are read on your phone and never sent anywhere. Quiz results stay on your phone.</p>
 <ul>
 <li>3D models: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. Simplified and regrouped for this tool. The colours and the fine surface detail were generated for it; they are not scans.</li>
 <li>X-Ray anatomy: <a href="https://www.z-anatomy.com/">Z-Anatomy</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC Attribution-ShareAlike 4.0</a>, itself built on BodyParts3D. Simplified, regrouped and recoloured here, and bent on your phone to fit the person in view; the outlines of head and body come from BodyParts3D. The changed model files (<a href="xray/head.bin">head.bin</a>, <a href="xray/head.json">head.json</a>, <a href="xray/body.bin">body.bin</a>, <a href="xray/body.json">body.json</a>) are shared under the same CC BY-SA 4.0 licence.</li>
-<li>Cut it open and Square slice: the bodies you cut are made from <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), with outlines from BodyParts3D (CC BY 4.0), turned into solid blocks. The densities, the grain and the filling between parts are generated; they are not scans of a person. The files (<a href="vol/index.json">list</a>) are shared under the same CC BY-SA 4.0 licence. For studying, not for diagnosis.</li>
+<li>Cut it open and Square slice: the bodies you cut are made from <a href="https://www.z-anatomy.com/">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), with outlines from BodyParts3D (CC BY 4.0), turned into solid blocks. The densities, the grain and the filling between parts are generated; they are not scans of a person. The files (<a href="vol/index.json">list</a>, <a href="vol/limbs.json">arm and leg</a>) are shared under the same CC BY-SA 4.0 licence. For studying, not for diagnosis.</li>
 <li>Notes: written for this tool; facts checked against <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a>. If your teacher's handout says something different, go with the handout.</li>
 <li>Room tracking: XR Engine by Niantic Spatial, Inc. Copyright © 2026 Niantic Spatial, Inc. All rights reserved. Used under the <a href="https://github.com/8thwall/engine/blob/main/LICENSE">XR Engine License Agreement</a>, including its disclaimer of warranties.</li>
 <li>Hand and face tracking: MediaPipe (Apache 2.0). 3D drawing: three.js (MIT).</li>
@@ -66,6 +66,7 @@ Object.assign(PATHS, {
   square: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 7c-2.4 0-3.9 1.8-3.9 4.3 0 3 1.7 5.7 3.9 5.7s3.9-2.7 3.9-5.7C15.9 8.8 14.4 7 12 7zM3.5 12h17',
   skull: 'M12 3.5c-4.4 0-7.5 3-7.5 7.2 0 2.6 1.2 4.5 3 5.6V20h9v-3.7c1.8-1.1 3-3 3-5.6 0-4.2-3.1-7.2-7.5-7.2zM9 9.7a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4zM15 9.7a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4zM10.5 20v-2.2M13.5 20v-2.2',
   grab: 'M7 11.5v-2a1.4 1.4 0 012.8 0V11M9.8 10.5V8a1.4 1.4 0 012.8 0v3M12.6 10.5V8a1.4 1.4 0 012.8 0v3M15.4 11V9.5a1.4 1.4 0 012.8 0V14c0 3.6-2.3 6.5-5.9 6.5S6 18.3 5.5 15.5v-2.7A1.5 1.5 0 017 11.3',
+  palm: 'M8.2 12.5V6.2a1.2 1.2 0 012.4 0V11M10.6 11V4.4a1.2 1.2 0 012.4 0V11M13 11V5.4a1.2 1.2 0 012.4 0v6M15.4 11.4V7.9a1.2 1.2 0 012.4 0v6.6c0 3.4-2.2 6-5.6 6-2.7 0-4.1-1.2-5.3-3.4l-2.2-4a1.2 1.2 0 012-1.3l1.5 1.9M10.6 14v2.5M13.2 14v2.5',
   hold: 'M12 2.8l3.8 2.1v4.2L12 11.2 8.2 9.1V4.9zM8.2 4.9L12 7l3.8-2.1M12 7v4.2M3.5 15.2h3L9 13.9h4.3a1.6 1.6 0 010 3.2h-2.8M14.5 16.5l3.9-2.3a1.5 1.5 0 011.7 2.5l-5.6 3.7H8l-1.5-.8h-3',
 });
 for (const n of document.querySelectorAll('[data-i]')) n.insertAdjacentHTML('afterbegin', icon(n.dataset.i));

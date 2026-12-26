@@ -66,6 +66,8 @@ function recipe(style, group, colour, part) {
   const r = FACE[style][group] || FACE[style].organ, lung = group === 'organ' && /\blung\b/i.test(part?.name || ''), c = style === 'tissue' && TISSUE[group] ? lerp(TISSUE[lung ? 'lung' : group], colour, group === 'vessel' ? .7 : .22) : colour;
   return { ...r, a: r.a || c, b: r.b || mul(c, .7), out: r.out || c };
 }
+// What styleTable needs to know about the parts, from the list alone: for a scan that is only looked up, not drawn as a body (air-body.js).
+export function metaOf(labels) { const meta = { group: new Uint8Array(256), color: Array.from({ length: 256 }, () => [.8, .8, .8]), used: [], id: {} }; for (const l of labels) { const num = parseInt(String(l.color || '#c8c8c8').replace('#', ''), 16) || 0xc8c8c8; meta.group[l.i] = G[l.group] || G.organ; meta.color[l.i] = [num >> 16, num >> 8 & 255, num & 255].map(x => x / 255); meta.id[l.i] = l; meta.used.push(l.i); } return meta; }
 const ROWS = 5;
 // One small table per style: for every part its cut colours, its outside colour, and which of the two "shapes" it belongs to (main: drawn as a body; veil: only a faint skin of glass).
 export function styleTable(style, meta, hide = null, solid = false) {
